@@ -1,6 +1,7 @@
 const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
-async function authorized(request,env){
+const auditOk=p=>typeof p?.actor==="string"&&p.actor.trim().length>=2&&p.actor.trim().length<=80&&typeof p.reason==="string"&&p.reason.trim().length>=3&&p.reason.trim().length<=250;
+export async function authorized(request,env){
  if(typeof env.CATALOG_ADMIN_TOKEN!=="string"||env.CATALOG_ADMIN_TOKEN.length<32)return false;
  const value=request.headers.get("Authorization")||"";
  const expected="Bearer "+env.CATALOG_ADMIN_TOKEN;
@@ -19,20 +20,22 @@ export async function onRequestPut({request,env}){
  try{
  const raw=await request.text();if(raw.length>4096)return reply({error:"Solicitud demasiado grande"},413);
  const p=JSON.parse(raw);
+ if(!auditOk(p))return reply({error:"Indica responsable y motivo (3–250 caracteres)."},400);
+ const actor=p.actor.trim(),reason=p.reason.trim();
  if(p&&groups[p.product_id]){
  const prefix=groups[p.product_id], cents=v=>v===null||(Number.isSafeInteger(v)&&v>=0&&v<=100000000);
  if(![p.regular_cents,p.promo_cents,p.wholesale_cents].every(cents)||!(p.wholesale_min_qty===null||(Number.isSafeInteger(p.wholesale_min_qty)&&p.wholesale_min_qty>=1&&p.wholesale_min_qty<=100000))||![0,1].includes(p.promo_active)||(p.promo_active===1&&(p.regular_cents===null||p.promo_cents===null||p.promo_cents>=p.regular_cents)))return reply({error:"Datos inválidos"},400);
- const r=await env.CATALOG_DB.prepare("UPDATE catalog_prices SET regular_cents=?,promo_cents=?,wholesale_cents=?,wholesale_min_qty=?,promo_active=?,updated_at=CURRENT_TIMESTAMP WHERE product_id LIKE ?").bind(p.regular_cents,p.promo_cents,p.wholesale_cents,p.wholesale_min_qty,p.promo_active,prefix+"%").run();
+ const r=await env.CATALOG_DB.prepare("UPDATE catalog_prices SET regular_cents=?,promo_cents=?,wholesale_cents=?,wholesale_min_qty=?,promo_active=?,last_changed_by=?,last_change_reason=?,updated_at=CURRENT_TIMESTAMP WHERE product_id LIKE ?").bind(p.regular_cents,p.promo_cents,p.wholesale_cents,p.wholesale_min_qty,p.promo_active,actor,reason,prefix+"%").run();
  return r.meta.changes>0?reply({ok:true}):reply({error:"Grupo no encontrado"},404);
  }
  if(p&&/^DW-(REB|REA)-[0-9]{3,6}$/.test(p.product_id)){
- if(![0,1].includes(p.active)||Object.keys(p).some(k=>!["product_id","active"].includes(k)))return reply({error:"Modifica los precios desde el grupo"},400);
- const r=await env.CATALOG_DB.prepare("UPDATE catalog_prices SET active=?,updated_at=CURRENT_TIMESTAMP WHERE product_id=?").bind(p.active,p.product_id).run();
+ if(![0,1].includes(p.active)||Object.keys(p).some(k=>!["product_id","active","actor","reason"].includes(k)))return reply({error:"Modifica los precios desde el grupo"},400);
+ const r=await env.CATALOG_DB.prepare("UPDATE catalog_prices SET active=?,last_changed_by=?,last_change_reason=?,updated_at=CURRENT_TIMESTAMP WHERE product_id=?").bind(p.active,actor,reason,p.product_id).run();
  return r.meta.changes===1?reply({ok:true}):reply({error:"Variante no encontrada"},404);
  }
  const cents=v=>v===null||(Number.isSafeInteger(v)&&v>=0&&v<=100000000);
  if(!p||typeof p.product_id!=="string"||!/^DW-(SON|JUG|REB|REA)-[0-9]{3,6}$/.test(p.product_id)||![p.regular_cents,p.promo_cents,p.wholesale_cents].every(cents)||!(p.wholesale_min_qty===null||(Number.isSafeInteger(p.wholesale_min_qty)&&p.wholesale_min_qty>=1&&p.wholesale_min_qty<=100000))||![0,1].includes(p.active)||![0,1].includes(p.promo_active)|| (p.promo_active===1&&(p.regular_cents===null||p.promo_cents===null||p.promo_cents>=p.regular_cents)))return reply({error:"Datos inválidos"},400);
- const r=await env.CATALOG_DB.prepare("UPDATE catalog_prices SET regular_cents=?,promo_cents=?,wholesale_cents=?,wholesale_min_qty=?,promo_active=?,active=?,updated_at=CURRENT_TIMESTAMP WHERE product_id=?").bind(p.regular_cents,p.promo_cents,p.wholesale_cents,p.wholesale_min_qty,p.promo_active,p.active,p.product_id).run();
+ const r=await env.CATALOG_DB.prepare("UPDATE catalog_prices SET regular_cents=?,promo_cents=?,wholesale_cents=?,wholesale_min_qty=?,promo_active=?,active=?,last_changed_by=?,last_change_reason=?,updated_at=CURRENT_TIMESTAMP WHERE product_id=?").bind(p.regular_cents,p.promo_cents,p.wholesale_cents,p.wholesale_min_qty,p.promo_active,p.active,actor,reason,p.product_id).run();
  return r.meta.changes===1?reply({ok:true}):reply({error:"Producto no encontrado"},404);
  }catch{return reply({error:"No se pudo guardar"},400)}
 }
