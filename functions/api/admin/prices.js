@@ -31,12 +31,12 @@ export async function onRequestPut({request,env}){
  if(p&&/^DW-(REB|REA)-[0-9]{3,6}$/.test(p.product_id)){
  if(![0,1].includes(p.active)||Object.keys(p).some(k=>!["product_id","active","actor","reason"].includes(k)))return reply({error:"Modifica los precios desde el grupo"},400);
  const r=await env.CATALOG_DB.prepare("UPDATE catalog_prices SET active=?,last_changed_by=?,last_change_reason=?,updated_at=CURRENT_TIMESTAMP WHERE product_id=?").bind(p.active,actor,reason,p.product_id).run();
- return r.meta.changes===1?reply({ok:true}):reply({error:"Variante no encontrada"},404);
+ return r.meta.changes>0?reply({ok:true}):reply({error:"Variante no encontrada"},404);
  }
  const cents=v=>v===null||(Number.isSafeInteger(v)&&v>=0&&v<=100000000);
  if(!p||typeof p.product_id!=="string"||!/^DW-(SON|JUG|REB|REA)-[0-9]{3,6}$/.test(p.product_id)||![p.regular_cents,p.promo_cents,p.wholesale_cents].every(cents)||!(p.wholesale_min_qty===null||(Number.isSafeInteger(p.wholesale_min_qty)&&p.wholesale_min_qty>=1&&p.wholesale_min_qty<=100000))||![0,1].includes(p.active)||![0,1].includes(p.promo_active)|| (p.promo_active===1&&(p.regular_cents===null||p.promo_cents===null||p.promo_cents>=p.regular_cents)))return reply({error:"Datos inválidos"},400);
  const r=await env.CATALOG_DB.prepare("UPDATE catalog_prices SET regular_cents=?,promo_cents=?,wholesale_cents=?,wholesale_min_qty=?,promo_active=?,active=?,last_changed_by=?,last_change_reason=?,updated_at=CURRENT_TIMESTAMP WHERE product_id=?").bind(p.regular_cents,p.promo_cents,p.wholesale_cents,p.wholesale_min_qty,p.promo_active,p.active,actor,reason,p.product_id).run();
- return r.meta.changes===1?reply({ok:true}):reply({error:"Producto no encontrado"},404);
+ return r.meta.changes>0?reply({ok:true}):reply({error:"Producto no encontrado"},404);
  }catch{return reply({error:"No se pudo guardar"},400)}
 }
 
