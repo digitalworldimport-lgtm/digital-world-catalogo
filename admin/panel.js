@@ -4,8 +4,16 @@ const photos=new Map(CATALOG.products.map(p=>[p.id,p.image]));
 const names=new Map(CATALOG.products.map(p=>[p.id,p.name]));
 const fields=[["regular_cents","Precio regular USD"],["promo_cents","Promoción USD"],["wholesale_cents","Mayorista USD"],["wholesale_min_qty","Cantidad mínima"]];
 async function api(method,body){const r=await fetch("/api/admin/prices",{method,cache:"no-store",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||"Error de conexión");return d}
+function exportPrices(){
+ const money=cents=>cents===null||cents===undefined?"":(Number(cents)/100).toFixed(2);
+ const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+ const columns=["Código","Precio regular USD","Promoción USD","Promoción activa","Mayorista USD","Cantidad mínima mayorista","Disponible","Actualizado"];
+ const lines=[columns,...rows.map(r=>[r.product_id,money(r.regular_cents),money(r.promo_cents),r.promo_active===1?"Sí":"No",money(r.wholesale_cents),r.wholesale_min_qty??"",r.active===1?"Sí":"No",r.updated_at??""])];
+ const csv=lines.map(line=>line.map(quote).join(",")).join("\r\n");
+ const url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="lista-precios-interna-digital-world-import.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
 function logout(){generation++;token="";rows=[];$("token").value="";$("items").replaceChildren();$("panel").hidden=true;$("login").hidden=false;$("status").textContent="Sesión cerrada."}
-$("logout").onclick=logout;
+$("logout").onclick=logout;$("exportPrices").onclick=exportPrices;
 $("login").onsubmit=async e=>{e.preventDefault();const g=++generation;token=$("token").value;$("token").value="";$("status").textContent="Verificando acceso…";try{const d=await api("GET");if(g!==generation)return;rows=d.products;$("login").hidden=true;$("panel").hidden=false;$("status").textContent=displayRows().length+" productos · "+rows.length+" registros";render()}catch(e){if(g!==generation)return;token="";$("status").textContent=e.message}};
 $("search").oninput=render;
 const groups={"PORT-INT":"DW-REB-","PORT-REA":"DW-REA-"};
