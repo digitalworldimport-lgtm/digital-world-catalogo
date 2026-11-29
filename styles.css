@@ -141,3 +141,5 @@ header{display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(235px,1f
 
 .galleryThumbnails{height:52px;min-height:52px;align-items:center}.galleryThumbPlaceholder{visibility:hidden}.cardActions a[title],.cardActions button[title]{position:relative}.cardActions button:disabled{opacity:.52;cursor:not-allowed}
 @media(max-width:600px){.galleryThumbnails{height:46px;min-height:46px;padding:3px 6px}.galleryThumbnails button{height:38px}}
+
+.headerActions .headerFavorite .headerControlLabel{color:#fff!important}.modelNav{height:30px}.modelNav button{height:28px}.card>.galleryControls{height:30px;min-height:30px}.galleryThumbnails{height:40px;min-height:40px}.galleryThumbnails button{height:36px}@media(max-width:600px){.modelNav{height:32px}.modelNav button{height:30px}.card>.galleryControls{height:30px;min-height:30px}.galleryThumbnails{height:38px;min-height:38px}.galleryThumbnails button{height:34px}}
