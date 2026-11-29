@@ -13,7 +13,7 @@ function exportPrices(){
  const columns=["Código","Precio regular USD","Promoción USD","Promoción activa","Mayorista USD","Cantidad mínima mayorista","Disponible","Actualizado"];
  const lines=[columns,...rows.map(r=>[r.product_id,money(r.regular_cents),money(r.promo_cents),r.promo_active===1?"Sí":"No",money(r.wholesale_cents),r.wholesale_min_qty??"",r.active===1?"Sí":"No",r.updated_at??""])];
  const csv=lines.map(line=>line.map(quote).join(",")).join("\r\n");
- const url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="lista-precios-interna-digital-world-import.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+ const url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="lista-precios-interna-digital-world-import.csv";a.hidden=true;a.setAttribute("aria-hidden","true");document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 function logout(){generation++;token="";actor="";rows=[];$("token").value="";$("actor").value="";$("changeReason").value="";$("historyPanel").hidden=true;$("historyItems").replaceChildren();$("items").replaceChildren();$("panel").hidden=true;$("login").hidden=false;$("status").textContent="Sesión cerrada."}
 $("logout").onclick=logout;$("exportPrices").onclick=exportPrices;$("historyButton").onclick=async()=>{const b=$("historyButton");b.disabled=true;try{await loadHistory();$("historyPanel").hidden=false}catch(e){$("status").textContent=e.message}finally{b.disabled=false}};$("closeHistory").onclick=()=>{$("historyPanel").hidden=true};
