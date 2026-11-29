@@ -95,12 +95,34 @@ zoomImg.addEventListener("touchcancel",()=>{zoomTouch=null},{passive:true});
 zoomImg.addEventListener("touchend",e=>{const start=zoomTouch;zoomTouch=null;if(!start||e.touches.length||!e.changedTouches.length)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>=45&&Math.abs(dx)>Math.abs(dy)*1.5)stepZoom(dx<0?1:-1)},{passive:true});
 
 $("#zoomDialog").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();stepZoom(e.key==="ArrowLeft"?-1:1)}});
-$("#promoOnly").onchange=resetRender;$("#favoritesOnly").onchange=resetRender;$("#downloadPrices").onclick=downloadPrices;$("#compareOpen").onclick=()=>{if(compareIds.length>=2){$("#comparePanel").scrollIntoView({behavior:"smooth",block:"start"});$("#comparePanel").focus()}};$("#zoomClose").onclick=()=>$("#zoomDialog").close();$("#zoomDialog").onclick=e=>{if(e.target===$("#zoomDialog"))$("#zoomDialog").close()};async function initialize(){
+$("#promoOnly").onchange=resetRender;$("#favoritesOnly").onchange=resetRender;$("#downloadPrices").onclick=downloadPrices;$("#compareOpen").onclick=()=>{if(compareIds.length>=2){$("#comparePanel").scrollIntoView({behavior:"smooth",block:"start"});$("#comparePanel").focus()}};$("#zoomClose").onclick=()=>$("#zoomDialog").close();$("#zoomDialog").onclick=e=>{if(e.target===$("#zoomDialog"))$("#zoomDialog").close()};const ASSISTANT_FILLER=new Set(["busco","buscar","tienes","tiene","tienen","quiero","quisiera","necesito","necesitas","precio","precios","cuanto","cuesta","cuestan","disponible","disponibles","hay","me","puedes","puede","dime","favor","producto","productos","informacion","sobre","del","de","la","el","los","las","para","con","un","una","por","y","que","cual","es","son"]);
+function answerCatalogQuestion(raw){
+ const query=normalize(raw).split(" ").filter(word=>!ASSISTANT_FILLER.has(word)).join(" ");
+ const answer=$("#assistantAnswer"),results=$("#assistantResults");results.replaceChildren();
+ if(!query){answer.textContent="Escribe un modelo, código o tipo de producto para buscar.";return}
+ const found=CATALOG.products.filter(p=>!p.collection&&p.active!==false&&matches(p,query));
+ if(!found.length){answer.textContent="No encuentro coincidencias con esos datos. Solo puedo responder con la información publicada; prueba con el modelo, código o categoría. Las especificaciones técnicas no están estructuradas en el catálogo.";return}
+ answer.textContent=found.length===1?"Encontré 1 producto.":"Encontré "+found.length+" productos; muestro hasta 3.";
+ for(const p of found.slice(0,3)){
+  const card=document.createElement("article");card.className="assistantResult";
+  const title=document.createElement("strong");title.textContent=p.name;card.append(title);
+  const meta=document.createElement("p");meta.textContent=shortCode(p)+" · "+p.category;card.append(meta);
+  const price=document.createElement("p");price.textContent=hasPromo(p)?"Oferta: "+money(currentPrice(p))+" · Regular: "+money(p.price):hasPrice(p)?"Precio: "+money(p.price):"Precio por consultar";card.append(price);
+  const state=document.createElement("p");state.textContent="Figura disponible en el catálogo; no se publica cantidad de inventario.";card.append(state);
+  const actions=document.createElement("div");actions.className="assistantResultActions";
+  const view=document.createElement("button");view.type="button";view.textContent="Ver producto";view.onclick=()=>{selected="Todos";subcategory=null;collectionView=null;$("#search").value=p.id;$("#promoOnly").checked=false;$("#favoritesOnly").checked=false;renderCats();resetRender();$("#products").scrollIntoView({behavior:"smooth",block:"start"})};actions.append(view);
+  const wa=document.createElement("a");wa.href=consult(p);wa.target="_blank";wa.rel="noopener";wa.textContent="Consultar por WhatsApp";actions.append(wa);
+  card.append(actions);results.append(card)
+ }
+}
+$("#assistantForm").addEventListener("submit",e=>{e.preventDefault();answerCatalogQuestion($("#assistantQuestion").value)});
+async function initialize(){
  try{
  const response=await fetch("/api/catalog-prices",{cache:"no-store",signal:AbortSignal.timeout(8000)});
  if(!response.ok)throw Error("price service");
  const data=await response.json();
  if(!Array.isArray(data.products))throw Error("invalid data");
+ $("#assistantQuestion").disabled=false;$("#assistantForm button").disabled=false;
  const rows=new Map(data.products.map(r=>[r.product_id,r]));
  for(const p of CATALOG.products){if(p.collection)continue;const r=rows.get(p.id);if(!r){p.active=false;continue}p.price=r.regular_cents===null?null:r.regular_cents/100;p.promoPrice=r.promo_cents===null?null:r.promo_cents/100;p.promoActive=r.promo_active===1;p.active=r.active===1}
  for(const p of CATALOG.products.filter(p=>p.collection))p.active=models(p).length>0;
