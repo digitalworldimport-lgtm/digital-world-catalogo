@@ -160,3 +160,5 @@ header .searchBox #searchSubmit svg{width:21px;height:21px}
 header .searchHelp{text-align:center}
 .detailActions button,.detailActions a{font-family:system-ui,sans-serif}
 .privacyNotice{max-width:780px;margin:10px auto 0;color:var(--muted,#666);font-size:11px;line-height:1.45;text-align:center}
+
+.detailZoom{overflow:hidden;touch-action:none}
