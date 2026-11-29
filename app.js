@@ -15,7 +15,31 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&l
 function categoryIcon(c){const paths={"Todos":"<rect x='3' y='3' width='7' height='7'/><rect x='14' y='3' width='7' height='7'/><rect x='3' y='14' width='7' height='7'/><rect x='14' y='14' width='7' height='7'/>","Muñecas":"<circle cx='12' cy='11' r='8'/><path d='M8 11h.1M16 11h.1M9 15q3 3 6 0M12 3q-4-4-5 1'/>","Otros juguetes":"<rect x='3' y='8' width='18' height='13' rx='2'/><path d='M7 8V4h4v4m2 0V4h4v4M3 14h18'/>","Sonido para carros":"<path d='M3 16V9l3-5h12l3 5v7zM3 10h18M6 16v3m12-3v3M6 13h2m8 0h2'/>","Amplificadores de casa":"<rect x='2' y='6' width='20' height='12' rx='2'/><circle cx='16' cy='12' r='3'/><path d='M5 10h5m-5 4h5'/>"};return '<span class="categoryIcon" aria-hidden="true"><svg viewBox="0 0 24 24">'+(paths[c]||"<rect x='5' y='2' width='14' height='20' rx='2'/><circle cx='12' cy='15' r='4'/><circle cx='12' cy='6' r='1'/>")+'</svg></span>'}
 function renderCats(){cats.innerHTML=`<div class="categoryRail">`+CATALOG.categories.map(c=>`<button class="chip visualChip ${c===selected&&!collectionView?"active":""}" aria-pressed="${c===selected&&!collectionView}" data-c="${esc(c)}">${categoryIcon(c)}<span>${esc(c)}</span></button>`).join("")+"</div>"+(selected!=="Todos"?`<strong class="navTitle">${esc(selected)}</strong>`:"")+(CATALOG.subcategories?.[selected]?`<div class="subcategories" aria-label="Subcategorías">${CATALOG.subcategories[selected].map(c=>`<button class="chip ${subcategory===c?"active":""}" data-sub="${esc(c)}">${esc(c==="Muñecas Reborn interactivas"?"Interactivas":c==="Muñecas realistas no interactivas"?"No interactivas":c)}</button>`).join("")}</div>`:"");cats.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{selected=b.dataset.c;subcategory=null;collectionView=null;renderCats();resetRender()});cats.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{subcategory=b.dataset.sub;collectionView=null;renderCats();resetRender()})}
 function normalize(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
-function matches(p,q){let h=normalize([p.name,p.category,shortCode(p),p.id,p.id==="DW-SON-024"?"tweeter tweeters bala balas":""].join(" "));if(/tweeters?/.test(h))h+=" bala balas tweeter tweeters";return normalize(q).split(" ").every(w=>h.includes(w))}
+const SEARCH_SYNONYMS=[
+ ["corneta","cornetas","parlante","parlantes","bocina","bocinas","altavoz","altavoces","speaker","speakers"],
+ ["medio","medios","driver","drivers","bala","balas","midrange"],
+ ["bajo","bajos","subwoofer","subwoofers","woofer","woofers"],
+ ["amplificador","amplificadores","ampli","amplis","planta","plantas","amplifier","amplifiers"],
+ ["reproductor","reproductores","radio","radios","estereo","estereos","stereo","autoradio","autoradios","head unit"],
+ ["pantalla","pantallas","multimedia","monitor","monitores"],
+ ["combo","combos","kit","kits","paquete","paquetes"],
+ ["procesador","procesadores","processor","processors","dsp"],
+ ["tweeter","tweeters"]
+];
+const SEARCH_PRODUCT_ALIASES={"DW-SON-024":"tweeter tweeters bala balas"};
+const SEARCH_STOPWORDS=new Set(["de","del","la","el","los","las","para","con","por","en","un","una","y"]);
+function matches(p,q){
+ const query=normalize(q);if(!query)return true;
+ const haystack=normalize([p.name,p.category,shortCode(p),p.id,SEARCH_PRODUCT_ALIASES[p.id]||""].join(" "));
+ const compactHaystack=haystack.replace(/ /g,""),compactQuery=query.replace(/ /g,"");
+ if(haystack.includes(query)||compactHaystack.includes(compactQuery))return true;
+ const words=query.split(" ").filter(w=>!SEARCH_STOPWORDS.has(w));
+ if(!words.length)return true;
+ return words.every(word=>{
+  const group=SEARCH_SYNONYMS.find(items=>items.includes(word))||[word];
+  return group.some(term=>haystack.includes(term)||compactHaystack.includes(term.replace(/ /g,"")));
+ })
+}
 function restoreCart(){try{let rows=JSON.parse(localStorage.getItem("dw-cart-v1")||"[]");if(!Array.isArray(rows))return [];return rows.flatMap(r=>{let p=CATALOG.products.find(x=>x.id===r.id&&x.active!==false&&!x.collection);return p&&Number.isSafeInteger(r.qty)&&r.qty>0?[{...p,qty:r.qty}]:[]})}catch{return []}}
 function saveCart(){try{localStorage.setItem("dw-cart-v1",JSON.stringify(cart.map(({id,qty})=>({id,qty}))))}catch{}}
 function totalText(){let known=cart.filter(hasPrice),unknown=cart.some(x=>!hasPrice(x));return !known.length&&unknown?"Por consultar":money(known.reduce((s,x)=>s+currentPrice(x)*x.qty,0))+(unknown?" + por consultar":"")}

@@ -1,8 +1,8 @@
 import "../../products.js";
-const base="https://digital-world-catalogo.pages.dev/";
+
 const columns=["id","title","description","availability","condition","price","link","image_link","sale_price","additional_image_link"];
 const csv=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
-export function buildFeed(products,rows){
+export function buildFeed(products,rows,base){
  const byId=new Map(rows.map(r=>[r.product_id,r]));
  const money=n=>(n/100).toFixed(2)+" USD";
  const valid=n=>Number.isSafeInteger(n)&&n>0;
@@ -15,9 +15,10 @@ export function buildFeed(products,rows){
  }
  return lines.map(line=>line.map(csv).join(",")).join("\r\n")+"\r\n";
 }
-export async function onRequestGet({env}){
+export async function onRequestGet({request,env}){
  try{
  const {results}=await env.CATALOG_DB.prepare("SELECT product_id, regular_cents, promo_cents, promo_active, active FROM catalog_prices").all();
- return new Response(buildFeed(globalThis.DW_CATALOG_METADATA.products,results),{headers:{"Content-Type":"text/csv; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+ const base=new URL("/",request.url).href;
+ return new Response(buildFeed(globalThis.DW_CATALOG_METADATA.products,results,base),{headers:{"Content-Type":"text/csv; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
  }catch{return new Response("Feed unavailable",{status:503});}
 }
