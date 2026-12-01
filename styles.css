@@ -987,7 +987,6 @@ html[data-catalog-view="modern"] .catalogRail{margin:0!important}
 
 .catalogRail{margin:0!important}
 
-
 /* ORDEN 25 — recuperación del encabezado Instagram desde CSS histórico O14 */
 html[data-catalog-view="modern"] header.brandHeader .brandBlock{
   display:flex;flex-direction:row;align-items:center;justify-content:center;
@@ -998,8 +997,7 @@ html[data-catalog-view="modern"] header.brandHeader .brandBlock .brandLogo{
   position:static!important;inset:auto!important;transform:none!important;
   display:block;width:120px!important;height:120px!important;flex:0 0 120px!important;
   object-fit:contain!important;border-radius:50%;margin:0;
-}
-html[data-catalog-view="modern"] header.brandHeader .brandCopy{
+}html[data-catalog-view="modern"] header.brandHeader .brandCopy{
   flex:0 1 auto;width:auto;min-width:0;max-width:600px;text-align:left;
 }
 html[data-catalog-view="modern"] header.brandHeader .brandCopy h1{
@@ -1077,4 +1075,17 @@ html[data-catalog-view="modern"] #categories .categoryRail .visualChip.active .c
   html[data-catalog-view="modern"] #categories .categoryRail .visualChip .categoryIcon svg{
     width:22px;height:22px;
   }
+}
+
+/* Orden 26: navegación coherente de foto y variante sin alterar el encabezado */
+#products .cardGalleryControls{position:absolute!important;left:5px!important;right:5px!important;bottom:5px!important;z-index:2;display:flex!important;align-items:center;justify-content:space-between;padding:0!important;border:0!important;background:transparent!important;pointer-events:none}
+#products .cardGalleryControls button{pointer-events:auto;display:grid;place-items:center;width:34px;min-width:34px;height:34px;min-height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);font-size:24px;line-height:1;box-shadow:0 1px 5px #0004}
+#products .cardGalleryControls [data-gallery-count]{pointer-events:auto;padding:3px 8px;border:0;border-radius:20px;background:#000a;color:#fff;font-size:11px;line-height:1.2}
+#products .moreDescription{display:inline-flex!important;align-items:center;justify-content:center;min-height:30px;padding:5px 8px!important;border:1px solid #d45f00!important;border-radius:6px;background:#ff7900!important;color:#171717!important;font:800 12px/1.15 system-ui,sans-serif!important;white-space:nowrap;text-decoration:none}
+#products .moreDescription::after{content:none!important}
+#products .moreDescription[hidden]{display:none!important}
+#productView .detailPhotoControls button:disabled{opacity:.45}
+@media(max-width:700px){
+ #products .cardGalleryControls button{width:30px;min-width:30px;height:30px;min-height:30px;font-size:22px}
+ #products .moreDescription{font-size:11px!important;padding:4px 6px!important}
 }
