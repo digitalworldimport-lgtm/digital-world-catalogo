@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const app=await readFile(new URL("../app.js",import.meta.url),"utf8");
 const css=await readFile(new URL("../styles.css",import.meta.url),"utf8");
+const sw=await readFile(new URL("../service-worker.js",import.meta.url),"utf8");
 
 test("la descripción completa queda en la ficha y no se recorta en tarjetas",()=>{
  assert.doesNotMatch(app,/moreDescription|descriptionPreview|data-more/);
@@ -29,4 +30,9 @@ test("Compartir mantiene el menú nativo como primera acción y la copia como al
  assert.match(app,/productLink\(p\),data=\{title:p\.name,text:p\.name\+" · "\+shortCode\(p\),url\}/);
  assert.match(app,/navigator\.clipboard\?\.writeText/);
  assert.match(app,/notify\("Enlace de "\+p\.name\+" copiado"\)/);
+});
+
+
+test("la caché del navegador invalida los recursos anteriores a Orden 28",()=>{
+ assert.match(sw,/const CACHE="dw-catalog-shell-order28-v1"/);
 });
