@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const app=await readFile(new URL("../app.js",import.meta.url),"utf8");
+const css=await readFile(new URL("../styles.css",import.meta.url),"utf8");
+
+test("la descripción completa queda en la ficha y no se recorta en tarjetas",()=>{
+ assert.doesNotMatch(app,/moreDescription|descriptionPreview|data-more/);
+ assert.match(app,/summary\.textContent=more\.open\?/);
+ assert.match(app,/p\.description\?'<section><h3>/);
+});
+
+test("al abrir la descripción crea desplazamiento útil antes de la botonera",()=>{
+ assert.match(app,/if\(!more\.open\|\|!matchMedia\("\(max-width:700px\)"\)\.matches\)return/);
+ assert.match(app,/delta=tr\.top-\(ir\.top\+56\)/);
+ assert.match(app,/info\.scrollBy\(\{top:delta,behavior:"smooth"\}\)/);
+ assert.match(css,/\.detailActions\{order:2;position:sticky;bottom:0/);
+ assert.match(css,/\.detailInfo\{[^}]*overflow-y:auto/);
+ assert.match(css,/\.detailMore\[open\] \.detailMoreContent\{padding-bottom:calc\(140px \+ env\(safe-area-inset-bottom\)\)\}/);
+});
+
+test("los precios de las tarjetas quedan alineados a la derecha",()=>{
+ assert.match(css,/#products \.cardBody>\.price\{[^}]*justify-content:flex-end[^}]*text-align:right/);
+});
+
+test("Compartir mantiene el menú nativo como primera acción y la copia como alternativa",()=>{
+ assert.match(app,/box\.querySelector\('\[data-detail-share\]'\)\.onclick=\(\)=>shareProduct\(p\)/);
+ assert.match(app,/if\(typeof navigator\.share==="function"\)\{try\{await navigator\.share\(data\)/);
+ assert.match(app,/productLink\(p\),data=\{title:p\.name,text:p\.name\+" · "\+shortCode\(p\),url\}/);
+ assert.match(app,/navigator\.clipboard\?\.writeText/);
+ assert.match(app,/notify\("Enlace de "\+p\.name\+" copiado"\)/);
+});
