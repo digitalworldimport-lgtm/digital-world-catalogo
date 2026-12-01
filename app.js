@@ -211,3 +211,4 @@ $("#promoOnly").onchange=resetRender;$("#favoritesOnly").onchange=resetRender;do
 }
 initialize();
 (function(){const el=document.getElementById("themeMode");if(!el)return;let mode="auto";try{const saved=localStorage.getItem("dw-theme");if(["auto","light","dark"].includes(saved))mode=saved}catch{}el.value=mode;document.documentElement.dataset.theme=mode;el.addEventListener("change",()=>{document.documentElement.dataset.theme=el.value;try{localStorage.setItem("dw-theme",el.value)}catch{}})})();
+
