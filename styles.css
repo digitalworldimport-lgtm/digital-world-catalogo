@@ -1078,3 +1078,10 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
 }
 
 .railToggle:has(#favoritesOnly:checked) .railIcon svg{color:#FF3040!important;stroke:#FF3040!important;fill:#FF3040!important}
+
+/* O30: mantener cuatro iconos simétricos y Comprar legible en escritorio */
+#products .cardActions,.detailActions{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#products .cardActions .buyButton,.detailActions .detailBuy{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important}
+
+/* O30: el contenedor de acciones debe crecer con su segunda fila */
+#products .cardActions{flex:0 0 auto!important;height:auto!important}

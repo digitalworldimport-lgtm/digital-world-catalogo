@@ -13,3 +13,7 @@ test('O30 crea caché versionada sin borrar cachés anteriores',()=>{assert.ok(s
 test('O30 la lupa fuerza la apertura y foco de búsqueda',()=>{const html=readFile(new URL('../index.html',import.meta.url),'utf8');return html.then(s=>{assert.ok(s.includes('searchPanel.hidden=false'));assert.ok(s.includes('search.focus({preventScroll:true})'))})});
 
 test('O30 el script de navegación no contiene la línea residual que lo rompía',async()=>{const h=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(!h.includes('p.focus()}sync()});'))});
+
+test('O30 Comprar ocupa una fila completa en tarjetas y ficha ampliada',()=>assert.ok(css.includes('#products .cardActions .buyButton,.detailActions .detailBuy{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important}')));
+
+test('O30 la botonera de tarjetas crece para no recortar Comprar',()=>assert.ok(css.includes('#products .cardActions{flex:0 0 auto!important;height:auto!important}')));
