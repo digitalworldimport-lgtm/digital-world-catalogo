@@ -1,3 +1,9 @@
+
+
+
+
+
+
 :root{--orange:#ff7900;--black:#080808;--ink:#171717;--paper:#f6f6f4;--white:#fff;--muted:#6b6b6b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink)}
 header{min-height:76px;background:var(--black);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px max(5vw,20px);position:sticky;top:0;z-index:5;border-bottom:3px solid var(--orange)}
@@ -992,3 +998,38 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
 .brandHeader .brandLogoFrame .brandLogo{width:86%!important;height:86%!important}
 .brandHeader .brandCopy{max-width:calc(100% - 82px)!important;line-height:1.12}
 .brandHeader .brandCopy h1{font-size:clamp(18px,5vw,21px)!important;margin:0 0 2px!important}
+.brandHeader .brandCopy p{font-size:clamp(10px,2.8vw,12px)!important;line-height:1.15!important;margin:2px 0!important}
+.brandHeader .headerSocials{gap:5px!important;margin-top:3px}
+.brandHeader .headerSocials a{min-width:30px!important;width:30px!important;height:30px!important}
+.brandHeader .headerSocials svg{width:23px!important;height:23px!important}
+#categories{margin:8px 0 6px!important;overflow:hidden}
+.categoryRail{gap:5px!important;padding:4px 7px 8px!important;justify-content:flex-start!important}
+.categoryRail .chip.visualChip{flex:0 0 58px!important;gap:3px!important;font-size:10px!important;line-height:1.1!important}
+.visualChip .categoryIcon{width:40px!important;height:40px!important}
+
+
+.categoryGlyph{width:23px!important;height:23px!important}
+#products .cardActions{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding-top:6px!important}
+#products .cardActions .actionButton.compactIcon{width:38px!important;height:38px!important;min-height:38px!important;max-height:38px!important}
+#products .cardActions .buyButton{grid-column:1/-1!important;width:100%!important;height:38px!important;min-height:38px!important}
+.detailActions{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:8px 0 4px!important}
+.detailActions .detailBuy{grid-column:1/-1!important;width:100%!important;height:40px!important;min-height:40px!important}
+}
+
+.railToggle:has(#favoritesOnly:checked) .railIcon svg{color:#FF3040!important;stroke:#FF3040!important;fill:#FF3040!important}
+
+/* O30: mantener cuatro iconos simétricos y Comprar legible en escritorio */
+#products .cardActions,.detailActions{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#products .cardActions .buyButton,.detailActions .detailBuy{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important}
+
+/* O30: el contenedor de acciones debe crecer con su segunda fila */
+#products .cardActions{flex:0 0 auto!important;height:auto!important}
+
+/* O30: no truncar el delivery en tarjetas móviles */
+@media(max-width:600px){#products .delivery{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2!important}}
+
+/* O30: permitir altura completa al texto multilinea de delivery */
+@media(max-width:600px){#products .delivery{height:auto!important;max-height:none!important}}
+
+/* O30: liberar la base flex de delivery para permitir dos lineas */
+@media(max-width:600px){#products .delivery{flex:0 0 auto!important;min-height:0!important}}
