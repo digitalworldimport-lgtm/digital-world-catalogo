@@ -42,3 +42,28 @@ test("O38 advances only the lab cache and stylesheet version",()=>{
   assert.ok(index.includes('href="styles.css?v=order38-navigation-share-r1"'));
   assert.doesNotMatch(worker,/caches\.delete/);
 });
+
+
+test("O38 el menú nativo recibe solo la raíz del origen activo",async()=>{
+  const start=app.indexOf("async function shareCatalog(){");
+  const end=app.indexOf("async function shareProduct(p)",start);
+  assert.ok(start>=0&&end>start);
+  const source=app.slice(start,end);
+  let shared=null,copied=false;
+  const share=new Function("navigator","location","document","notify",source+";return shareCatalog;")({share:async payload=>{shared=payload},clipboard:{writeText:async()=>{copied=true}}},{origin:"https://digital-world-catalogo-v2-lab.pages.dev"}, {},()=>{});
+  await share();
+  assert.equal(shared.url,"https://digital-world-catalogo-v2-lab.pages.dev/");
+  assert.equal(copied,false);
+});
+
+test("O38 copia el enlace raíz cuando el menú nativo no está disponible",async()=>{
+  const start=app.indexOf("async function shareCatalog(){");
+  const end=app.indexOf("async function shareProduct(p)",start);
+  assert.ok(start>=0&&end>start);
+  const source=app.slice(start,end);
+  let copied=null,message=null;
+  const share=new Function("navigator","location","document","notify",source+";return shareCatalog;")({clipboard:{writeText:async url=>{copied=url}}},{origin:"https://digital-world-catalogo-v2-lab.pages.dev"}, {},value=>{message=value});
+  await share();
+  assert.equal(copied,"https://digital-world-catalogo-v2-lab.pages.dev/");
+  assert.equal(message,"Enlace del catálogo copiado");
+});
