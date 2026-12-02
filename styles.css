@@ -1113,3 +1113,42 @@ html[data-theme="dark"] #products .cardBody .promoLabel,html[data-theme="dark"] 
 .detailZoom img{touch-action:pan-y pinch-zoom;transform-origin:center;transition:transform .22s ease-out}
 .detailZoom img.is-pinching{transition:none}
 @media(prefers-reduced-motion:reduce){.detailInstagramCounter,.detailZoom img{transition:none!important}}
+
+
+/* ORDEN 37 — ficha compacta según referencia aprobada */
+#products .card{box-sizing:border-box!important;overflow:hidden!important;border:1px solid #383B41!important;border-radius:18px!important;background:#101114!important;color:#F5F5F5!important;box-shadow:0 3px 12px rgba(0,0,0,.18)!important}
+#products .cardBody{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;grid-template-areas:"title title" "code delivery" "price price" "actions actions" "panel panel";align-content:start!important;align-items:center!important;gap:6px 10px!important;box-sizing:border-box!important;padding:14px 14px 16px!important;background:#101114!important;color:#F5F5F5!important}
+#products .cardBody>.category{display:none!important}
+#products .cardBody>h3{grid-area:title!important;align-self:start!important;box-sizing:border-box!important;min-height:var(--card-title-row-height,0px)!important;height:auto!important;margin:0!important;color:#F5F5F5!important;font-size:18px!important;font-weight:750!important;line-height:1.16!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
+#products .cardBody>.cardCode{grid-area:code!important;align-self:center!important;box-sizing:border-box!important;display:block!important;width:100%!important;height:auto!important;min-height:20px!important;margin:0!important;padding:1px 10px 1px 0!important;border-right:1px solid #AEB3BB!important;color:#C5C9CF!important;font-size:12px!important;font-weight:600!important;line-height:1.25!important;overflow:visible!important}
+#products .cardBody>.delivery{grid-area:delivery!important;align-self:center!important;justify-self:stretch!important;box-sizing:border-box!important;height:auto!important;min-height:20px!important;margin:0!important;color:#63EE7D!important;font-size:13px!important;font-weight:750!important;line-height:1.2!important;text-align:right!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important}
+#products .cardBody>.price{grid-area:price!important;display:flex!important;flex:0 0 auto!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px 10px!important;box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:1px 0!important;padding:0!important;color:#F5F5F5!important;text-align:left!important;font-size:24px!important;line-height:1.1!important}
+#products .cardBody>.price .promoLabel{display:none!important}
+#products .cardBody>.price .promoValues{display:contents!important}
+#products .cardBody>.price .promoValues del{color:#AEB3BB!important;font-size:14px!important;font-weight:600!important;line-height:1.2!important}
+#products .cardBody>.price .promoValues strong,#products .cardBody>.price .regularPrice{color:#FF7900!important;font-size:26px!important;font-weight:850!important;line-height:1.05!important;text-shadow:none!important}
+#products .cardBody>.price .savings{display:inline-flex!important;align-items:center!important;box-sizing:border-box!important;margin:0 0 0 auto!important;padding:4px 9px!important;border:1.5px solid #A7E849!important;border-radius:999px!important;background:transparent!important;color:#83E98E!important;font-size:12px!important;font-weight:750!important;line-height:1.15!important;white-space:nowrap!important}
+#products .cardBody>.cardActions{grid-area:actions!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center!important;gap:5px!important;width:100%!important;height:auto!important;margin:0!important;padding:2px 0 0!important;background:transparent!important;box-shadow:none!important}
+#products .cardActions .actionButton.compactIcon{display:grid!important;place-items:center!important;box-sizing:border-box!important;width:min(100%,44px)!important;min-width:0!important;height:44px!important;min-height:44px!important;max-height:44px!important;justify-self:center!important;margin:0!important;padding:4px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#F5F5F5!important}
+#products .cardActions .actionButton.compactIcon svg{display:block!important;width:28px!important;height:28px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important}
+#products .cardActions .favoriteButton[aria-pressed="true"],#products .cardActions .favoriteButton[aria-pressed="true"] svg{color:#FF3040!important;stroke:#FF3040!important}
+#products .cardActions .buyButton{grid-column:1/-1!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;box-sizing:border-box!important;width:100%!important;height:54px!important;min-height:54px!important;margin:1px 0 0!important;padding:7px 14px!important;border:0!important;border-radius:17px!important;background:#0095F6!important;color:#FFFFFF!important;font-size:20px!important;font-weight:800!important;line-height:1!important;box-shadow:none!important}
+#products .cardActions .buyButton svg{display:block!important;width:30px!important;height:30px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important}
+#products .cardActions .buyButton .buyLabel{display:inline!important}
+#products .cardBody>.buyPanel{grid-area:panel!important;min-width:0!important}
+@media(max-width:600px){
+ #products .cardBody{gap:5px 7px!important;padding:9px 9px 11px!important}
+ #products .cardBody>h3{font-size:14px!important;line-height:1.18!important}
+ #products .cardBody>.cardCode{min-height:18px!important;padding-right:6px!important;font-size:10px!important;line-height:1.2!important}
+ #products .cardBody>.delivery{min-height:18px!important;font-size:11px!important;line-height:1.18!important}
+ #products .cardBody>.price{column-gap:6px!important;row-gap:4px!important;font-size:20px!important}
+ #products .cardBody>.price .promoValues del{font-size:11px!important}
+ #products .cardBody>.price .promoValues strong,#products .cardBody>.price .regularPrice{font-size:20px!important}
+ #products .cardBody>.price .savings{margin-left:0!important;padding:3px 7px!important;font-size:10px!important}
+ #products .cardActions{gap:3px!important;padding-top:1px!important}
+ #products .cardActions .actionButton.compactIcon{height:40px!important;min-height:40px!important;max-height:40px!important}
+ #products .cardActions .actionButton.compactIcon svg{width:24px!important;height:24px!important}
+ #products .cardActions .buyButton{height:46px!important;min-height:46px!important;border-radius:14px!important;font-size:17px!important}
+ #products .cardActions .buyButton svg{width:25px!important;height:25px!important}
+}
+@media(max-width:360px){#products .cardBody{padding-left:7px!important;padding-right:7px!important;column-gap:5px!important}#products .cardBody>.delivery{font-size:10px!important}}

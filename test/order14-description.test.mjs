@@ -36,8 +36,9 @@ test("Compartir mantiene el menú nativo como primera acción y la copia como al
 });
 
 
-test("la caché del navegador invalida los recursos anteriores a Orden 34",()=>{
- assert.match(sw,/const CACHE="dw-catalog-shell-order34-unified-gallery-order35-arrows-swipe-commercial-bar"/);
+test("la caché del navegador usa la versión vigente sin borrar versiones anteriores",()=>{
+ assert.match(sw,/const CACHE="dw-catalog-shell-order37-compact-ficha"/);
+ assert.doesNotMatch(sw,/caches\.delete/);
 });
 
 test("el rótulo comercial Juguetes conserva la categoría interna y los filtros",()=>{

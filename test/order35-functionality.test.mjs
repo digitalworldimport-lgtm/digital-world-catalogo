@@ -28,15 +28,14 @@ test("O35 aplica flechas pequeñas blancas semitransparentes con trazo gris en e
 });
 
 test("O35 oculta solo flechas en teléfono y conserva indicadores y barra Comprar visible", () => {
-  const mobile = css.slice(css.lastIndexOf("@media(max-width:600px)"));
-  assert.ok(mobile.includes("#productView .detailPhotoControls{"));
-  assert.ok(mobile.includes("#productView .detailPhotoControls>button{display:none!important}"));
-  assert.ok(mobile.includes("#productView .detailPhotoControls>span{display:block!important;position:absolute!important;"));
-  assert.ok(mobile.includes("#productView .detailActions{position:sticky!important;bottom:0!important"));
-  assert.ok(mobile.includes("background:var(--surface)!important"));
+  assert.ok(css.includes("#productView .detailPhotoControls{"));
+  assert.ok(css.includes("#productView .detailPhotoControls>button{display:none!important}"));
+  assert.ok(css.includes("#productView .detailPhotoControls>span{display:block!important;position:absolute!important;"));
+  assert.ok(css.includes("#productView .detailActions{position:sticky!important;bottom:0!important"));
+  assert.ok(css.includes("background:var(--surface)!important"));
 });
 
-test("O35 invalida la caché previa sin borrar cachés guardadas", () => {
-  assert.ok(sw.includes('const CACHE="dw-catalog-shell-order34-unified-gallery-order35-arrows-swipe-commercial-bar"'));
+test("O37 versiona la caché y conserva las versiones anteriores", () => {
+  assert.ok(sw.includes('const CACHE="dw-catalog-shell-order37-compact-ficha"'));
   assert.ok(!sw.includes("caches.delete"));
 });

@@ -41,6 +41,7 @@ test('full gallery gesture clears cancellation and routes horizontal/vertical sw
   assert.match(source, /gestureBlocked=target=>!!target\?\.closest\?\.\('\.detailThumbnails,a,summary,details,input,button:not\(\.detailZoom\)'\)/);
 });
 
-test('detail photo zone reserves touch gestures for its image navigator', () => {
-  assert.match(css, /\.detailZoom\{[^}]*touch-action:none/);
+test('detail photo zone preserves browser pinch zoom and vertical page movement', () => {
+  assert.match(css, /\.detailZoom\{[^}]*touch-action:pan-y pinch-zoom/);
+  assert.doesNotMatch(css, /touch-action:none/);
 });

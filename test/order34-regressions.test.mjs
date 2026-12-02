@@ -53,8 +53,8 @@ test("O34 el acceso comercial público permanece en solo lectura", async () => {
   assert.equal((await response.json()).products[0].product_id, "DW-SON-001");
 });
 
-test("O34 renueva la caché sin eliminar cachés anteriores", () => {
-  assert.ok(sw.includes("dw-catalog-shell-order34-unified-gallery"));
+test("O35 conserva la caché vigente sin eliminar cachés anteriores", () => {
+  assert.ok(sw.includes("dw-catalog-shell-order37-compact-ficha"));
   assert.ok(!sw.includes("caches.delete"));
 });
 
