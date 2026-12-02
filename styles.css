@@ -1004,3 +1004,18 @@ html[data-theme="light"] #products .category,html[data-theme="light"] .categoryR
 @media(max-width:700px){
   .categoryRail .chip.visualChip,.subcategories .chip.visualChip{font-weight:800}
 }
+
+/* Ajuste de especificidad: vence las reglas históricas del contenedor #categories */
+#categories .visualChip .categoryIcon{
+  background:#1C2025!important;
+  color:#FFFFFF!important;
+  border:0!important;
+  box-shadow:0 0 0 1px #606265,0 0 0 3px #BBBCBD!important;
+}
+#categories .visualChip.active .categoryIcon{
+  outline:0!important;
+  box-shadow:0 0 0 1px #606265,0 0 0 3px #BBBCBD!important;
+  transform:scale(1.03);
+  filter:drop-shadow(0 0 2px #FF7900);
+}
+#categories .visualChip{font-weight:800!important}

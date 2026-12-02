@@ -55,3 +55,10 @@ test("la identidad visual O29 conserva el logo y diferencia estados de acciones"
  assert.match(css,/\.consultButton/);
  assert.match(css,/\.buyButton/);
 });
+
+test("categorías usan carbón, doble aro muestreado y acentos oficiales",()=>{
+ assert.match(css,/#categories \.visualChip \.categoryIcon\{[^}]*background:#1C2025!important[^}]*#606265[^}]*#BBBCBD/);
+ assert.match(css,/conic-gradient\(from -48deg,#FF7900 0deg 300deg,#1877F2 300deg 330deg,#FF7900 330deg 360deg\)/);
+ assert.match(css,/stroke:#FFFFFF/);
+ assert.match(css,/#categories \.visualChip\{font-weight:800!important/);
+});
