@@ -1023,7 +1023,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
 #products .cardActions .buyButton,.detailActions .detailBuy{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important}
 
 /* Orden 32: primer botón centrado bajo el logotipo; intervalo uniforme en PC. */
-@media(min-width:701px){#categories .categoryRail{box-sizing:border-box;width:calc(100% - clamp(0px,8.25vw,152px));margin-left:clamp(0px,8.25vw,152px);gap:21px}.categoryRail .chip.visualChip{min-width:0!important;width:88px!important;flex:0 0 88px!important;font-size:11px!important}}
+@media(min-width:701px){#categories .categoryRail{box-sizing:border-box;width:calc(100% - clamp(0px,8.25vw,152px));margin-left:clamp(0px,8.25vw,152px);gap:21px;padding-top:8px!important}.categoryRail .chip.visualChip{min-width:0!important;width:88px!important;flex:0 0 88px!important;font-size:11px!important}}
 /* Iconos planos: trazos blancos con acentos naranjas sin cambiar su significado. */
 .categoryRail .visualChip[data-c="Todos"] .categoryGlyph rect:last-child{stroke:#FE6901!important}
 .categoryRail .visualChip[data-c="Muñecas"] .categoryGlyph circle{stroke:#FE6901!important}

@@ -14,6 +14,7 @@ test('O32 fija el logotipo de escritorio y escala su marco móvil',()=>{
 test('O32 iguala círculos, separación y centro inicial en escritorio',()=>{
  assert.ok(css.includes('#categories .visualChip .categoryIcon{width:84px;height:84px}'));
  assert.ok(css.includes('margin-left:clamp(0px,8.25vw,152px);gap:21px'));
+ assert.ok(css.includes('margin-left:clamp(0px,8.25vw,152px);gap:21px;padding-top:8px!important'));
  assert.ok(css.includes('width:88px!important;flex:0 0 88px!important'));
 });
 test('O32 conserva escala móvil y desplazamiento horizontal sin desbordar el documento',()=>{
