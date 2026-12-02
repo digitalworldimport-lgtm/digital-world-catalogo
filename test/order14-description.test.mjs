@@ -57,14 +57,22 @@ test("la identidad visual O29 conserva el logo y diferencia estados de acciones"
  assert.match(css,/\.buyButton/);
 });
 
-test("O31 reproduce los aros planos muestreados sin capas CSS",()=>{
+test("O31 conserva los aros de categorías y el logo usa doble aro muestreado",()=>{
  assert.match(html,/class="brandRingGraphic"/);
- assert.match(app,/class="categoryRings"/);
- assert.match(app,/class="categoryGlyph"/);
- for(const c of ["#2B3036","#25292E","#FE6901","#0073F9"])assert.ok(html.includes(c)||app.includes(c),c);
- assert.match(app,/M69\.5 16\.2A39 39 0 0 1 83\.8 30\.5/);
- assert.match(css,/\.categoryRings/);
- assert.match(css,/\.categoryGlyph/);
- assert.doesNotMatch(css,/conic-gradient|brandLogoFrame::before|categoryIcon::before|categoryIcon::after/);
- assert.match(css,/background:#1C2025!important/);
+ const start=html.indexOf('<svg class="brandRingGraphic"');
+ const stop=html.indexOf('</svg>',start);
+ const logoSvg=start>=0&&stop>=0?html.slice(start,stop+6):"";
+ assert.ok(logoSvg);
+ assert.equal(logoSvg.split('class="outerInstagramRing"').length-1,72);
+ assert.ok(logoSvg.includes('stroke="#FE6901" stroke-width="3"'));
+ assert.ok(logoSvg.includes('M70 15.4A40 40 0 0 1 84.6 30'));
+ assert.ok(logoSvg.includes('stroke="#0073F9"'));
+ assert.ok(!logoSvg.includes('#2B3036')&&!logoSvg.includes('#25292E'));
+ assert.ok(app.includes('class="categoryRings"'));
+ assert.ok(app.includes('class="categoryGlyph"'));
+ assert.ok(app.includes('M69.5 16.2A39 39 0 0 1 83.8 30.5'));
+ assert.ok(css.includes('.categoryRings'));
+ assert.ok(css.includes('.categoryGlyph'));
+ assert.ok(!css.includes('conic-gradient')&&!css.includes('brandLogoFrame::before')&&!css.includes('categoryIcon::before')&&!css.includes('categoryIcon::after'));
+ assert.ok(css.includes('background:#1C2025!important'));
 });
