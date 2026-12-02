@@ -1163,3 +1163,22 @@ html[data-theme="dark"] #products .cardBody>.delivery,html[data-theme="auto"] #p
 #products .cardBody>.cardCode,#products .cardBody>.delivery{height:42px!important;min-height:42px!important;max-height:42px!important}
 #products .cardBody>.price{height:58px!important;min-height:58px!important;max-height:58px!important}
 @media(max-width:600px){#products .cardBody>.cardCode,#products .cardBody>.delivery{height:42px!important;min-height:42px!important;max-height:42px!important}#products .cardBody>.price{height:46px!important;min-height:46px!important;max-height:46px!important}}
+/* O38: responsive category and subcategory navigation */
+header.brandHeader{position:relative}
+#categories{box-sizing:border-box;width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;overflow:visible!important}
+.categoryScroll{box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;max-width:none;min-width:0;margin:0}
+.categoryRail,.subcategories{box-sizing:border-box;flex:1 1 0%;width:100%!important;max-width:none!important;min-width:0;margin:0!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch;scroll-padding-inline:10px;padding:10px 8px!important;scroll-behavior:smooth}
+.categoryRail::-webkit-scrollbar,.subcategories::-webkit-scrollbar{display:none}
+.categoryRail{justify-content:center!important}
+.subcategories{justify-content:center!important}
+.categoryScroll.is-overflowing .categoryRail,.categoryScroll.is-overflowing .subcategories{justify-content:flex-start!important}
+.categoryScrollArrow{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border:1px solid var(--line)!important;border-radius:50%;background:transparent!important;color:var(--muted)!important;box-shadow:none!important;font:500 18px/1 system-ui,sans-serif;cursor:pointer}
+.categoryScrollArrow[hidden]{display:none!important}
+.categoryScrollArrow:disabled{opacity:.3;cursor:default}
+.categoryScrollArrow:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#shareCatalog{position:absolute;top:10px;right:clamp(10px,2vw,24px);z-index:2;display:grid;place-items:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border:0!important;border-radius:0;background:transparent!important;color:#171717!important;box-shadow:none!important;cursor:pointer}
+#shareCatalog svg{display:block;width:24px;height:24px}
+html[data-theme="dark"] #shareCatalog{color:#fff!important}
+@media(prefers-color-scheme:dark){html[data-theme="auto"] #shareCatalog{color:#fff!important}}
+@media(max-width:700px){.categoryScrollArrow{display:none!important}}
+@media(prefers-reduced-motion:reduce){.categoryRail,.subcategories{scroll-behavior:auto}}
