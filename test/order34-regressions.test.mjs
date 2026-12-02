@@ -23,9 +23,14 @@ test("O34 muestra completo el nombre y alinea títulos por fila", () => {
 });
 
 test("O34 unifica los controles de fotos y variantes sobre la imagen", () => {
-  assert.match(app, /galleryControls cardGalleryControls modelGalleryControls/);
-  assert.match(app, /\+photo\+galleryArrows\+modelNav\+'<\/div><div class="cardBody">/);
-  assert.doesNotMatch(app, /'<div class="modelNav"/);
+  assert.match(app, /galleryControls cardGalleryControls/);
+  assert.match(app, /data-card-navigation=/);
+  assert.match(app, /function stepCardNavigation\(/);
+  assert.match(app, /data-card-navigation-count/);
+  assert.match(app, /if\(nextPhoto>=0&&nextPhoto<imgs\.length\)\{selectGalleryImage\(card,variant,nextPhoto\)/);
+  assert.match(app, /updateCollectionCard\(base\.id,next\.id\)/);
+  assert.doesNotMatch(app, /data-model=/);
+  assert.doesNotMatch(app, /modelGalleryControls/);
   assert.match(css, /border-radius:50%!important;background:#080808!important;color:#fff!important/);
 });
 

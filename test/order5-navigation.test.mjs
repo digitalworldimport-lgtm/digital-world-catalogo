@@ -30,15 +30,15 @@ test('photo swipe only changes a model or gallery after a horizontal gesture', (
   const handler = source.slice(at, end);
   assert.match(handler, /classifySwipe\(dx,dy/);
   assert.match(handler, /!==\s*'horizontal'/);
-  assert.match(handler, /moveModel\(/);
-  assert.match(handler, /selectGalleryImage\(/);
+  assert.match(handler, /stepCardNavigation\(/);
 });
 
-test('detail image gesture clears cancellation and routes horizontal/vertical swipes separately', () => {
-  assert.match(source, /ficha\.ontouchcancel=\(\)=>\{start=null\}/);
+test('full gallery gesture clears cancellation and routes horizontal/vertical swipes separately', () => {
+  assert.match(source, /const galleryArea=box\.querySelector\('\.detailGallery'\)/);
+  assert.match(source, /galleryArea\.addEventListener\('touchcancel',\(\)=>\{start=null\}/);
   assert.match(source, /classifySwipe\(dx,dy,\{threshold:48,ratio:1\.35\}\)==='horizontal'/);
   assert.match(source, /classifySwipe\(dx,dy,\{threshold:75,ratio:1\.3\}\)==='vertical'/);
-  assert.match(source, /s\.target\.closest\('a,summary,details,input'\)/);
+  assert.match(source, /gestureBlocked=target=>!!target\?\.closest\?\.\('\.detailThumbnails,a,summary,details,input,button:not\(\.detailZoom\)'\)/);
 });
 
 test('detail photo zone reserves touch gestures for its image navigator', () => {
