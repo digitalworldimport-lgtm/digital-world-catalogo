@@ -961,3 +961,46 @@ html[data-theme="light"] #products .category,html[data-theme="light"] .categoryR
 }
 @media(min-width:701px) and (max-width:900px){.brandLogoFrame{width:96px;height:96px;flex-basis:96px}.brandLogoFrame::before{width:84px;height:84px}}
 
+
+/* Orden 29 — categorías: tonos muestreados de la referencia histórica order8-after-grid-preview.png */
+.categoryRail .chip.visualChip,
+.subcategories .chip.visualChip{
+  color:var(--ink);
+  font-weight:800;
+  line-height:1.2;
+  text-align:center;
+}
+.visualChip .categoryIcon{
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  background:#1C2025;
+  color:#FFFFFF;
+  border:0;
+  box-shadow:0 0 0 1px #606265,0 0 0 3px #BBBCBD;
+}
+.visualChip .categoryIcon::before{
+  content:"";
+  position:absolute;
+  inset:4px;
+  z-index:0;
+  border-radius:50%;
+  background:conic-gradient(from -48deg,#FF7900 0deg 300deg,#1877F2 300deg 330deg,#FF7900 330deg 360deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  pointer-events:none;
+}
+.visualChip .categoryIcon svg{
+  position:relative;
+  z-index:1;
+  stroke:#FFFFFF;
+  color:#FFFFFF;
+}
+.visualChip.active .categoryIcon{
+  outline:0;
+  transform:scale(1.03);
+  filter:drop-shadow(0 0 2px #FF7900);
+}
+@media(max-width:700px){
+  .categoryRail .chip.visualChip,.subcategories .chip.visualChip{font-weight:800}
+}
