@@ -1157,3 +1157,9 @@ html[data-theme="dark"] #products .cardBody .promoLabel,html[data-theme="dark"] 
 html[data-theme="dark"] #products .cardBody>.delivery,html[data-theme="auto"] #products .cardBody>.delivery{color:#63EE7D!important}
 #products .cardBody>.cardCode,#products .cardBody>.delivery{min-height:26px!important}
 @media(max-width:600px){#products .cardBody>.cardCode,#products .cardBody>.delivery{min-height:42px!important}#products .cardBody>.price{min-height:46px!important}}
+
+
+/* Orden 37: alturas estables para mantener alineadas las acciones cuando se envuelven precios y delivery */
+#products .cardBody>.cardCode,#products .cardBody>.delivery{height:42px!important;min-height:42px!important;max-height:42px!important}
+#products .cardBody>.price{height:58px!important;min-height:58px!important;max-height:58px!important}
+@media(max-width:600px){#products .cardBody>.cardCode,#products .cardBody>.delivery{height:42px!important;min-height:42px!important;max-height:42px!important}#products .cardBody>.price{height:46px!important;min-height:46px!important;max-height:46px!important}}

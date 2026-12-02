@@ -21,3 +21,9 @@ test("O37 compact card follows the reference and remains legible on mobile",()=>
   assert.ok(index.includes('href="styles.css?v=order37-compact-ficha-r2"'));
   assert.doesNotMatch(worker,/caches\.delete/);
 });
+
+test("O37 commercial rows keep action buttons aligned when text wraps",()=>{
+  assert.ok(css.includes("#products .cardBody>.cardCode,#products .cardBody>.delivery{height:42px!important;min-height:42px!important;max-height:42px!important}"));
+  assert.ok(css.includes("#products .cardBody>.price{height:58px!important;min-height:58px!important;max-height:58px!important}"));
+  assert.ok(css.includes("#products .cardBody>.price{height:46px!important;min-height:46px!important;max-height:46px!important}"));
+});
