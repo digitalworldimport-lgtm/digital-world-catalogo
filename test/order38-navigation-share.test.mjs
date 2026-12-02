@@ -15,7 +15,7 @@ test("O38 category rails are adaptive and keep navigation controls accessible",(
   assert.ok(app.includes('data-scroll-track="categories"'));
   assert.ok(app.includes('data-scroll-track="subcategories"'));
   assert.ok(app.includes('track.scrollWidth>track.clientWidth+1'));
-  assert.ok(app.includes('track.scrollBy({left:Math.max(160,track.clientWidth*.72),behavior:"smooth"})'));
+  assert.ok(app.includes('direction*Math.max(160,track.clientWidth*.72)'));
   assert.ok(css.includes("#categories{box-sizing:border-box;width:100%!important;max-width:none!important"));
   assert.ok(css.includes(".categoryRail{justify-content:center!important}"));
   assert.ok(css.includes(".categoryScroll.is-overflowing .categoryRail,.categoryScroll.is-overflowing .subcategories{justify-content:flex-start!important}"));
