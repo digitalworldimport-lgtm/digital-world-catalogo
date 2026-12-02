@@ -31,7 +31,7 @@ test('O32 aumenta los pictogramas con trazo plano y acentos semánticos',()=>{
  assert.ok(css.includes('.categoryRail .visualChip[data-c="Muñecas"] .categoryGlyph circle{stroke:#FE6901!important}'));
  assert.ok(css.includes('.categoryRail .visualChip[data-c="Amplificadores de casa"] .categoryGlyph circle:last-of-type{stroke:#FE6901!important}'));
 });
-test('O32 versiona el shell y conserva sin borrar las cachés históricas',()=>{
- assert.ok(sw.includes('dw-catalog-shell-order32-v2-ringfix'));
+test('O33 versiona el shell y conserva sin borrar las cachés históricas',()=>{
+ assert.ok(sw.includes('dw-catalog-shell-order33-product-cards'));
  assert.ok(!sw.includes('caches.delete'));
 });

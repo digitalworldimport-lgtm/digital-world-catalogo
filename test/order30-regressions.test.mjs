@@ -10,7 +10,7 @@ test('O30 exclusividad entre filtros promo y favoritos',()=>{assert.ok(app.inclu
 test('O30 seleccionar categoría limpia búsqueda y filtros temporales',()=>{assert.ok(app.includes('$("#search").value="";$("#searchClear").hidden=true;$("#promoOnly").checked=false;$("#favoritesOnly").checked=false'))});
 test('O30 compartir usa icono avión delineado',()=>assert.ok(app.includes('<path d="m22 2-7 20-4-9-9-4 20-7Z"/>')));
 test('O30 conserva colores exactos y barra plana',()=>{for(const c of ['#FF3040','#0095F6','#1C2025'])assert.ok(css.includes(c),c);assert.ok(css.includes('box-shadow:none!important'))});
-test('O30 crea caché versionada sin borrar cachés anteriores',()=>{assert.ok(sw.includes('dw-catalog-shell-order32-v2-ringfix'));assert.ok(!sw.includes('caches.delete'))});
+test('O33 crea caché versionada sin borrar cachés anteriores',()=>{assert.ok(sw.includes('dw-catalog-shell-order33-product-cards'));assert.ok(!sw.includes('caches.delete'))});
 test('O30 la lupa fuerza la apertura y foco de búsqueda',()=>{const html=readFile(new URL('../index.html',import.meta.url),'utf8');return html.then(s=>{assert.ok(s.includes('searchPanel.hidden=false'));assert.ok(s.includes('search.focus({preventScroll:true})'))})});
 
 test('O30 el script de navegación no contiene la línea residual que lo rompía',async()=>{const h=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(!h.includes('p.focus()}sync()});'))});

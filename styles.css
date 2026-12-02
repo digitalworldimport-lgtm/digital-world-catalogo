@@ -1040,4 +1040,32 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
 @media(max-width:600px){#products .delivery{height:auto!important;max-height:none!important}}
 
 /* O30: liberar la base flex de delivery para permitir dos lineas */
-@media(max-width:600px){#products .delivery{flex:0 0 auto!important;min-height:0!important}}
+@media(max-width:600px){#products .delivery{flex:0 0 auto!important;min-height:0!important}}/* ORDEN 33 — refinamiento tipográfico y cromático de las tarjetas de producto */
+#products .card{background:#FFFFFF!important;color:#222222!important}
+#products .cardBody .category{display:block;color:#A5ABB3!important;font-size:11px!important;font-weight:700!important;line-height:1.25!important;letter-spacing:.03em!important;margin:0 0 5px!important}
+#products .cardBody h3{color:#222222!important;font-size:18px!important;font-weight:700!important;line-height:1.2!important;margin:0 0 5px!important;min-height:0!important}
+#products .cardBody .code{display:block;color:#A5ABB3!important;font-size:12px!important;font-weight:500!important;line-height:1.25!important;margin:0 0 5px!important}
+#products .cardBody>.price{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:5px 0 7px!important;text-align:left!important;font-size:24px!important;line-height:1.15!important}
+#products .cardBody .promoLabel{display:block;color:#FF7900!important;font-size:11px!important;font-weight:700!important;line-height:1.2!important;margin:0 0 3px!important}
+#products .cardBody .promoValues{display:flex!important;align-items:baseline!important;gap:8px!important;flex-wrap:wrap!important;line-height:1.1!important}
+#products .cardBody .promoValues del{color:#A5ABB3!important;font-size:14px!important;font-weight:500!important;line-height:1.2!important}
+#products .cardBody .promoValues strong,#products .cardBody .regularPrice{color:#FF7900!important;font-size:24px!important;font-weight:800!important;line-height:1.1!important;text-shadow:0 1px 1px rgba(0,0,0,.16)!important}
+#products .cardBody .savings{display:block;color:#454545!important;font-size:12px!important;font-weight:700!important;line-height:1.25!important;margin:3px 0 0!important}
+#products .cardBody .delivery{color:#222222!important;font-size:13px!important;font-weight:600!important;line-height:1.25!important;margin:0 0 7px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html[data-theme="dark"] #products .card{background:#1B1D21!important;color:#F5F5F5!important}
+html[data-theme="dark"] #products .cardBody h3,html[data-theme="dark"] #products .cardBody .delivery{color:#F5F5F5!important}
+html[data-theme="dark"] #products .cardBody .savings{color:#D1D5DB!important}
+html[data-theme="dark"] #products .cardBody .promoValues strong,html[data-theme="dark"] #products .cardBody .regularPrice{text-shadow:none!important}
+@media(prefers-color-scheme:dark){html[data-theme="auto"] #products .card{background:#1B1D21!important;color:#F5F5F5!important}html[data-theme="auto"] #products .cardBody h3,html[data-theme="auto"] #products .cardBody .delivery{color:#F5F5F5!important}html[data-theme="auto"] #products .cardBody .savings{color:#D1D5DB!important}html[data-theme="auto"] #products .cardBody .promoValues strong,html[data-theme="auto"] #products .cardBody .regularPrice{text-shadow:none!important}}
+@media(max-width:700px){
+ #products .cardBody .category{font-size:9px!important;line-height:1.2!important;margin-bottom:4px!important}
+ #products .cardBody h3{font-size:14px!important;line-height:1.2!important;margin-bottom:4px!important}
+ #products .cardBody .code{font-size:10px!important;line-height:1.2!important;margin-bottom:4px!important}
+ #products .cardBody>.price{font-size:18px!important;margin:4px 0 5px!important}
+ #products .cardBody .promoLabel{font-size:9px!important;margin-bottom:2px!important}
+ #products .cardBody .promoValues{gap:5px!important}
+ #products .cardBody .promoValues del{font-size:11px!important}
+ #products .cardBody .promoValues strong,#products .cardBody .regularPrice{font-size:18px!important}
+ #products .cardBody .savings{font-size:10px!important;line-height:1.2!important;margin-top:2px!important}
+ #products .cardBody .delivery{font-size:11px!important;line-height:1.2!important;margin-bottom:5px!important}
+}
