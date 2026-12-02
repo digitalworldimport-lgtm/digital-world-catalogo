@@ -1003,7 +1003,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
 .brandHeader .headerSocials a{min-width:30px!important;width:30px!important;height:30px!important}
 .brandHeader .headerSocials svg{width:23px!important;height:23px!important}
 #categories{margin:8px 0 6px!important;overflow:hidden}
-.categoryRail{gap:7px!important;padding:4px 7px 8px 27px!important;justify-content:flex-start!important}
+.categoryRail{gap:7px!important;padding:8px 7px 8px 27px!important;justify-content:flex-start!important}
 .categoryRail .chip.visualChip{flex:0 0 73px!important;gap:3px!important;font-size:10px!important;line-height:1.1!important}
 .visualChip .categoryIcon{width:56px!important;height:56px!important}
 

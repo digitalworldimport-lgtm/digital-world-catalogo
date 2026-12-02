@@ -20,6 +20,8 @@ test('O32 conserva escala móvil y desplazamiento horizontal sin desbordar el do
  assert.ok(css.includes('width:56px!important;height:56px!important'));
  assert.ok(css.includes('width:73px!important;flex:0 0 73px!important'));
  assert.ok(css.includes('padding-left:27px!important'));
+ assert.ok(css.includes('padding:8px 7px 8px 27px!important'));
+ assert.ok(css.includes('inset:-6px;width:calc(100% + 12px)'));
  assert.match(css,/@media\(max-width:700px\)\{#categories \.categoryRail\{box-sizing:border-box;width:100%;margin-left:0;padding-left:27px!important/);
 });
 test('O32 aumenta los pictogramas con trazo plano y acentos semánticos',()=>{
@@ -29,6 +31,6 @@ test('O32 aumenta los pictogramas con trazo plano y acentos semánticos',()=>{
  assert.ok(css.includes('.categoryRail .visualChip[data-c="Amplificadores de casa"] .categoryGlyph circle:last-of-type{stroke:#FE6901!important}'));
 });
 test('O32 versiona el shell y conserva sin borrar las cachés históricas',()=>{
- assert.ok(sw.includes('dw-catalog-shell-order32-v1'));
+ assert.ok(sw.includes('dw-catalog-shell-order32-v2-ringfix'));
  assert.ok(!sw.includes('caches.delete'));
 });
