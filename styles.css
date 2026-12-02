@@ -1085,3 +1085,12 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
 
 /* O30: el contenedor de acciones debe crecer con su segunda fila */
 #products .cardActions{flex:0 0 auto!important;height:auto!important}
+
+/* O30: no truncar el delivery en tarjetas móviles */
+@media(max-width:600px){#products .delivery{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2!important}}
+
+/* O30: permitir altura completa al texto multilinea de delivery */
+@media(max-width:600px){#products .delivery{height:auto!important;max-height:none!important}}
+
+/* O30: liberar la base flex de delivery para permitir dos lineas */
+@media(max-width:600px){#products .delivery{flex:0 0 auto!important;min-height:0!important}}

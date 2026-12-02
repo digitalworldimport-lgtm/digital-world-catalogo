@@ -17,3 +17,9 @@ test('O30 el script de navegación no contiene la línea residual que lo rompía
 test('O30 Comprar ocupa una fila completa en tarjetas y ficha ampliada',()=>assert.ok(css.includes('#products .cardActions .buyButton,.detailActions .detailBuy{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important}')));
 
 test('O30 la botonera de tarjetas crece para no recortar Comprar',()=>assert.ok(css.includes('#products .cardActions{flex:0 0 auto!important;height:auto!important}')));
+
+test('O30 delivery móvil conserva la frase completa sin ellipsis',()=>assert.ok(css.includes('#products .delivery{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2!important}')));
+
+test('O30 delivery móvil no limita la altura de varias líneas',()=>assert.ok(css.includes('#products .delivery{height:auto!important;max-height:none!important}')));
+
+test('O30 delivery no conserva una base flex de una sola línea en móvil',()=>assert.ok(css.includes('#products .delivery{flex:0 0 auto!important;min-height:0!important}')));
