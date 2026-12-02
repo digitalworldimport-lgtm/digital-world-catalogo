@@ -32,6 +32,6 @@ test('O32 aumenta los pictogramas con trazo plano y acentos semánticos',()=>{
  assert.ok(css.includes('.categoryRail .visualChip[data-c="Amplificadores de casa"] .categoryGlyph circle:last-of-type{stroke:#FE6901!important}'));
 });
 test('O35 versiona el shell y conserva sin borrar las cachés históricas',()=>{
- assert.ok(sw.includes('dw-catalog-shell-order37-compact-ficha-r3'));
+ assert.ok(sw.includes('dw-catalog-shell-order38-navigation-share-r1'));
  assert.ok(!sw.includes('caches.delete'));
 });
