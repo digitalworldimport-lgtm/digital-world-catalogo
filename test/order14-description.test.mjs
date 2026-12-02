@@ -36,7 +36,7 @@ test("Compartir mantiene el menú nativo como primera acción y la copia como al
 
 
 test("la caché del navegador invalida los recursos anteriores a Orden 29",()=>{
- assert.match(sw,/const CACHE="dw-catalog-shell-order30-v2"/);
+ assert.match(sw,/const CACHE="dw-catalog-shell-order31-v1"/);
 });
 
 test("el rótulo comercial Juguetes conserva la categoría interna y los filtros",()=>{
@@ -56,9 +56,14 @@ test("la identidad visual O29 conserva el logo y diferencia estados de acciones"
  assert.match(css,/\.buyButton/);
 });
 
-test("categorías usan carbón, doble aro muestreado y acentos oficiales",()=>{
- assert.match(css,/#categories \.visualChip \.categoryIcon\{[^}]*background:#1C2025!important[^}]*#606265[^}]*#BBBCBD/);
- assert.match(css,/conic-gradient\(from -48deg,#FF7900 0deg 300deg,#1877F2 300deg 330deg,#FF7900 330deg 360deg\)/);
- assert.match(css,/stroke:#FFFFFF/);
- assert.match(css,/#categories \.visualChip\{font-weight:800!important/);
+test("O31 reproduce los aros planos muestreados sin capas CSS",()=>{
+ assert.match(html,/class="brandRingGraphic"/);
+ assert.match(app,/class="categoryRings"/);
+ assert.match(app,/class="categoryGlyph"/);
+ for(const c of ["#2B3036","#25292E","#FE6901","#0073F9"])assert.ok(html.includes(c)||app.includes(c),c);
+ assert.match(app,/M69\.5 16\.2A39 39 0 0 1 83\.8 30\.5/);
+ assert.match(css,/\.categoryRings/);
+ assert.match(css,/\.categoryGlyph/);
+ assert.doesNotMatch(css,/conic-gradient|brandLogoFrame::before|categoryIcon::before|categoryIcon::after/);
+ assert.match(css,/background:#1C2025!important/);
 });
