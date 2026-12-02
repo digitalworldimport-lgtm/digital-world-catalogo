@@ -43,6 +43,7 @@ test("el rótulo comercial Juguetes conserva la categoría interna y los filtros
  assert.match(app,/function categoryLabel\(c\)\{return c==="Otros juguetes"\?"Juguetes":c\}/);
  assert.match(app,/data-c="\$\{esc\(c\)\}"/);
  assert.match(app,/categoryLabel\(c\)/);
+ assert.match(app,/esc\(categoryLabel\(p\.category\)\)/);
  assert.match(productData,/"Otros juguetes"/);
 });
 
