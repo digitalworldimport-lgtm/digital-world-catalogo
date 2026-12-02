@@ -1,6 +1,6 @@
 
 "use strict";
-const CACHE="dw-catalog-shell-order37-compact-ficha-r3";
+const CACHE="dw-catalog-shell-order38-navigation-share-r1";
 const SHELL=["/","/index.html","/styles.css","/app.js","/products.js","/pwa.js","/manifest.webmanifest","/favicon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(self.clients.claim()));
