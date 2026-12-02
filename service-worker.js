@@ -1,6 +1,6 @@
 
 "use strict";
-const CACHE="dw-catalog-shell-order34-product-cards";
+const CACHE="dw-catalog-shell-order34-unified-gallery";
 const SHELL=["/","/index.html","/styles.css","/app.js","/products.js","/pwa.js","/manifest.webmanifest","/favicon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(self.clients.claim()));

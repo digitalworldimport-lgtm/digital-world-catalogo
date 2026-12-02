@@ -54,7 +54,7 @@ test("O34 el acceso comercial público permanece en solo lectura", async () => {
 });
 
 test("O34 renueva la caché sin eliminar cachés anteriores", () => {
-  assert.ok(sw.includes("dw-catalog-shell-order34-product-cards"));
+  assert.ok(sw.includes("dw-catalog-shell-order34-unified-gallery"));
   assert.ok(!sw.includes("caches.delete"));
 });
 
