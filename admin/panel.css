@@ -2,3 +2,18 @@
 .productLayout{display:flex;align-items:flex-start;gap:24px;flex-wrap:wrap}.productPhoto{width:240px;max-width:100%;height:auto;max-height:320px;object-fit:contain;border-radius:8px;display:block}.productDetails{flex:1;min-width:0}.productDetails h2{margin-top:0}@media(max-width:600px){.productLayout{flex-direction:column;gap:12px}.productPhoto{width:180px}.productDetails{width:100%}}
 
 .historyPanel{margin:16px 0;padding:14px;background:#fff;border:1px solid #ddd;border-radius:8px}.historyHeading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.historyPanel table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}.historyPanel th,.historyPanel td{border-bottom:1px solid #ddd;padding:9px;text-align:left;vertical-align:top;min-width:130px;font-size:13px}.historyPanel td:nth-child(4){min-width:180px}.toolbar label{flex:1;min-width:180px}.toolbar button{white-space:nowrap}
+
+#accessViews{max-width:620px;margin:28px auto}
+#accessViews form,#recoveryComplete,#setupComplete{display:grid;gap:14px;padding:22px;border:1px solid #3c4148;border-radius:12px;background:#171a1e}
+#accessViews h2{margin:0 0 4px}
+#accessViews p{line-height:1.5}
+.passwordField{display:flex;gap:8px;align-items:center}
+.passwordField input{flex:1;min-width:0}
+.eyeToggle{min-width:42px;padding:8px}
+.authActions{display:flex;gap:10px;flex-wrap:wrap}
+#recoveryCodeDisplay,#setupRecoveryCode{display:block;overflow-wrap:anywhere;padding:12px;border-radius:8px;background:#0f1114;font-family:monospace;user-select:all}
+#passwordSettings{margin:12px 0 20px;padding:14px;border:1px solid #3c4148;border-radius:10px}
+#passwordSettings summary{cursor:pointer;font-weight:700}
+#changePassword{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:14px}
+#changePassword label{flex:1 1 220px}
+@media(max-width:600px){#accessViews{margin:16px auto}#accessViews form,#recoveryComplete,#setupComplete{padding:16px}#changePassword{display:grid}}

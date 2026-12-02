@@ -1,1 +1,84 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administración | Digital World Import</title><link rel="stylesheet" href="/admin/panel.css"><script defer src="/products.js"></script><script defer src="/admin/panel.js"></script></head><body><header><img src="/assets/logo-oficial.png" alt="Digital World Import"><h1>Administración del catálogo</h1><a href="/">Ver catálogo</a></header><main><form id="login"><label>Responsable <input id="actor" type="text" required minlength="2" maxlength="80" autocomplete="name"></label><label>Clave privada <input id="token" type="password" required minlength="32" autocomplete="current-password"></label><button>Ingresar</button></form><p id="status" role="status"></p><section id="panel" hidden><div class="toolbar"><label>Buscar producto <input id="search" type="search"></label><label>Motivo del cambio <input id="changeReason" type="text" minlength="3" maxlength="250" placeholder="Motivo verificable"></label><button type="button" id="exportPrices">Descargar lista mayorista</button><label class="settingToggle"><input type="checkbox" id="publicDownloads" disabled> Permitir descarga pública de listas de precios</label><label class="settingToggle"><input type="checkbox" id="publicViews" disabled> Mostrar visualizaciones públicas</label><button type="button" id="historyButton">Ver historial</button><button id="logout" type="button">Cerrar sesión</button></div><section id="statsPanel" class="historyPanel"><div class="historyHeading"><h2>Estadísticas de productos</h2><label>Ordenar <select id="statsSort"><option value="likes">Más Me gusta</option><option value="views">Más visualizaciones</option></select></label><button type="button" id="refreshStats">Actualizar</button></div><div id="statsItems"></div></section><section id="historyPanel" class="historyPanel" hidden><div class="historyHeading"><h2>Historial de modificaciones</h2><button id="closeHistory" type="button">Cerrar historial</button></div><div id="historyItems"></div></section><div id="items"></div></section></main></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administración | Digital World Import</title>
+<link rel="stylesheet" href="/admin/panel.css?v=order39-auth-1">
+<script defer src="/products.js"></script>
+<script defer src="/admin/panel.js?v=order39-auth-1"></script>
+</head>
+<body>
+<header><img src="/assets/logo-oficial.png" alt="Digital World Import"><h1>Administración del catálogo</h1><a href="/">Ver catálogo</a></header>
+<main>
+<section id="accessViews">
+<form id="login" hidden>
+<h2>Acceso administrativo</h2>
+<label>Usuario <input id="loginUsername" type="text" required minlength="3" maxlength="40" autocomplete="username"></label>
+<label>Contraseña <span class="passwordField"><input id="loginPassword" type="password" required minlength="14" maxlength="128" autocomplete="current-password"><button class="eyeToggle" type="button" data-toggle-password="loginPassword" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<div class="authActions"><button type="submit">Ingresar</button><button type="button" id="showRecovery">Recuperar acceso</button></div>
+</form>
+<form id="setup" hidden>
+<h2>Configuración inicial del propietario</h2>
+<p>Esta configuración solo está disponible en el laboratorio y requiere la clave temporal que el propietario establezca en Cloudflare.</p>
+<label>Clave temporal de configuración <input id="setupSecret" type="password" required minlength="32" autocomplete="off"></label>
+<label>Usuario <input id="setupUsername" type="text" required minlength="3" maxlength="40" autocomplete="username"></label>
+<label>Crear contraseña <span class="passwordField"><input id="setupPassword" type="password" required minlength="14" maxlength="128" autocomplete="new-password"><button class="eyeToggle" type="button" data-toggle-password="setupPassword" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<div class="authActions"><button type="submit">Crear acceso</button></div>
+</form>
+<form id="recovery" hidden>
+<h2>Recuperar acceso administrativo</h2>
+<p>Usa el código de recuperación de un solo uso que se mostró al configurar o recuperar la cuenta.</p>
+<label>Usuario <input id="recoveryUsername" type="text" required minlength="3" maxlength="40" autocomplete="username"></label>
+<label>Código de recuperación <input id="recoveryCode" type="text" required maxlength="64" autocomplete="one-time-code"></label>
+<label>Nueva contraseña <span class="passwordField"><input id="recoveryPassword" type="password" required minlength="14" maxlength="128" autocomplete="new-password"><button class="eyeToggle" type="button" data-toggle-password="recoveryPassword" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<div class="authActions"><button type="submit">Restablecer acceso</button><button type="button" data-back-login>Volver al inicio de sesión</button></div>
+</form>
+<section id="recoveryComplete" hidden>
+<h2>Acceso recuperado</h2>
+<p>Guarda este nuevo código de recuperación. El código anterior ya no sirve.</p>
+<code id="recoveryCodeDisplay"></code>
+<button type="button" data-copy-recovery>Copiar código</button>
+<button type="button" data-back-login>Ir al inicio de sesión</button>
+</section>
+<section id="setupComplete" hidden>
+<h2>Acceso creado</h2>
+<p>Guarda ahora el código de recuperación; solo se muestra esta vez. Después elimina la clave temporal CATALOG_ADMIN_SETUP_TOKEN de la configuración del proyecto de laboratorio.</p>
+<code id="setupRecoveryCode"></code>
+<button type="button" data-copy-recovery>Copiar código</button>
+<button type="button" id="continueAdmin">Ya guardé el código</button>
+</section>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="panel" hidden>
+<div class="toolbar">
+<label>Buscar producto <input id="search" type="search"></label>
+<label>Motivo del cambio <input id="changeReason" type="text" minlength="3" maxlength="250" placeholder="Motivo verificable"></label>
+<button type="button" id="exportPrices">Descargar lista mayorista</button>
+<label class="settingToggle"><input type="checkbox" id="publicDownloads" disabled> Permitir descarga pública de listas de precios</label>
+<label class="settingToggle"><input type="checkbox" id="publicViews" disabled> Mostrar visualizaciones públicas</label>
+<button type="button" id="historyButton">Ver historial</button>
+<button type="button" id="logout">Cerrar sesión</button>
+</div>
+<details id="passwordSettings">
+<summary>Cambiar contraseña</summary>
+<form id="changePassword">
+<label>Contraseña actual <span class="passwordField"><input id="currentPassword" type="password" required minlength="14" maxlength="128" autocomplete="current-password"><button class="eyeToggle" type="button" data-toggle-password="currentPassword" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<label>Nueva contraseña <span class="passwordField"><input id="newPassword" type="password" required minlength="14" maxlength="128" autocomplete="new-password"><button class="eyeToggle" type="button" data-toggle-password="newPassword" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<button type="submit">Actualizar contraseña</button>
+</form>
+</details>
+<section id="statsPanel" class="historyPanel">
+<div class="historyHeading"><h2>Estadísticas de productos</h2><label>Ordenar <select id="statsSort"><option value="likes">Más Me gusta</option><option value="views">Más visualizaciones</option></select></label><button type="button" id="refreshStats">Actualizar</button></div>
+<div id="statsItems"></div>
+</section>
+<section id="historyPanel" class="historyPanel" hidden>
+<div class="historyHeading"><h2>Historial de modificaciones</h2><button type="button" id="closeHistory">Cerrar historial</button></div>
+<div id="historyItems"></div>
+</section>
+<div id="items"></div>
+</section>
+</main>
+</body>
+</html>

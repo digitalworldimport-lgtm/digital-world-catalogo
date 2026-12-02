@@ -1,14 +1,8 @@
 const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
 const auditOk=p=>typeof p?.actor==="string"&&p.actor.trim().length>=2&&p.actor.trim().length<=80&&typeof p.reason==="string"&&p.reason.trim().length>=3&&p.reason.trim().length<=250;
-export async function authorized(request,env){
- if(typeof env.CATALOG_ADMIN_TOKEN!=="string"||env.CATALOG_ADMIN_TOKEN.length<32)return false;
- const value=request.headers.get("Authorization")||"";
- const expected="Bearer "+env.CATALOG_ADMIN_TOKEN;
- const enc=new TextEncoder();
- const a=await crypto.subtle.digest("SHA-256",enc.encode(value)),b=await crypto.subtle.digest("SHA-256",enc.encode(expected));
- const x=new Uint8Array(a),y=new Uint8Array(b);let diff=0;for(let i=0;i<x.length;i++)diff|=x[i]^y[i];return diff===0;
-}
+import { authorized } from "./auth-core.js";
+export { authorized };
 export async function onRequestGet({request,env}){
  if(!await authorized(request,env))return reply({error:"Acceso no autorizado"},401);
  try{const {results}=await env.CATALOG_DB.prepare("SELECT product_id, regular_cents, promo_cents, wholesale_cents, wholesale_min_qty, promo_active, active, updated_at FROM catalog_prices ORDER BY product_id").all();return reply({products:results})}catch{return reply({error:"Servicio no disponible"},503)}
