@@ -54,7 +54,7 @@ test("O34 el acceso comercial público permanece en solo lectura", async () => {
 });
 
 test("O35 conserva la caché vigente sin eliminar cachés anteriores", () => {
-  assert.ok(sw.includes("dw-catalog-shell-order37-compact-ficha"));
+  assert.ok(sw.includes("dw-catalog-shell-order37-compact-ficha-r2"));
   assert.ok(!sw.includes("caches.delete"));
 });
 

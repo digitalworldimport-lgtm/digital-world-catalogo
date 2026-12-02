@@ -36,6 +36,6 @@ test("O35 oculta solo flechas en teléfono y conserva indicadores y barra Compra
 });
 
 test("O37 versiona la caché y conserva las versiones anteriores", () => {
-  assert.ok(sw.includes('const CACHE="dw-catalog-shell-order37-compact-ficha"'));
+  assert.ok(sw.includes('const CACHE="dw-catalog-shell-order37-compact-ficha-r2"'));
   assert.ok(!sw.includes("caches.delete"));
 });

@@ -1152,3 +1152,8 @@ html[data-theme="dark"] #products .cardBody .promoLabel,html[data-theme="dark"] 
  #products .cardActions .buyButton svg{width:25px!important;height:25px!important}
 }
 @media(max-width:360px){#products .cardBody{padding-left:7px!important;padding-right:7px!important;column-gap:5px!important}#products .cardBody>.delivery{font-size:10px!important}}
+
+/* Orden 37: delivery verde y filas comerciales alineadas en pantallas estrechas */
+html[data-theme="dark"] #products .cardBody>.delivery,html[data-theme="auto"] #products .cardBody>.delivery{color:#63EE7D!important}
+#products .cardBody>.cardCode,#products .cardBody>.delivery{min-height:26px!important}
+@media(max-width:600px){#products .cardBody>.cardCode,#products .cardBody>.delivery{min-height:42px!important}#products .cardBody>.price{min-height:46px!important}}
