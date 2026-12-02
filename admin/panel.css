@@ -22,3 +22,6 @@
 #accessViews h2,#accessViews label,#accessViews p,#accessViews summary{color:#f5f5f5}
 #accessViews input:not([type=checkbox]){color:#171717;background:#fff;border-color:#a0a0a0}
 #accessViews input::placeholder{color:#595959;opacity:1}
+
+/* Si la clave temporal ya está cargada, dejar visibles solo usuario y contraseña. */
+#setup label:has(#setupSecret:valid),#setup:has(#setupSecret:valid)>p{display:none}
