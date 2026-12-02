@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 const app=await readFile(new URL("../app.js",import.meta.url),"utf8");
 const css=await readFile(new URL("../styles.css",import.meta.url),"utf8");
 const sw=await readFile(new URL("../service-worker.js",import.meta.url),"utf8");
+const html=await readFile(new URL("../index.html",import.meta.url),"utf8");
+const productData=await readFile(new URL("../products.js",import.meta.url),"utf8");
 
 test("la descripción completa queda en la ficha y no se recorta en tarjetas",()=>{
  assert.doesNotMatch(app,/moreDescription|descriptionPreview|data-more/);
@@ -33,6 +35,22 @@ test("Compartir mantiene el menú nativo como primera acción y la copia como al
 });
 
 
-test("la caché del navegador invalida los recursos anteriores a Orden 28",()=>{
- assert.match(sw,/const CACHE="dw-catalog-shell-order28-v1"/);
+test("la caché del navegador invalida los recursos anteriores a Orden 29",()=>{
+ assert.match(sw,/const CACHE="dw-catalog-shell-order29-v1"/);
+});
+
+test("el rótulo comercial Juguetes conserva la categoría interna y los filtros",()=>{
+ assert.match(app,/function categoryLabel\(c\)\{return c==="Otros juguetes"\?"Juguetes":c\}/);
+ assert.match(app,/data-c="\$\{esc\(c\)\}"/);
+ assert.match(app,/categoryLabel\(c\)/);
+ assert.match(productData,/"Otros juguetes"/);
+});
+
+test("la identidad visual O29 conserva el logo y diferencia estados de acciones",()=>{
+ assert.match(html,/assets\/logo-oficial\.webp/);
+ assert.match(html,/brandLogoFrame/);
+ assert.match(css,/brandLogoFrame/);
+ assert.match(css,/favoriteButton\[aria-pressed="true"\]/);
+ assert.match(css,/\.consultButton/);
+ assert.match(css,/\.buyButton/);
 });

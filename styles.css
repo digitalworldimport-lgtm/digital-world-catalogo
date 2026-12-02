@@ -932,3 +932,32 @@ html[data-theme="light"] #products .category,html[data-theme="light"] .categoryR
 #products .cardBody>.price{display:flex;flex:0 0 38px;align-items:flex-end;justify-content:flex-end;text-align:right;height:38px;min-height:38px;max-height:38px;margin:1px 0 0!important;overflow:hidden;font-size:20px;line-height:1.05}
 
 @media(max-width:700px){#products .cardBody>.price{flex-basis:35px;height:35px;min-height:35px;max-height:35px;font-size:16px}}
+
+/* ORDEN 29 — refinamiento visual aprobado */
+.brandLogoFrame{position:relative;display:grid;place-items:center;box-sizing:border-box;width:124px;height:124px;flex:0 0 124px;padding:4px;border-radius:50%;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);box-shadow:0 2px 7px #0002}
+.brandLogoFrame::before{content:"";position:absolute;width:calc(124px - 12px);height:calc(124px - 12px);border:3px solid #ff7900;border-radius:50%;pointer-events:none}
+.brandLogoFrame .brandLogo{display:block;width:calc(100% - 10px)!important;height:calc(100% - 10px)!important;object-fit:cover!important;border:2px solid var(--surface);border-radius:50%;background:var(--surface)}
+.brandCopy p{font-size:1.1em;font-weight:500}
+.headerSocials a{color:var(--ink)!important;font-weight:700;text-decoration:none}
+.headerSocials a svg{filter:drop-shadow(0 1px 2px #0002)}
+.headerSocials a[aria-label="TikTok"] svg{background:#111;border-radius:50%;padding:3px}
+.categoryIcon svg{shape-rendering:geometricPrecision;stroke-width:1.65}
+.categoryRail .visualChip{font-weight:650;letter-spacing:.01em}
+#products .cardActions{align-items:center;gap:6px}
+#products .cardActions .actionButton.compactIcon,.detailActions .detailLike,.detailActions .detailShare,.detailActions .detailCart,.detailActions .detailConsult{display:grid;place-items:center;aspect-ratio:1/1;width:42px;min-width:42px;height:42px;min-height:42px;padding:0;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:50%;background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 78%,var(--ink)));color:var(--ink);box-shadow:0 2px 4px #0002,inset 0 1px 1px #fff8}
+#products .cardActions .favoriteButton[aria-pressed="true"],.detailActions .detailLike[aria-pressed="true"]{background:linear-gradient(145deg,#ff3156,#b90f31)!important;color:#fff!important;border-color:#a90e2b!important;box-shadow:0 2px 6px #a90e3155,inset 0 1px 1px #ffffff66}
+#products .cardActions .consultButton,.detailActions .detailConsult{background:linear-gradient(145deg,#35e37d,#079447)!important;color:#fff!important;border-color:#07883e!important}
+#products .cardActions .buyButton,.detailActions .detailBuy{border:1px solid #d96100!important;border-radius:12px!important;background:linear-gradient(145deg,#ff9a32,#f36b00)!important;color:#fff!important;font-weight:800!important;box-shadow:0 2px 5px #b34e0040,inset 0 1px 1px #ffffff80!important}
+#products .cardActions .compactIcon svg,.detailActions .detailLike svg,.detailActions .detailShare svg,.detailActions .detailCart svg,.detailActions .detailConsult svg{width:20px;height:20px}
+#products .cardActions .favoriteButton[aria-pressed="true"] svg{fill:#fff}
+#products .cardActions .consultButton svg,.detailActions .detailConsult svg{fill:#fff}
+@media(max-width:700px){
+ .brandLogoFrame{width:76px;height:76px;flex-basis:76px;padding:3px}
+ .brandLogoFrame::before{width:64px;height:64px;border-width:2px}
+ .brandCopy p{font-size:1.1em}
+ #products .cardActions{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important}
+ #products .cardActions .actionButton.compactIcon{width:34px;min-width:34px;height:34px;min-height:34px;justify-self:center}
+ #products .cardActions .buyButton{min-height:34px;padding:4px 5px;font-size:11px}
+}
+@media(min-width:701px) and (max-width:900px){.brandLogoFrame{width:96px;height:96px;flex-basis:96px}.brandLogoFrame::before{width:84px;height:84px}}
+
