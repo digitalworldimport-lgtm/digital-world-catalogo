@@ -1,4 +1,4 @@
-const ITERATIONS=310000;
+const ITERATIONS=100000; // Cloudflare Workers WebCrypto rejects PBKDF2 counts above 100000.
 const SESSION_SECONDS=28800;
 const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
 const randomHex=size=>{const bytes=new Uint8Array(size);crypto.getRandomValues(bytes);return hex(bytes)};
@@ -22,7 +22,7 @@ export async function equalSecret(value,expected){
 }
 export function newRecoveryCode(){return randomHex(24)}
 function cookieValue(request){
- const raw=request.headers.get("Cookie")||"",match=raw.match(/(?:^|;\s*)dw_admin_session=([a-f0-9]{64})(?:;|$)/i);
+ const raw=request.headers.get("Cookie")||"",match=raw.match(/(?:^|;\\s*)dw_admin_session=([a-f0-9]{64})(?:;|$)/i);
  return match?.[1]?.toLowerCase()||"";
 }
 export async function getSession(request,env){
