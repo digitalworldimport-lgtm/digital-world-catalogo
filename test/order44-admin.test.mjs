@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {onRequestGet as catalogContent} from "../functions/api/catalog-content.js";
-import {onRequestGet as productsGet,onRequestPost as productsPost} from "../functions/api/admin/products.js";
+import {onRequestGet as productsGet,onRequestPost as productsPost,onRequestPut as productsPut} from "../functions/api/admin/products.js";
 import {onRequestGet as categoriesGet,onRequestPost as categoriesPost} from "../functions/api/admin/categories.js";
 import {onRequestGet as historyGet} from "../functions/api/admin/history.js";
 
@@ -43,4 +43,50 @@ test("O44 usa navegación lateral aprobada en computadora y fija la navegación 
  assert.match(css,/\.adminNav\{position:fixed;inset:auto 0 0/);
  assert.match(panel,/admin-authenticated/);
  assert.match(panel,/if\(name==="history"\)/);
+ assert.match(panel,/renderCategoryItems\(\);render\(\)\}/);
+ assert.match(html,/panel\.js\?v=order44-admin-3/);
+});
+
+
+function authorizedMockDb(){
+ const statements=[];
+ const db={
+  statements,
+  prepare(sql){
+   let args=[];
+   const statement={sql,get args(){return args},bind(...values){args=values;return this},
+    async all(){
+     if(sql.includes("FROM catalog_categories"))return{results:[category]};
+     if(sql.includes("FROM catalog_products"))return{results:[]};
+     return{results:[]};
+    },
+    async first(){
+     if(sql.includes("catalog_admin_sessions"))return{user_id:"owner-1",username:"Administrador"};
+     return null;
+    },
+    async run(){statements.push(this);return{success:true,meta:{changes:1}}}
+   };
+   return statement;
+  },
+  async batch(batch){statements.push(...batch);return batch.map(()=>({success:true,meta:{changes:1}}))}
+ };
+ return db;
+}
+function adminReq(path,method,body){
+ return new Request("https://lab.test"+path,{method,headers:{"Content-Type":"application/json",Origin:"https://lab.test",Cookie:"dw_admin_session="+"a".repeat(64)},body:JSON.stringify(body)});
+}
+
+test("authenticated product and category writes validate, retain NULL prices and use audit history in an isolated mock",async()=>{
+ const db=authorizedMockDb(),env={CATALOG_DB:db};
+ const payload={product_id:"DW-SON-999",name:"Producto de prueba aislado",category_id:"cat-audio",subcategory_id:null,description:"Prueba",image_path:"assets/prueba.webp",images:["assets/prueba.webp"],specifications:[],specification_source:"",delivery_text:"Consultar",variant_group_id:null,variant_order:0,reason:"Prueba automatizada"};
+ const created=await productsPost({request:adminReq("/api/admin/products","POST",payload),env});
+ assert.equal(created.status,201);assert.equal((await created.json()).active,0);
+ assert.ok(db.statements.some(s=>s.sql.includes("INSERT INTO catalog_prices")&&s.sql.includes("NULL,NULL,NULL,NULL,0,0")));
+ const baseProduct=globalThis.DW_CATALOG_METADATA.products.find(x=>x.id==="DW-SON-043");
+ assert.ok(baseProduct,"Debe existir el producto estático de laboratorio usado como fixture");
+ const updated=await productsPut({request:adminReq("/api/admin/products","PUT",{...payload,product_id:baseProduct.id,reason:"Edición automatizada"}),env});
+ assert.equal(updated.status,200);
+ const categoryAdded=await categoriesPost({request:adminReq("/api/admin/categories","POST",{label:"Prueba aislada",parent_id:null,sort_order:99,reason:"Alta automatizada"}),env});
+ assert.equal(categoryAdded.status,201);
+ assert.ok(db.statements.filter(s=>s.sql.includes("catalog_content_history")).length>=3);
 });
