@@ -22,7 +22,7 @@ export async function equalSecret(value,expected){
 }
 export function newRecoveryCode(){return randomHex(24)}
 function cookieValue(request){
- const raw=request.headers.get("Cookie")||"",match=raw.match(/(?:^|;\\s*)dw_admin_session=([a-f0-9]{64})(?:;|$)/i);
+ const raw=request.headers.get("Cookie")||"",match=raw.match(/(?:^|;\s*)dw_admin_session=([a-f0-9]{64})(?:;|$)/i);
  return match?.[1]?.toLowerCase()||"";
 }
 export async function getSession(request,env){
