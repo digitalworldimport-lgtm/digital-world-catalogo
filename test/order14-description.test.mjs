@@ -37,7 +37,7 @@ test("Compartir mantiene el menú nativo como primera acción y la copia como al
 
 
 test("la caché del navegador usa la versión vigente sin borrar versiones anteriores",()=>{
- assert.match(sw,/const CACHE="dw-catalog-shell-order38-navigation-share-r2"/);
+ assert.match(sw,/const CACHE="dw-catalog-shell-order44-admin-content-r1"/);
  assert.doesNotMatch(sw,/caches\.delete/);
 });
 

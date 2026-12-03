@@ -30,7 +30,9 @@ test("statistics reject anonymous requests",async()=>{
  const response=await readStats({request:new Request("https://lab.test/api/admin/product-stats"),env:{...env}});assert.equal(response.status,401);
 });
 
-test("variant share page contains exact image and fiche deep link",async()=>{
- const response=await readShare({request:new Request("https://lab.test/p/DW-SON-043"),params:{id:"DW-SON-043"}});assert.equal(response.status,200);const html=await response.text();assert.match(html,/og:image/);assert.match(html,/S043/);assert.match(html,/variant=DW-SON-043#ficha-DW-SON-043/);
- const missing=await readShare({request:new Request("https://lab.test/p/no-such-item"),params:{id:"no-such-item"}});assert.equal(missing.status,404);
+test("variant share page follows canonical availability and preserves exact image/deep link",async()=>{
+ const active=await readShare({request:new Request("https://lab.test/p/DW-SON-043"),params:{id:"DW-SON-043"},env});assert.equal(active.status,200);const html=await active.text();assert.match(html,/og:image/);assert.match(html,/S043/);assert.match(html,/variant=DW-SON-043#ficha-DW-SON-043/);
+ const inactive=await readShare({request:new Request("https://lab.test/p/DW-SON-042"),params:{id:"DW-SON-042"},env});assert.equal(inactive.status,404);
+ const missing=await readShare({request:new Request("https://lab.test/p/no-such-item"),params:{id:"no-such-item"},env});assert.equal(missing.status,404);
+ const unavailable=await readShare({request:new Request("https://lab.test/p/DW-SON-043"),params:{id:"DW-SON-043"},env:{CATALOG_DB:{prepare(){throw Error("D1 unavailable")}}}});assert.equal(unavailable.status,503);
 });

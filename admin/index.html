@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Administración | Digital World Import</title>
-<link rel="stylesheet" href="/admin/panel.css?v=order39-auth-3">
+<link rel="stylesheet" href="/admin/panel.css?v=order44-admin-1">
 <script defer src="/products.js"></script>
-<script defer src="/admin/panel.js?v=order39-auth-1"></script>
+<script defer src="/admin/panel.js?v=order44-admin-1"></script>
 </head>
 <body>
-<header><img src="/assets/logo-oficial.png" alt="Digital World Import"><h1>Administración del catálogo</h1><a href="/">Ver catálogo</a></header>
+<header><img src="/assets/logo-oficial.png" alt="Digital World Import"><h1>Administración del catálogo</h1><a href="/">Ver catálogo</a><label class="themeControl">Tema <select id="adminTheme"><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></header>
 <main>
 <section id="accessViews">
 <form id="login" hidden>
@@ -69,6 +69,30 @@
 <button type="submit">Actualizar contraseña</button>
 </form>
 </details>
+<nav class="adminNav" aria-label="Módulos administrativos">
+<button type="button" data-admin-tab="content">Productos y categorías</button><button type="button" data-admin-tab="prices">Precios y disponibilidad</button><button type="button" data-admin-tab="stats">Estadísticas</button><button type="button" data-admin-tab="history">Historial</button><button type="button" data-admin-tab="security">Seguridad</button>
+</nav>
+<section id="contentModule" class="adminModule">
+<h2>Productos</h2><p>Los productos nuevos quedan inactivos y sin precio hasta su revisión comercial. Las imágenes se incorporan como archivos aprobados en assets/.</p>
+<form id="contentProductForm" class="contentForm">
+<label>Código permanente <input id="contentId" required maxlength="32" placeholder="DW-SON-045"></label><label>Nombre <input id="contentName" required maxlength="180"></label>
+<label>Categoría <select id="contentCategory" required></select></label><label>Subcategoría <select id="contentSubcategory"></select></label>
+<label class="wide">Descripción <textarea id="contentDescription" maxlength="4000" rows="3"></textarea></label>
+<label>Fotografía principal (ruta assets/) <input id="contentImage" required maxlength="240" placeholder="assets/producto.webp"></label>
+<label class="wide">Galería (una ruta assets/ por línea) <textarea id="contentImages" rows="3" required placeholder="assets/producto.webp"></textarea></label>
+<label class="wide">Especificaciones (una por línea: Nombre: valor) <textarea id="contentSpecs" rows="3"></textarea></label>
+<label>Fuente HTTPS de especificaciones <input id="contentSource" type="url" maxlength="500"></label>
+<label>Delivery (texto actual o “Consultar”) <input id="contentDelivery" maxlength="240"></label>
+<label>Grupo de variantes <select id="contentVariantGroup"><option value="">Sin grupo</option><option value="PORT-INT">Muñecas interactivas</option><option value="PORT-REA">Muñecas realistas</option></select></label>
+<label>Orden de variante <input id="contentVariantOrder" type="number" min="0" step="1" value="0"></label>
+<div class="contentActions"><button type="submit" id="saveContentProduct">Guardar producto</button><button type="button" id="newContentProduct">Nuevo / limpiar</button></div>
+</form><div id="contentProductItems"></div>
+<hr><h2>Categorías y subcategorías</h2>
+<form id="categoryForm" class="contentForm">
+<input id="categoryId" type="hidden"><label>Nombre <input id="categoryLabel" required maxlength="80"></label><label>Superior (vacío = categoría) <select id="categoryParent"><option value="">Categoría principal</option></select></label><label>Orden <input id="categorySort" type="number" min="0" max="9999" step="1" value="0"></label><label class="check"><input id="categoryActive" type="checkbox" checked> Activa</label><div class="contentActions"><button type="submit">Guardar categoría</button><button type="button" id="resetCategory">Nueva categoría</button></div>
+</form><div id="categoryItems"></div>
+</section>
+<section id="priceModule" class="adminModule"><h2>Precios, promociones y disponibilidad</h2><div id="priceList"><div id="items"></div></div></section>
 <section id="statsPanel" class="historyPanel">
 <div class="historyHeading"><h2>Estadísticas de productos</h2><label>Ordenar <select id="statsSort"><option value="likes">Más Me gusta</option><option value="views">Más visualizaciones</option></select></label><button type="button" id="refreshStats">Actualizar</button></div>
 <div id="statsItems"></div>
@@ -77,7 +101,6 @@
 <div class="historyHeading"><h2>Historial de modificaciones</h2><button type="button" id="closeHistory">Cerrar historial</button></div>
 <div id="historyItems"></div>
 </section>
-<div id="items"></div>
 </section>
 </main>
 </body>
