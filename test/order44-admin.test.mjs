@@ -4,6 +4,13 @@ import {onRequestGet as catalogContent} from "../functions/api/catalog-content.j
 import {onRequestGet as productsGet,onRequestPost as productsPost,onRequestPut as productsPut} from "../functions/api/admin/products.js";
 import {onRequestGet as categoriesGet,onRequestPost as categoriesPost} from "../functions/api/admin/categories.js";
 import {onRequestGet as historyGet} from "../functions/api/admin/history.js";
+import {onRequestGet as productPermalink} from "../functions/p/[id].js";
+
+function permalinkDb(active=1){
+ const content={record_type:"product",name:"Muñeca QA de enlace",category_id:"cat-prueba",subcategory_id:"sub-prueba",description:"Ficha dinámica",image_path:"assets/prueba.webp",variant_group_id:"PORT-INT"};
+ return {prepare(sql){return{bind(){return this},async first(){if(sql.includes("SELECT active FROM catalog_prices"))return{active};if(sql.includes("SELECT record_type,name,category_id"))return content;if(sql.includes("SELECT label,active FROM catalog_categories"))return{label:"Categoría prueba",active:1};return null}}}};
+}
+
 
 const category={category_id:"cat-audio",parent_id:null,label:"Sonido para carros",sort_order:1,active:1};
 const product={product_id:"DW-SON-043",record_type:"product",name:null,category_id:null,subcategory_id:null,description:null,image_path:null,gallery_json:"[]",specifications_json:"[]",specification_source:null,delivery_text:null,variant_group_id:"PORT-INT",variant_order:2,wholesale_cents:98765};
@@ -89,4 +96,25 @@ test("authenticated product and category writes validate, retain NULL prices and
  const categoryAdded=await categoriesPost({request:adminReq("/api/admin/categories","POST",{label:"Prueba aislada",parent_id:null,sort_order:99,reason:"Alta automatizada"}),env});
  assert.equal(categoryAdded.status,201);
  assert.ok(db.statements.filter(s=>s.sql.includes("catalog_content_history")).length>=3);
+});
+
+test("permalink O44 sirve producto activo creado en administración con metadatos y variante",async()=>{
+ const previous=globalThis.DW_CATALOG_METADATA;globalThis.DW_CATALOG_METADATA={products:[]};
+ try{
+  const response=await productPermalink({request:new Request("https://lab.test/p/DW-REB-999"),params:{id:"DW-REB-999"},env:{CATALOG_DB:permalinkDb(1)}});
+  assert.equal(response.status,200);const html=await response.text();
+  assert.match(html,/<title>Muñeca QA de enlace \| DIGITAL WORLD IMPORT<\/title>/);
+  assert.match(html,/property="og:title" content="Muñeca QA de enlace \| DIGITAL WORLD IMPORT"/);
+  assert.match(html,/property="og:image" content="https:\/\/lab\.test\/assets\/prueba\.webp"/);
+  assert.ok(html.includes('rel="canonical" href="https://lab.test/?variant=DW-REB-999#ficha-DW-REB-999"'));
+ }finally{globalThis.DW_CATALOG_METADATA=previous}
+});
+
+test("permalink O44 oculta productos inactivos e IDs inválidos",async()=>{
+ const previous=globalThis.DW_CATALOG_METADATA;globalThis.DW_CATALOG_METADATA={products:[]};
+ try{
+  const inactive=await productPermalink({request:new Request("https://lab.test/p/DW-REB-999"),params:{id:"DW-REB-999"},env:{CATALOG_DB:permalinkDb(0)}});
+  const invalid=await productPermalink({request:new Request("https://lab.test/p/NO-999"),params:{id:"NO-999"},env:{CATALOG_DB:permalinkDb(1)}});
+  assert.equal(inactive.status,404);assert.equal(invalid.status,404);
+ }finally{globalThis.DW_CATALOG_METADATA=previous}
 });
