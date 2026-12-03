@@ -30,3 +30,17 @@ test("product and category CRUD plus history reject anonymous access without wri
  ];
  const responses=await Promise.all(checks);assert.deepEqual(responses.map(r=>r.status),[401,401,401,401,401]);assert.equal(db.writes,0);
 });
+
+
+test("O44 usa navegación lateral aprobada en computadora y fija la navegación inferior en teléfono",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const html=await readFile(new URL("../admin/index.html",import.meta.url),"utf8");
+ const css=await readFile(new URL("../admin/panel.css",import.meta.url),"utf8");
+ const panel=await readFile(new URL("../admin/panel.js",import.meta.url),"utf8");
+ assert.match(html,/class="adminSidebar"/);
+ assert.equal((html.match(/data-admin-tab=/g)||[]).length,5);
+ assert.match(css,/\.adminSidebar\{position:fixed/);
+ assert.match(css,/\.adminNav\{position:fixed;inset:auto 0 0/);
+ assert.match(panel,/admin-authenticated/);
+ assert.match(panel,/if\(name==="history"\)/);
+});
