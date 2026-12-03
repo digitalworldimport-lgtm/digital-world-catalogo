@@ -20,12 +20,19 @@ export async function onRequestPost({request,env}){
  const username=normalizeUsername(p.username),password=p.password,key=await rateKey(request,"login");
  if(await isRateLimited(env,key))return json({error:"Demasiados intentos. Espera 15 minutos."},429);
  if(!validUsername(username)||typeof password!=="string"||password.length>128){await recordFailure(env,key);return json({error:"Usuario o contraseña incorrectos."},401)}
+ let stage="user_query";
  try{
   const user=await env.CATALOG_DB.prepare("SELECT id,username,password_salt,password_hash,password_iterations FROM catalog_admin_users WHERE id=1 AND username=? COLLATE NOCASE").bind(username).first();
+  stage="password_verify";
   const valid=await verifyPassword(password,user);
-  if(!valid){await recordFailure(env,key);return json({error:"Usuario o contraseña incorrectos."},401)}
+  if(!valid){stage="failure_record";await recordFailure(env,key);return json({error:"Usuario o contraseña incorrectos."},401)}
+  stage="failure_cleanup";
   await clearFailures(env,key);
+  stage="session_create";
   const session=await newSession(env,user.id);
   return json({ok:true,username:user.username},200,{"Set-Cookie":session.cookie});
- }catch{return json({error:"No se pudo validar el acceso."},503)}
+ }catch(error){
+  console.error("admin_auth_login_failure",{stage,name:error?.name||"Error",message:String(error?.message||"unknown").slice(0,240)});
+  return json({error:"No se pudo validar el acceso."},503)
+ }
 }
