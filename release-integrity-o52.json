@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "admin/index.html",
-      "bytes": 10837,
-      "sha256": "f6e6943287e93876a5a847c620690e550f8e5e6739d021023399991131ed82fe"
+      "bytes": 12200,
+      "sha256": "ea33794aed5cb4836b6c0b066ac1a7f6d45d00b351db1caf68e6b253f52c2628"
     },
     {
       "path": "admin/panel.css",
@@ -15,8 +15,8 @@
     },
     {
       "path": "admin/panel.js",
-      "bytes": 23857,
-      "sha256": "b944c8981b94a313002db9226a152cb4c4146d8f21f6768c15265cf0acf74033"
+      "bytes": 25024,
+      "sha256": "9000303c8356bf69c7a965f6cb0e99ef56e34c1d12fdc285c34307b87c76620f"
     },
     {
       "path": "app.js",
@@ -1115,18 +1115,18 @@
     },
     {
       "path": "functions/api/admin/auth.js",
-      "bytes": 2568,
-      "sha256": "fba967e1a25420580489b2196a39ad5b33389c6c7ee20a15beea0d6e56eeb210"
+      "bytes": 2716,
+      "sha256": "c32cc4552b93a5bc071251f8ae74671ff7f36bb5ecdd88fddabd02bf6f6676ba"
     },
     {
       "path": "functions/api/admin/auth/password.js",
-      "bytes": 3326,
-      "sha256": "3962ca4c6852c3401c65c1b62c666ce803f679b0d99938cb2934ace507f5776d"
+      "bytes": 4746,
+      "sha256": "247fbb0735d9427e0344943c288d2704226e072193a739a15405fd784c43b7ec"
     },
     {
       "path": "functions/api/admin/auth/setup.js",
-      "bytes": 1846,
-      "sha256": "efa352da2d5d3349dee5f9bb138301934255c28432c2398c79a0fffa4140cc1c"
+      "bytes": 1880,
+      "sha256": "b209818d643ae1ef73cb48a9561b82f5ebffc58d1cf2ebe70ba6245e3df5a54b"
     },
     {
       "path": "functions/api/admin/categories.js",
@@ -1365,13 +1365,13 @@
     },
     {
       "path": "test/order44-admin.test.mjs",
-      "bytes": 8043,
-      "sha256": "2802652ff050a5b5cc9e6fc615a28eb39aadf1595a908b17cd34119ca13c7f85"
+      "bytes": 8050,
+      "sha256": "76c1974557bb801a220f5c13dfc20d73292ceed8709750ac7ecfdae865b1ac54"
     },
     {
       "path": "test/order47-auth.test.mjs",
-      "bytes": 4770,
-      "sha256": "d31f2773d300fcc259d2a4fd351c4cdaf767b740778efafb11e3ae17578bc3a2"
+      "bytes": 5496,
+      "sha256": "7e6e1e0e9d1f5955117404feebe1d486a084b11c55523d33d419b880d40fd933"
     },
     {
       "path": "test/order5-navigation.test.mjs",
