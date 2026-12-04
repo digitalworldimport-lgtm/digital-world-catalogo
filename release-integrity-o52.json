@@ -1239,6 +1239,11 @@
       "sha256": "91de51e69b3732c30c880b985ea7d9dbfd5073a1ad0a5c92e5b5bc85d29a41ae"
     },
     {
+      "path": "package-lock.json",
+      "bytes": 159,
+      "sha256": "41a3ca920bd5dd29546299b427c347899025cd5110c919e1d842a52f4ea7f663"
+    },
+    {
       "path": "package.json",
       "bytes": 432,
       "sha256": "727cd324c8f2ca507cf54db3852e6e736ae80d641b089ebf1b058f1e35e971de"
