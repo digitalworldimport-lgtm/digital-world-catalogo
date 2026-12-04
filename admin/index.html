@@ -1,1 +1,105 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administración | Digital World Import</title><link rel="stylesheet" href="/admin/panel.css"><script defer src="/products.js"></script><script defer src="/admin/panel.js"></script></head><body><header><img src="/assets/logo-oficial.png" alt="Digital World Import"><h1>Administración del catálogo</h1><a href="/">Ver catálogo</a></header><main><form id="login"><label>Clave privada <input id="token" type="password" required minlength="32" autocomplete="current-password"></label><button>Ingresar</button></form><p id="status" role="status"></p><section id="panel" hidden><div class="toolbar"><label>Buscar producto <input id="search" type="search"></label><button id="logout">Cerrar sesión</button></div><div id="items"></div></section></main></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administración | Digital World Import</title>
+<link rel="stylesheet" href="/admin/panel.css?v=order44-admin-2">
+<script defer src="/products.js"></script>
+<script defer src="/admin/panel.js?v=order44-admin-3"></script>
+</head>
+<body>
+<header><img src="/assets/logo-oficial.png" alt="Digital World Import"><h1>Administración del catálogo</h1><a href="/">Ver catálogo</a><label class="themeControl">Tema <select id="adminTheme"><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></header>
+<main>
+<section id="accessViews">
+<form id="login" hidden>
+<h2>Acceso administrativo</h2>
+<label>Usuario <input id="loginUsername" type="text" required minlength="3" maxlength="40" autocomplete="username"></label>
+<label>Contraseña <span class="passwordField"><input id="loginPassword" type="password" required minlength="14" maxlength="128" autocomplete="current-password"><button class="eyeToggle" type="button" data-toggle-password="loginPassword" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<div class="authActions"><button type="submit">Ingresar</button><button type="button" id="showRecovery">Recuperar acceso</button></div>
+</form>
+<form id="setup" hidden>
+<h2>Configuración inicial del propietario</h2>
+<p>El propietario debe completar esta configuración una sola vez; requiere la clave temporal guardada como secreto en Cloudflare.</p>
+<label>Clave temporal de configuración <input id="setupSecret" type="password" required minlength="32" autocomplete="off"></label>
+<label>Usuario <input id="setupUsername" type="text" required minlength="3" maxlength="40" autocomplete="username"></label>
+<label>Crear contraseña <span class="passwordField"><input id="setupPassword" type="password" required minlength="14" maxlength="128" autocomplete="new-password"><button class="eyeToggle" type="button" data-toggle-password="setupPassword" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<div class="authActions"><button type="submit">Crear acceso</button></div>
+</form>
+<form id="recovery" hidden>
+<h2>Recuperar acceso administrativo</h2>
+<p>Usa el código de recuperación de un solo uso que se mostró al configurar o recuperar la cuenta.</p>
+<label>Usuario <input id="recoveryUsername" type="text" required minlength="3" maxlength="40" autocomplete="username"></label>
+<label>Código de recuperación <input id="recoveryCode" type="text" required maxlength="64" autocomplete="one-time-code"></label>
+<label>Nueva contraseña <span class="passwordField"><input id="recoveryPassword" type="password" required minlength="14" maxlength="128" autocomplete="new-password"><button class="eyeToggle" type="button" data-toggle-password="recoveryPassword" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<div class="authActions"><button type="submit">Restablecer acceso</button><button type="button" data-back-login>Volver al inicio de sesión</button></div>
+</form>
+<section id="recoveryComplete" hidden>
+<h2>Acceso recuperado</h2>
+<p>Guarda este nuevo código de recuperación. El código anterior ya no sirve.</p>
+<code id="recoveryCodeDisplay"></code>
+<button type="button" data-copy-recovery>Copiar código</button>
+<button type="button" data-back-login>Ir al inicio de sesión</button>
+</section>
+<section id="setupComplete" hidden>
+<h2>Acceso creado</h2>
+<p>Guarda ahora el código de recuperación; solo se muestra esta vez. Después elimina la clave temporal ADMIN_SETUP_SECRET de la configuración del proyecto de laboratorio.</p>
+<code id="setupRecoveryCode"></code>
+<button type="button" data-copy-recovery>Copiar código</button>
+<button type="button" id="continueAdmin">Ya guardé el código</button>
+</section>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="panel" hidden>
+<div class="toolbar">
+<label>Buscar producto <input id="search" type="search"></label>
+<label>Motivo del cambio <input id="changeReason" type="text" minlength="3" maxlength="250" placeholder="Motivo verificable"></label>
+<button type="button" id="exportPrices">Descargar lista mayorista</button>
+<label class="settingToggle"><input type="checkbox" id="publicDownloads" disabled> Permitir descarga pública de listas de precios</label>
+<label class="settingToggle"><input type="checkbox" id="publicViews" disabled> Mostrar visualizaciones públicas</label>
+<button type="button" id="historyButton">Ver historial</button>
+<button type="button" id="logout">Cerrar sesión</button>
+</div>
+<details id="passwordSettings">
+<summary>Cambiar contraseña</summary>
+<form id="changePassword">
+<label>Contraseña actual <span class="passwordField"><input id="currentPassword" type="password" required minlength="14" maxlength="128" autocomplete="current-password"><button class="eyeToggle" type="button" data-toggle-password="currentPassword" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<label>Nueva contraseña <span class="passwordField"><input id="newPassword" type="password" required minlength="14" maxlength="128" autocomplete="new-password"><button class="eyeToggle" type="button" data-toggle-password="newPassword" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<button type="submit">Actualizar contraseña</button>
+</form>
+</details>
+<aside class="adminSidebar" aria-label="Navegación administrativa"><div class="adminBrand"><span>DW</span><div><strong>Digital World Import</strong><small>Panel comercial</small></div></div><nav class="adminNav" aria-label="Módulos administrativos"><button type="button" data-admin-tab="content"><span aria-hidden="true">▦</span>Productos y categorías</button><button type="button" data-admin-tab="prices"><span aria-hidden="true">$</span>Precios y disponibilidad</button><button type="button" data-admin-tab="stats"><span aria-hidden="true">▥</span>Estadísticas</button><button type="button" data-admin-tab="history"><span aria-hidden="true">◷</span>Historial</button><button type="button" data-admin-tab="security"><span aria-hidden="true">♙</span>Seguridad</button></nav><div class="adminSideFoot"><span>●</span> Laboratorio aislado</div></aside>
+<section id="contentModule" class="adminModule">
+<h2>Productos</h2><p>Los productos nuevos quedan inactivos y sin precio hasta su revisión comercial. Las imágenes se incorporan como archivos aprobados en assets/.</p>
+<form id="contentProductForm" class="contentForm">
+<label>Código permanente <input id="contentId" required maxlength="32" placeholder="DW-SON-045"></label><label>Nombre <input id="contentName" required maxlength="180"></label>
+<label>Categoría <select id="contentCategory" required></select></label><label>Subcategoría <select id="contentSubcategory"></select></label>
+<label class="wide">Descripción <textarea id="contentDescription" maxlength="4000" rows="3"></textarea></label>
+<label>Fotografía principal (ruta assets/) <input id="contentImage" required maxlength="240" placeholder="assets/producto.webp"></label>
+<label class="wide">Galería (una ruta assets/ por línea) <textarea id="contentImages" rows="3" required placeholder="assets/producto.webp"></textarea></label>
+<label class="wide">Especificaciones (una por línea: Nombre: valor) <textarea id="contentSpecs" rows="3"></textarea></label>
+<label>Fuente HTTPS de especificaciones <input id="contentSource" type="url" maxlength="500"></label>
+<label>Delivery (texto actual o “Consultar”) <input id="contentDelivery" maxlength="240"></label>
+<label>Grupo de variantes <select id="contentVariantGroup"><option value="">Sin grupo</option><option value="PORT-INT">Muñecas interactivas</option><option value="PORT-REA">Muñecas realistas</option></select></label>
+<label>Orden de variante <input id="contentVariantOrder" type="number" min="0" step="1" value="0"></label>
+<div class="contentActions"><button type="submit" id="saveContentProduct">Guardar producto</button><button type="button" id="newContentProduct">Nuevo / limpiar</button></div>
+</form><div id="contentProductItems"></div>
+<hr><h2>Categorías y subcategorías</h2>
+<form id="categoryForm" class="contentForm">
+<input id="categoryId" type="hidden"><label>Nombre <input id="categoryLabel" required maxlength="80"></label><label>Superior (vacío = categoría) <select id="categoryParent"><option value="">Categoría principal</option></select></label><label>Orden <input id="categorySort" type="number" min="0" max="9999" step="1" value="0"></label><label class="check"><input id="categoryActive" type="checkbox" checked> Activa</label><div class="contentActions"><button type="submit">Guardar categoría</button><button type="button" id="resetCategory">Nueva categoría</button></div>
+</form><div id="categoryItems"></div>
+</section>
+<section id="priceModule" class="adminModule"><h2>Precios, promociones y disponibilidad</h2><div id="priceList"><div id="items"></div></div></section>
+<section id="statsPanel" class="historyPanel">
+<div class="historyHeading"><h2>Estadísticas de productos</h2><label>Ordenar <select id="statsSort"><option value="likes">Más Me gusta</option><option value="views">Más visualizaciones</option></select></label><button type="button" id="refreshStats">Actualizar</button></div>
+<div id="statsItems"></div>
+</section>
+<section id="historyPanel" class="historyPanel" hidden>
+<div class="historyHeading"><h2>Historial de modificaciones</h2><button type="button" id="closeHistory">Cerrar historial</button></div>
+<div id="historyItems"></div>
+</section>
+</section>
+</main>
+</body>
+</html>

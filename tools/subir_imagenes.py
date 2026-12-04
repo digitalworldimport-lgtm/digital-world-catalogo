@@ -17,7 +17,7 @@ EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("carpeta", type=Path)
-    p.add_argument("--rama", default="main")
+    p.add_argument("--rama", default="catalogo-v2-laboratorio")
     p.add_argument("--lote", type=int, default=20)
     p.add_argument("--aplicar", action="store_true", help="Sin esto solo muestra el plan")
     args = p.parse_args()

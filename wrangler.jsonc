@@ -1,0 +1,13 @@
+{
+    "name":  "digital-world-catalogo",
+    "compatibility_date":  "2026-11-30",
+    "pages_build_output_dir":  ".",
+    "d1_databases":  [
+                         {
+                             "binding":  "CATALOG_DB",
+                             "database_name":  "digital-world-catalogo-db",
+                             "database_id":  "75d0af6a-83e7-476a-9d49-ee04d26fbb9c",
+                             "migrations_dir":  "migrations"
+                         }
+                     ]
+}

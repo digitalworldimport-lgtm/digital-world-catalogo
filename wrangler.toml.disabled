@@ -1,0 +1,9 @@
+name = "catalogo-o44-certificacion-disposable"
+compatibility_date = "2026-12-03"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "CATALOG_DB"
+database_name = "catalogo-o44-certificacion-disposable"
+database_id = "00000000-0000-0000-0000-000000000044"
+migrations_dir = "migrations"
