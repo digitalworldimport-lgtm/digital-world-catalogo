@@ -6,7 +6,10 @@ import {onRequestPost as setup} from '../functions/api/admin/auth/setup.js';
 import {onRequestGet as status,onRequestPost as auth} from '../functions/api/admin/auth.js';
 import {onRequestPost as password} from '../functions/api/admin/auth/password.js';
 import {onRequestGet as products} from '../functions/api/admin/products.js';
-const db=new DatabaseSync(process.env.O47_DB);
+const db=new DatabaseSync(':memory:');
+db.exec(await (await import('node:fs/promises')).readFile(new URL('../migrations/0006_admin_auth.sql',import.meta.url),'utf8'));
+db.exec(await (await import('node:fs/promises')).readFile(new URL('../migrations/0007_catalog_content.sql',import.meta.url),'utf8'));
+db.exec("CREATE TABLE catalog_prices(product_id TEXT PRIMARY KEY); INSERT INTO catalog_prices(product_id) VALUES ('fixture-a'),('fixture-b');");
 const env={ADMIN_SETUP_SECRET:randomBytes(32).toString('hex'),CATALOG_DB:{prepare(sql){let args=[];return {bind(...v){args=v;return this},first(){return db.prepare(sql).get(...args)||null},run(){return {meta:{changes:Number(db.prepare(sql).run(...args).changes)}}},all(){return {results:db.prepare(sql).all(...args)}}}},async batch(items){db.exec('BEGIN');try{const r=items.map(i=>i.run());db.exec('COMMIT');return r}catch(e){db.exec('ROLLBACK');throw e}}}};
 const origin='http://127.0.0.1:8797';
 function req(body,cookie='',ip='127.0.0.1',from=origin){return new Request(origin+'/api/admin/auth',{method:body===undefined?'GET':'POST',headers:{Origin:from,'Content-Type':'application/json',Cookie:cookie,'CF-Connecting-IP':ip},...(body===undefined?{}:{body:JSON.stringify(body)})})}

@@ -1,1 +1,13 @@
-{"name":"digital-world-catalogo-lab","private":true,"type":"module","scripts":{"test":"node --test \"test/*.test.mjs\""}}
+{
+  "name": "digital-world-catalogo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "verify:release": "node tools/verify-release.mjs",
+    "create:integrity": "node tools/create-release-integrity.mjs",
+    "build": "node tools/build-release.mjs",
+    "test:browser": "node tools/browser-certification.mjs",
+    "verify:remote": "node tools/verify-remote-release.mjs"
+  }
+}

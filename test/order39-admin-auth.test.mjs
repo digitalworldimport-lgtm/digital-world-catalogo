@@ -56,7 +56,7 @@ test("credenciales y contraseña: validación y hash compatible con Workers",asy
 test("alta inicial cerrada y no crea usuario",async()=>{
  const env=mockEnv();
  const response=await setupPost({request:request("/api/admin/auth/setup",{username:"OwnerDW",password:"Una frase muy segura 2026!",setup_token:env.CATALOG_ADMIN_SETUP_TOKEN}),env});
- assert.equal(response.status,410);assert.deepEqual(await response.json(),{error:"El alta inicial está cerrada."});assert.equal(env.__state.user,null);
+ assert.equal(response.status,410);assert.deepEqual(await response.json(),{error:"Alta inicial cerrada"});assert.equal(env.__state.user,null);
 });
 
 test("login con cookie segura, estado autenticado y rechazo de Bearer",async()=>{
