@@ -25,6 +25,6 @@ async function walk(dir=""){
 await walk();files.sort();
 const entries=[];
 for(const file of files){const bytes=await readFile(path.join(root,file));entries.push({path:file,bytes:bytes.byteLength,sha256:digest(bytes)})}
-const out={format:"dw-release-integrity-v1",order:53,algorithm:"SHA-256",files:entries};
+const out={format:"dw-release-integrity-v1",order:54,algorithm:"SHA-256",files:entries};
 await writeFile(path.join(root,manifestPath),JSON.stringify(out,null,2)+"\n","utf8");
 console.log(JSON.stringify({files:entries.length,manifest:manifestPath,pins:entries.filter(x=>["app.js","products.js","styles.css","catalog-view.js"].includes(x.path)).map(x=>({path:x.path,bytes:x.bytes,sha256:x.sha256}))},null,2));

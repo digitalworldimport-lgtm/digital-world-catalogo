@@ -3,7 +3,7 @@ import {readdir,readFile} from "node:fs/promises";
 import path from "node:path";
 import {spawnSync} from "node:child_process";
 const root=process.cwd(),manifest=JSON.parse(await readFile(path.join(root,"release-integrity-o53.json"),"utf8"));
-if(manifest.format!=="dw-release-integrity-v1"||manifest.order!==53||manifest.algorithm!=="SHA-256"||!Array.isArray(manifest.files))throw new Error("Release manifest schema invalid");
+if(manifest.format!=="dw-release-integrity-v1"||manifest.order!==54||manifest.algorithm!=="SHA-256"||!Array.isArray(manifest.files))throw new Error("Release manifest schema invalid");
 const listed=new Map();
 for(const row of manifest.files){if(!row.path||row.path.startsWith("/")||row.path.split("/").includes("..")||listed.has(row.path))throw new Error("Unsafe/duplicate manifest path: "+row.path);listed.set(row.path,row)}
 const actual=[];
