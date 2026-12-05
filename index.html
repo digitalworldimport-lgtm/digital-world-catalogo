@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#ff7900">
 <meta name="description" content="Catálogo online de Digital World Import en Maracaibo. Selecciona productos y consulta disponibilidad por WhatsApp.">
 <title>Digital World Import | Catálogo</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=order38-navigation-share-r1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=order53-no-comparison-r1">
 </head>
 <body>
 <nav class="catalogRail" aria-label="Accesos rápidos">
@@ -23,7 +23,7 @@
 <section id="catalogo">
 <div class="catalogTools"><details id="priceLists" class="priceLists" hidden><summary>Listas de precios</summary><div><button type="button" id="downloadFiltered">Descargar productos filtrados</button><button type="button" id="downloadAll">Descargar lista completa</button></div></details></div>
 <section id="favoritesPanel" class="favoritesPanel" aria-label="Favoritos" hidden><div class="favoritesHead"><h2>Mis favoritos (<span id="favoritesPanelCount">0</span>)</h2><div class="favoritesHeadActions"><button type="button" id="clearFavorites" disabled>Vaciar favoritos</button><button type="button" id="closeFavorites" aria-label="Cerrar favoritos">Cerrar</button></div></div><label class="selectAllFavorites"><input type="checkbox" id="favoritesSelectAll"> Seleccionar todos</label><div id="favoritesItems" class="favoritesGrid"></div><div id="favoritesActions" class="favoritesActions" hidden><span id="favoritesSelectedCount">0 seleccionados</span><button type="button" id="removeSelectedFavorites">Eliminar</button><button type="button" id="addSelectedFavorites">Al carrito</button></div></section>
-<nav id="categories" aria-label="Categorías"></nav><div id="products" class="grid"></div><div id="compareDock" class="compareDock" hidden><span><strong id="compareCount">0</strong> productos seleccionados</span><button type="button" id="compareOpen" disabled>Comparar</button><button type="button" id="compareClearDock" class="compareClearDock">Limpiar</button></div><section id="comparePanel" class="comparePanel" aria-label="Comparador" hidden><h2>Comparar productos</h2><p id="compareHint" role="status"></p><div id="compareContent"></div><button type="button" id="compareClearPanel" class="compareClear">Limpiar</button><button type="button" id="compareClosePanel">Cerrar</button></section>
+<nav id="categories" aria-label="Categorías"></nav><div id="products" class="grid"></div>
 </section>
 <section class="info"><h2>Digital World Import</h2><p><strong>Visítanos:</strong> C.C. Las Playitas, Local 42, sector Las Playitas, Maracaibo, Zulia.</p><p><strong>Horario:</strong> lunes a sábado · 9:30 a.m. – 6:00 p.m.</p><div class="socials"><span>Instagram: @tiendadigitalworld</span><span>TikTok: @tiendadigitalworldimport</span></div><p class="privacyNotice">Para evitar duplicados, este catálogo guarda un identificador aleatorio en tu navegador al interactuar con productos. No se utiliza para identificarte ni para confirmar ventas.</p></section>
 </main>
@@ -33,7 +33,7 @@
 <div id="toast" role="status" hidden></div>
 <dialog id="productDialog" class="productDialog" aria-label="Ficha del producto"><button class="productDialogClose" type="button" aria-label="Cerrar ficha">×</button><button class="productStep previous" type="button" aria-label="Producto anterior">‹</button><button class="productStep next" type="button" aria-label="Producto siguiente">›</button><div id="productView"></div></dialog>
 <dialog id="zoomDialog"><button id="zoomClose" aria-label="Cerrar fotografía">×</button><img id="zoomImage" alt=""></dialog>
-<script src="products.js"></script><script src="app.js"></script><script type="module" src="catalog-view.js"></script><script type="module" src="comparison.js"></script>
+<script src="products.js"></script><script src="app.js"></script><script type="module" src="catalog-view.js"></script>
 <script>
 (()=>{
  const $=s=>document.querySelector(s), searchPanel=$("#searchPanel"), search=$("#search");

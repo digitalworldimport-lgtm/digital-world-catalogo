@@ -39,7 +39,7 @@ test("O38 share control sends only the catalog root and supports native share or
 
 test("O38 advances only the lab cache and stylesheet version",()=>{
   assert.ok(worker.includes('const CACHE="dw-catalog-shell-order44-admin-content-r1"'));
-  assert.ok(index.includes('href="styles.css?v=order38-navigation-share-r1"'));
+  assert.ok(index.includes('href="styles.css?v=order53-no-comparison-r1"'));
   assert.match(worker,/caches\.delete\(CACHE\)/);assert.doesNotMatch(worker,/caches\.keys/);
 });
 

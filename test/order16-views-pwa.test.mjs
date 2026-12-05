@@ -13,7 +13,7 @@ test("el catálogo conserva los controles comerciales y ofrece Moderna y Clásic
  assert.equal(html.split('<script src="products.js"></script>').length-1,1);
  assert.match(html,/data-catalog-view-choice="modern"/);
  assert.match(html,/data-catalog-view-choice="classic"/);
- for(const id of ["products","search","promoOnly","favoritesOnly","cartBtn","favoritesPanel","compareOpen","comparePanel"])assert.ok(html.includes('id="'+id+'"'));
+ for(const id of ["products","search","promoOnly","favoritesOnly","cartBtn","favoritesPanel",])assert.ok(html.includes('id="'+id+'"'));
  assert.ok(css.includes("overflow-wrap:anywhere"),"el encabezado móvil debe ajustarse al ancho disponible");
 });
 

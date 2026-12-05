@@ -7,7 +7,8 @@ import {setTimeout as delay} from "node:timers/promises";
 import {once} from "node:events";
 import {createHash} from "node:crypto";
 
-const root=process.cwd(),dist=path.join(root,"dist"),evidence=path.resolve(root,"..","evidence-order52");
+const root=process.cwd(),dist=path.join(root,"dist"),evidence=path.resolve(root,"..","evidence-order53");
+const expectedAppBytes=(await readFile(path.join(dist,"app.js"))).byteLength;
 const chrome="C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 await mkdir(evidence,{recursive:true});
 await import("../products.js");
@@ -71,13 +72,30 @@ async function runProfile(name,width,height,mobile,port,simulateOldCache=false){
   await cmd("Page.reload",{ignoreCache:false});let warmReady=false;for(let i=0;i<80;i++){const state=await evalv("({ready:document.readyState,cards:document.querySelectorAll('#products .card').length})").catch(()=>null);if(state?.ready==="complete"&&state.cards===cold.cards){warmReady=true;break}await delay(250)}assert(warmReady,name+" warm reload did not finish catalog initialization");
   const warm=await metrics("warm");
   assert(warm.cards===cold.cards,name+" warm render changed product count",{cold,warm});
-  const state=await evalv("(async()=>({keys:await caches.keys(),controller:!!navigator.serviceWorker.controller,oldBytes:await caches.open('dw-catalog-shell-order44-admin-content-r1').then(c=>c.match('/app.js')).then(r=>r?.text()),newAppBytes:await caches.open('dw-catalog-shell-order52-app-integrity-r1').then(c=>c.match('/app.js')).then(r=>r?.arrayBuffer()).then(b=>b?.byteLength)}))()");
-  if(simulateOldCache){assert(state.keys.includes("dw-catalog-shell-order44-admin-content-r1"),"old defective cache was unexpectedly removed");assert(state.keys.includes("dw-catalog-shell-order52-app-integrity-r1"),"new verified cache missing");assert(state.newAppBytes===68212,"verified app.js length does not match certified package",state);assert(state.oldBytes==="truncated app.js","old cache simulation did not persist");}
-  const ui=await evalv("(()=>{const compare=[...document.querySelectorAll('#products [data-compare]')],fav=document.querySelector('#products [data-favorite]'),cart=document.querySelector('#products [data-id]'),whatsapp=document.querySelector('#products a[href^=\"https://wa.me/\"]');return {compareButtons:compare.length,fav:!!fav,cart:!!cart,whatsapp:!!whatsapp,prices:document.querySelectorAll('#products .price').length,photos:document.querySelectorAll('#products .photo img').length}})()");
-  assert(ui.compareButtons>=2,name+" compare buttons missing",ui);assert(ui.fav&&ui.cart&&ui.whatsapp,name+" commercial actions missing",ui);
-  await evalv("document.querySelectorAll('#products [data-compare]')[0].click();document.querySelectorAll('#products [data-compare]')[1].click();document.getElementById('compareOpen').click();true");
-  const compared=await evalv("({panel:!document.getElementById('comparePanel').hidden,rows:document.querySelectorAll('#compareContent table tbody tr').length,selected:document.getElementById('compareCount').textContent})");
-  assert(compared.panel&&compared.rows>=5,name+" local comparison failed",compared);
+  const state=await evalv("(async()=>({keys:await caches.keys(),controller:!!navigator.serviceWorker.controller,oldBytes:await caches.open('dw-catalog-shell-order44-admin-content-r1').then(c=>c.match('/app.js')).then(r=>r?.text()),newAppBytes:await caches.open('dw-catalog-shell-order53-actions-r1').then(c=>c.match('/app.js')).then(r=>r?.arrayBuffer()).then(b=>b?.byteLength)}))()");
+  if(simulateOldCache){assert(state.keys.includes("dw-catalog-shell-order44-admin-content-r1"),"old defective cache was unexpectedly removed");assert(state.keys.includes("dw-catalog-shell-order53-actions-r1"),"new verified cache missing");assert(state.newAppBytes===expectedAppBytes,"verified app.js length does not match certified package",state);assert(state.oldBytes==="truncated app.js","old cache simulation did not persist");}
+  const ui=await evalv("(()=>({compareElements:document.querySelectorAll('[id^=\\\"compare\\\"],[class*=\\\"compare\\\"],[data-compare],[data-detail-compare]').length,fav:!!document.querySelector('#products [data-favorite]'),cart:!!document.querySelector('#products [data-id]'),whatsapp:!!document.querySelector('#products a[href^=\\\"https://wa.me/\\\"]'),prices:document.querySelectorAll('#products .price').length,photos:document.querySelectorAll('#products .photo img').length}))()");
+  assert(ui.compareElements===0,name+" comparison UI unexpectedly exists",ui);assert(ui.fav&&ui.cart&&ui.whatsapp,name+" commercial actions missing",ui);
+  await evalv("localStorage.setItem('dw-compare-v1','[\\\"DW-SON-001\\\",\\\"DW-SON-002\\\"]');location.reload();true");
+  let legacyReady=false;for(let i=0;i<80;i++){const state=await evalv("({ready:document.readyState,cards:document.querySelectorAll('#products .card').length,legacy:localStorage.getItem('dw-compare-v1')})").catch(()=>null);if(state?.ready==="complete"&&state.cards===cold.cards&&state.legacy===null){legacyReady=true;break}await delay(250)}
+  assert(legacyReady,name+" old comparison preference/cache was not cleared",await evalv("({legacy:localStorage.getItem('dw-compare-v1'),scripts:[...document.scripts].map(s=>s.src),compare:document.querySelectorAll('[id^=compare],[class*=compare],[data-compare],[data-detail-compare]').length})"));
+  await evalv("(()=>{const id=document.querySelector('#products .card .zoomPhoto')?.dataset.product;if(!id)return false;const saved=JSON.parse(localStorage.getItem('dw-viewed-v1')||'[]');if(!saved.includes(id))saved.push(id);localStorage.setItem('dw-viewed-v1',JSON.stringify(saved));return true})()");
+  const openDetail=await evalv("(()=>{const target=document.querySelector('#products .card .zoomPhoto');if(target)target.click();return !!document.querySelector('#productDialog')?.open})()");
+  assert(openDetail,name+" product detail did not open for action-row certification");
+  const actionRow=await evalv("(()=>{const box=document.querySelector('#productDialog .detailActions');if(!box)return null;const items=[...box.children];const rects=items.slice(0,4).map(x=>{const r=x.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}});return {count:items.length,types:[items[0].classList.contains(\"detailLike\")?\"favorite\":\"\",items[1].classList.contains(\"detailConsult\")?\"whatsapp\":\"\",items[2].hasAttribute(\"data-detail-share\"),items[3].hasAttribute(\"data-detail-add\")],buy:items[4]?.className,rects,buyTop:items[4]?.getBoundingClientRect().top,grid:getComputedStyle(box).gridTemplateColumns}})()");
+  assert(actionRow&&actionRow.count===5,name+" four actions and Comprar are not all present",actionRow);
+  assert(actionRow.types[0]==="favorite"&&actionRow.types[1]==="whatsapp"&&actionRow.types[2]===true&&actionRow.types[3]===true&&actionRow.buy.includes("detailBuy"),name+" action order differs",actionRow);
+  assert(actionRow.rects.every(r=>Math.abs(r.top-actionRow.rects[0].top)<2),name+" action icons span multiple rows",actionRow);
+  assert(actionRow.rects[0].left<actionRow.rects[1].left&&actionRow.rects[1].left<actionRow.rects[2].left&&actionRow.rects[2].left<actionRow.rects[3].left,name+" action icons are not ordered left-to-right",actionRow);
+  assert(Math.abs((actionRow.rects[1].left-actionRow.rects[0].left)-(actionRow.rects[2].left-actionRow.rects[1].left))<4&&Math.abs((actionRow.rects[2].left-actionRow.rects[1].left)-(actionRow.rects[3].left-actionRow.rects[2].left))<4,name+" action icons are not equally spaced",actionRow);
+  assert(actionRow.buyTop>actionRow.rects[0].bottom,name+" Comprar moved into the icon row",actionRow);
+  for(const view of ["modern","classic"])for(const theme of ["light","dark"]){
+   await evalv("(()=>{const v="+JSON.stringify(view)+",t="+JSON.stringify(theme)+",b=document.querySelector('[data-catalog-view-choice=\"'+v+'\"]');b.click();const m=document.getElementById('themeMode');m.value=t;m.dispatchEvent(new Event('change',{bubbles:true}));return true})()");await delay(120);
+   const matrix=await evalv("(()=>{const a=[...document.querySelector('#productDialog .detailActions').children].slice(0,4).map(x=>x.getBoundingClientRect());return {view:document.documentElement.dataset.catalogView,theme:document.documentElement.dataset.theme,rowDiff:Math.max(...a.map(x=>x.top))-Math.min(...a.map(x=>x.top)),width:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth+1}})()");
+   assert(matrix.view===view&&matrix.theme===theme&&matrix.rowDiff<2&&!matrix.overflow,name+" layout/theme row failed: "+view+"/"+theme,matrix);
+   const shot=await cmd("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});await writeFile(path.join(evidence,name+"-O53-"+view+"-"+theme+".png"),Buffer.from(shot.data,"base64"));
+  }
+  await evalv("document.querySelector('[data-catalog-view-choice=\\\"modern\\\"]').click();document.getElementById('themeMode').value='dark';document.getElementById('themeMode').dispatchEvent(new Event('change',{bubbles:true}));true");
   const actions=await evalv("(async()=>{const fav=document.querySelector('#products [data-favorite]'),favoriteId=fav.dataset.favorite;fav.click();await new Promise(r=>setTimeout(r,150));const favoriteSaved=JSON.parse(localStorage.getItem('dw-favorites-v1')||'[]').includes(favoriteId),favoritePressed=document.querySelector('#products [data-favorite]')?.getAttribute('aria-pressed');const addButton=document.querySelector('#products [data-id]'),cartId=addButton.dataset.id;addButton.click();return {favoriteSaved,favoritePressed,cartCount:document.getElementById('count').textContent,cartPersisted:JSON.parse(localStorage.getItem('dw-cart-v1')||'[]').some(x=>x.id===cartId&&x.qty===1),cartRows:document.querySelectorAll('#cartItems .cartItem').length,whatsappEnabled:!document.getElementById('whatsapp').disabled}})()");
   assert(actions.favoriteSaved&&actions.favoritePressed==="true",name+" favorite did not persist locally",actions);assert(actions.cartCount==="1"&&actions.cartPersisted&&actions.cartRows===1&&actions.whatsappEnabled,name+" cart/WhatsApp preparation failed",actions);
   await evalv("document.querySelector('[data-catalog-view-choice=\"classic\"]').click();true");
@@ -88,7 +106,7 @@ async function runProfile(name,width,height,mobile,port,simulateOldCache=false){
   assert(await evalv("document.documentElement.dataset.theme")==="light",name+" light mode failed");
   if(mobile)assert(!await evalv("document.documentElement.scrollWidth>innerWidth+1"),"phone layout has horizontal overflow");
   await cmd("Page.captureScreenshot",{format:"png",captureBeyondViewport:false}).then(x=>writeFile(path.join(evidence,name+"-warm-features.png"),Buffer.from(x.data,"base64")));
-  result.profiles.push({name,width,height,cold,warm,cacheRecovery:state,ui,comparison:compared,actions,serviceWorker:await evalv("({controller:!!navigator.serviceWorker.controller,url:navigator.serviceWorker.controller?.scriptURL||''})"),errors:events.filter(x=>x.method==="Runtime.exceptionThrown"||(x.method==="Log.entryAdded"&&!(x.params?.entry?.text||"").includes("403 (Forbidden)"))).map(x=>x.params?.exceptionDetails?.text||x.params?.entry?.text).filter(Boolean)});
+  result.profiles.push({name,width,height,cold,warm,cacheRecovery:state,ui,actionRow,actions,serviceWorker:await evalv("({controller:!!navigator.serviceWorker.controller,url:navigator.serviceWorker.controller?.scriptURL||''})"),errors:events.filter(x=>x.method==="Runtime.exceptionThrown"||(x.method==="Log.entryAdded"&&!(x.params?.entry?.text||"").includes("403 (Forbidden)"))).map(x=>x.params?.exceptionDetails?.text||x.params?.entry?.text).filter(Boolean)});
   if(result.profiles.at(-1).errors.length)assert(false,name+" browser emitted runtime errors",result.profiles.at(-1).errors);
  }finally{
   try{await cmd("Browser.close")}catch{}
@@ -105,10 +123,10 @@ try{
  await runProfile("phone",390,844,true,9233,false);
  result.blockedWrites=requests.blockedWrites;result.http={staticFiles:requests.static,apiGetCounts:requests.apis,blockedWrites:requests.blockedWrites,notFound:requests.notFound.slice(0,20)};
  result.status="PASS";result.testedStorage="local temporary Chrome profiles";result.productionD1Writes=0;
- await writeFile(path.join(evidence,"o52-browser-matrix.json"),JSON.stringify(result,null,2)+"\n","utf8");
+ await writeFile(path.join(evidence,"o53-browser-matrix.json"),JSON.stringify(result,null,2)+"\n","utf8");
  console.log(JSON.stringify(result,null,2));
 }catch(error){
  result.status="FAIL";result.error=String(error?.stack||error);result.blockedWrites=requests.blockedWrites;result.http={staticFiles:requests.static,apiGetCounts:requests.apis,blockedWrites:requests.blockedWrites,notFound:requests.notFound.slice(0,20)};
- await writeFile(path.join(evidence,"o52-browser-matrix.json"),JSON.stringify(result,null,2)+"\n","utf8");
+ await writeFile(path.join(evidence,"o53-browser-matrix.json"),JSON.stringify(result,null,2)+"\n","utf8");
  console.error(JSON.stringify(result,null,2));process.exitCode=1;
 }finally{server.close()}

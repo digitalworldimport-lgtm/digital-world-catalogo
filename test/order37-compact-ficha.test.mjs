@@ -18,7 +18,7 @@ test("O37 compact card follows the reference and remains legible on mobile",()=>
   assert.ok(css.includes('html[data-theme="dark"] #products .cardBody>.delivery,html[data-theme="auto"] #products .cardBody>.delivery{color:#63EE7D!important}'));
   assert.ok(css.includes("#products .cardBody>.cardCode,#products .cardBody>.delivery{min-height:26px!important}"));
   assert.ok(worker.includes('const CACHE="dw-catalog-shell-order44-admin-content-r1"'));
-  assert.ok(index.includes('href="styles.css?v=order38-navigation-share-r1"'));
+  assert.ok(index.includes('href="styles.css?v=order53-no-comparison-r1"'));
   assert.match(worker,/caches\.delete\(CACHE\)/);assert.doesNotMatch(worker,/caches\.keys/);
 });
 

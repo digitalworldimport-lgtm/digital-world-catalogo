@@ -262,5 +262,7 @@ cardTitleObserver.observe(products,{childList:true,subtree:true});
 window.addEventListener("resize",()=>requestAnimationFrame(syncCardTitleRows),{passive:true});
 if(document.fonts?.ready)document.fonts.ready.then(()=>requestAnimationFrame(syncCardTitleRows));
 (function(){const el=document.getElementById("themeMode");if(!el)return;let mode="auto";try{const saved=localStorage.getItem("dw-theme");if(["auto","light","dark"].includes(saved))mode=saved}catch{}el.value=mode;document.documentElement.dataset.theme=mode;el.addEventListener("change",()=>{document.documentElement.dataset.theme=el.value;try{localStorage.setItem("dw-theme",el.value)}catch{}})})();
-// O52: expose immutable catalog records to local-only comparison UI.
+// Keep read-only catalog metadata available to approved UI features.
 window.DW_CATALOG_METADATA = Object.freeze({ products: CATALOG.products });
+
+try { localStorage.removeItem("dw-compare-v1"); } catch {}

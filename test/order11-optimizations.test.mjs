@@ -4,7 +4,6 @@ import { readFile } from "node:fs/promises";
 
 const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-const comparison = await readFile(new URL("../comparison.js", import.meta.url), "utf8");
 
 test("model swipe updates the selected card without rebuilding the catalog", () => {
   const move = app.match(/function moveModel\(parentId,step\)\{[^\n]+/);
@@ -23,12 +22,8 @@ test("variant images are preloaded at low priority while the horizontal gesture 
   assert.match(app, /classifySwipe\(dx,dy,\{threshold:32,ratio:1\.2\}\)/);
 });
 
-test("O52 exposes the approved local comparison action", () => {
-  assert.match(html, /id="compareOpen"/);
-  assert.match(comparison, /data-compare/);
-});
-
-test("O52 restores bounded local comparison state and controls", () => {
-  assert.match(html, /compareClearDock/);
-  assert.match(html, /compareOpen/);
+test("O53 removes comparison controls and no longer loads their module", async () => {
+  assert.doesNotMatch(html, /compareDock|comparePanel|comparison\.js/i);
+  assert.doesNotMatch(app, /data-detail-compare|data-compare/);
+  await assert.rejects(readFile(new URL("../comparison.js", import.meta.url), "utf8"));
 });

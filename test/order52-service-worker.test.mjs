@@ -6,7 +6,7 @@ import vm from "node:vm";
 
 const source=await readFile(new URL("../service-worker.js",import.meta.url),"utf8");
 const files=new Map();
-for(const path of ["/index.html","/styles.css","/app.js","/products.js","/catalog-view.js","/compare-core.js","/comparison.js","/pwa.js","/manifest.webmanifest","/favicon.svg"]){
+for(const path of ["/index.html","/styles.css","/app.js","/products.js","/catalog-view.js","/pwa.js","/manifest.webmanifest","/favicon.svg"]){
  try{files.set(path,await readFile(new URL(".."+path,import.meta.url)))}catch{files.set(path,Buffer.from("fixture:"+path))}
 }
 async function run(corruptApp=false){
@@ -23,13 +23,13 @@ test("Service Worker instala el shell íntegro y conserva el cache V2 anterior",
  const result=await run(false);
  assert.equal(result.skipped,true);
  assert.ok(result.cacheStore.has("dw-catalog-shell-order44-admin-content-r1"));
- assert.ok(result.cacheStore.has("dw-catalog-shell-order52-app-integrity-r1"));
+ assert.ok(result.cacheStore.has("dw-catalog-shell-order53-actions-r1"));
  assert.deepEqual(result.deleted,[]);
 });
 test("una app truncada nunca se activa y solo elimina su cache O52 incompleto",async()=>{
  const result=await run(true);
  assert.equal(result.skipped,false);
- assert.deepEqual(result.deleted,["dw-catalog-shell-order52-app-integrity-r1"]);
+ assert.deepEqual(result.deleted,["dw-catalog-shell-order53-actions-r1"]);
  assert.ok(result.cacheStore.has("dw-catalog-shell-order44-admin-content-r1"));
  assert.equal(result.cacheStore.get("dw-catalog-shell-order44-admin-content-r1").get("/app.js").toString(),"previous");
 });
