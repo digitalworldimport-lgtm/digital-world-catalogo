@@ -231,22 +231,77 @@ const syncNavigationFilters=changed=>{const active=$("#"+changed);if(active?.che
   for(const [group,links] of groups){const parent=byId.get(group);if(parent?.collection)parent.variantIds=links.sort((a,b)=>a.sort_order-b.sort_order).map(x=>x.product_id)}
  }catch{}
 }
-async function initialize(){
- await loadCatalogContent();
- try{
+function applyCatalogPriceRows(data){
+ if(!Array.isArray(data?.products))throw Error("invalid data");
+ const rows=new Map();
+ for(const row of data.products){
+  if(typeof row.product_id!=="string"||![0,1].includes(row.active)||rows.has(row.product_id))throw Error("invalid price row");
+  rows.set(row.product_id,row);
+ }
+ let changed=false;const availabilityChanged=[];
+ for(const p of CATALOG.products){
+  if(p.collection)continue;
+  const row=rows.get(p.id),active=!!row&&row.active===1;
+  const price=row?.regular_cents===null||!row?null:row.regular_cents/100;
+  const promoPrice=row?.promo_cents===null||!row?null:row.promo_cents/100;
+  const promoActive=!!row&&row.promo_active===1;
+  if(p.active!==active){availabilityChanged.push({id:p.id,active});changed=true}
+  if(p.price!==price||p.promoPrice!==promoPrice||p.promoActive!==promoActive)changed=true;
+  p.price=price;p.promoPrice=promoPrice;p.promoActive=promoActive;p.active=active;
+ }
+ for(const p of CATALOG.products.filter(x=>x.collection)){
+  const active=models(p).length>0;
+  if(p.active!==active){availabilityChanged.push({id:p.id,active});changed=true}
+  p.active=active;
+ }
+ return{changed,availabilityChanged};
+}
+async function loadCatalogPrices(){
  const response=await fetch("/api/catalog-prices",{cache:"no-store",signal:AbortSignal.timeout(8000)});
  if(!response.ok)throw Error("price service");
- const data=await response.json();
- if(!Array.isArray(data.products))throw Error("invalid data");
- 
- const rows=new Map(data.products.map(r=>[r.product_id,r]));
- for(const p of CATALOG.products){if(p.collection)continue;const r=rows.get(p.id);if(!r){p.active=false;continue}p.price=r.regular_cents===null?null:r.regular_cents/100;p.promoPrice=r.promo_cents===null?null:r.promo_cents/100;p.promoActive=r.promo_active===1;p.active=r.active===1}
- for(const p of CATALOG.products.filter(p=>p.collection))p.active=models(p).length>0;
- }catch{products.textContent="No se pudo consultar el catálogo actualizado. Recarga la página para intentar nuevamente.";return}
+ return applyCatalogPriceRows(await response.json());
+}
+let catalogPriceRefreshInFlight=null;
+async function refreshCatalogPrices(source="background"){
+ if(source==="poll"&&document.visibilityState==="hidden")return false;
+ if(catalogPriceRefreshInFlight)return catalogPriceRefreshInFlight;
+ catalogPriceRefreshInFlight=(async()=>{
+  const result=await loadCatalogPrices();
+  if(!result.changed)return true;
+  let removed=0;
+  cart=cart.flatMap(item=>{
+   const product=CATALOG.products.find(p=>p.id===item.id&&!p.collection);
+   if(!product||product.active===false){removed++;return[]}
+   return[{...product,qty:item.qty}];
+  });
+  resetRender();renderCart();
+  if(!$("#favoritesPanel").hidden)renderFavorites();
+  if(detailCurrent&&detailCurrent.active===false){
+   if($("#productDialog")?.open)$("#productDialog").close();
+   detailCurrent=null;
+  }
+  if(removed)notify(removed===1?"Un producto dejó de estar disponible y se quitó del carrito.":removed+" productos dejaron de estar disponibles y se quitaron del carrito.");
+  return true;
+ })();
+ try{return await catalogPriceRefreshInFlight}catch{return false}finally{catalogPriceRefreshInFlight=null}
+}
+function startCatalogPriceSync(){
+ try{
+  const channel=new BroadcastChannel("dw-catalog-prices-v1");
+  channel.addEventListener("message",event=>{if(event.data?.type==="prices-updated")void refreshCatalogPrices("broadcast")});
+ }catch{}
+ window.addEventListener("pageshow",()=>{void refreshCatalogPrices("pageshow")});
+ window.addEventListener("focus",()=>{void refreshCatalogPrices("focus")});
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")void refreshCatalogPrices("visible")});
+ setInterval(()=>{if(document.visibilityState==="visible")void refreshCatalogPrices("poll")},60000);
+}
+async function initialize(){
+ await loadCatalogContent();
+ try{await loadCatalogPrices()}catch{products.textContent="No se pudo consultar el catálogo actualizado. Recarga la página para intentar nuevamente.";return}
  await loadInteractions();let deepId="",variantParam="",fichaId="";try{if(location.hash.startsWith("#producto-"))deepId=decodeURIComponent(location.hash.slice(10));if(location.hash.startsWith("#ficha-"))fichaId=decodeURIComponent(location.hash.slice(7));variantParam=new URLSearchParams(location.search).get("variant")||""}catch{}let targetId=deepId;if(variantParam){const variant=CATALOG.products.find(p=>p.id===variantParam&&!p.collection);const parent=variant&&CATALOG.products.find(p=>p.collection&&models(p).some(x=>x.id===variant.id));if(parent){selectedVariants[parent.id]=variant.id;targetId=parent.id;$("#search").value="";$("#searchClear").hidden=true}}if(deepId&&!variantParam){$("#search").value=deepId;$("#searchClear").hidden=false;selected="Todos";subcategory=null;collectionView=null;$("#promoOnly").checked=false;$("#favoritesOnly").checked=false}if(fichaId||variantParam){selected="Todos";subcategory=null;collectionView=null;$("#search").value="";$("#searchClear").hidden=true;$("#promoOnly").checked=false;$("#favoritesOnly").checked=false;fichaId=fichaId||variantParam}cart=restoreCart();renderCats();resetRender();renderCart();if(targetId)requestAnimationFrame(()=>document.getElementById("producto-"+targetId)?.scrollIntoView({block:"center"}));if(fichaId)requestAnimationFrame(()=>openProductFicha(fichaId));
 }
 $("#shareCatalog")?.addEventListener("click",shareCatalog);
-initialize();
+initialize().then(startCatalogPriceSync).catch(()=>{});
 function syncCardTitleRows(){
  const rows=[];
  for(const card of products.querySelectorAll(".card")){
