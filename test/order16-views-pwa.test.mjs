@@ -79,7 +79,7 @@ test("IDs de productos, fotografías locales y asociaciones de colecciones conse
 });
 
 test("la vista no replica los precios: conserva la conversión de centavos de la API existente",()=>{
- assert.ok(app.includes("p.price=r.regular_cents===null?null:r.regular_cents/100"));
- assert.ok(app.includes("p.promoPrice=r.promo_cents===null?null:r.promo_cents/100"));
+ assert.ok(app.includes("const price=row?.regular_cents===null||!row?null:row.regular_cents/100"));
+ assert.ok(app.includes("const promoPrice=row?.promo_cents===null||!row?null:row.promo_cents/100"));
  assert.ok(app.includes("rows.get(p.id)"));
 });
