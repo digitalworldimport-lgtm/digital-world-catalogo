@@ -1756,7 +1756,7 @@
     {
       "path": "service-worker.js",
       "bytes": 2817,
-      "sha256": "3ca84682ad194d557c07aed6e18dba1dd9f5cb1fd1d8404ec5847f579efab529"
+      "sha256": "7ee8ee74075a58dfb02b2362953d7cb4028733cd68f39d46691fb918283a8031"
     },
     {
       "path": "styles.css",
