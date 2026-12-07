@@ -1740,8 +1740,8 @@
     },
     {
       "path": "products.js",
-      "bytes": 30635,
-      "sha256": "28a314bda3b53483cd6b2f3b4b1ea4fba9eae38d565a1cf0dc3856100bf482de"
+      "bytes": 30905,
+      "sha256": "fbb5db6763c205fdd051573a01c3ce72d341c223cfbd6fd2cfa556f2621effeb"
     },
     {
       "path": "pwa.js",
