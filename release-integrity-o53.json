@@ -1900,8 +1900,8 @@
     },
     {
       "path": "wrangler.jsonc",
-      "bytes": 515,
-      "sha256": "f043f8ede71317768c7d74592271e290df24fb922bd2643e0a5f0ab82c298eae"
+      "bytes": 904,
+      "sha256": "4f0b4511dba1f192543b2486bc9c48b744cf465a98891bd0f4f7700efc781d31"
     },
     {
       "path": "wrangler.toml.disabled",

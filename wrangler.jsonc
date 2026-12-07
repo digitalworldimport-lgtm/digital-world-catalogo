@@ -9,5 +9,17 @@
                              "database_id":  "75d0af6a-83e7-476a-9d49-ee04d26fbb9c",
                              "migrations_dir":  "migrations"
                          }
-                     ]
+                     ],
+    "env": {
+        "preview": {
+            "d1_databases": [
+                {
+                    "binding": "CATALOG_DB",
+                    "database_name": "digital-world-catalogo-lab-aislado",
+                    "database_id": "beebb0e3-aea7-4f5a-be0f-f216f4e8b4b0",
+                    "migrations_dir": "migrations"
+                }
+            ]
+        }
+    }
 }
