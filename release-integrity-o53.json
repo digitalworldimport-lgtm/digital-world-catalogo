@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "admin/index.html",
-      "bytes": 12224,
-      "sha256": "5e5862b2ab9849b2843a62871a38729fc48792a78841dc95b7e09c9e2ba6c7d1"
+      "bytes": 12223,
+      "sha256": "53750097f26f9677a3444b4a256b322a784be63dd42f33536de2d15ad3cccb2c"
     },
     {
       "path": "admin/panel.css",
@@ -15,8 +15,8 @@
     },
     {
       "path": "admin/panel.js",
-      "bytes": 26474,
-      "sha256": "011d32928a827274d78d49f683611f01632f9464952ccc9ceba410a4186162d3"
+      "bytes": 26473,
+      "sha256": "94822b8f061b8d2675bb0d827207e3ea00eb5b2f49f745d56689a7ea69d29e3e"
     },
     {
       "path": "app.js",
@@ -1600,8 +1600,8 @@
     },
     {
       "path": "functions/api/admin/prices.js",
-      "bytes": 5751,
-      "sha256": "8041875e4ad7044cf65482a657b3ead1089ad416909a3011c91a6031d657b6cb"
+      "bytes": 5749,
+      "sha256": "f8603b3c08f312dda748fc7fac40eedf6cd5b8d044cfd33742684c8ca0b8cff8"
     },
     {
       "path": "functions/api/admin/product-stats.js",
@@ -1860,8 +1860,8 @@
     },
     {
       "path": "test/order54-availability.test.mjs",
-      "bytes": 6039,
-      "sha256": "34b35fdc92d549f5a67b2e60e81af368ec641d7fe83a36325853a0e5d9ba7ef8"
+      "bytes": 5946,
+      "sha256": "d290f2fa0107b9648428f58b7ac21744b311499341d302c33d0c671fc3c3d7cf"
     },
     {
       "path": "test/order9-mobile.test.mjs",
