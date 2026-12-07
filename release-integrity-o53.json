@@ -1740,8 +1740,8 @@
     },
     {
       "path": "products.js",
-      "bytes": 33518,
-      "sha256": "6a4ae8804a39305f9862c027e39531d86c424333d0e4fadb5f13f1545a08deb1"
+      "bytes": 33923,
+      "sha256": "f69e8255ecd7b57d125659bc69f276d150348412fb839181d214efe730253818"
     },
     {
       "path": "pwa.js",
@@ -1756,7 +1756,7 @@
     {
       "path": "service-worker.js",
       "bytes": 2817,
-      "sha256": "cdbe0b7b046372031414be7d64602f866af18fe0bc0db642597ba7763eff4625"
+      "sha256": "2d3797c41a98ea271110d89829e1d6ae2e161081299da79c5d02995b5be235e2"
     },
     {
       "path": "styles.css",
