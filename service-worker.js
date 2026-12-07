@@ -5,7 +5,7 @@ const SHELL=["/","/index.html","/styles.css","/app.js","/products.js","/catalog-
 // Hashes and byte lengths were generated from the release source and are also checked by verify:release.
 const PINNED={
  "/app.js":{bytes:70811,sha256:"b1b5b681308c8c4c9b4d203044488a6b7b287667d4c1593f6a1ec9a1c66c7974"},
- "/products.js":{bytes:33007,sha256:"869741a22495a9a7ada4791a835e08701775f2730cd52a27e336afc5cc4aadf0"},
+ "/products.js":{bytes:33215,sha256:"e86f9034a37675845c3b8c0352722e761371e4673e484581c1c60513a2b83187"},
  "/styles.css":{bytes:144840,sha256:"f4b2f831839dacb998357fdea27d9d7d44047db0d558edf2d2046857f719bc7d"},
  "/catalog-view.js":{bytes:1048,sha256:"fe02dc9327227eb39efc36c002d553bf997974cbd8125b2a9a4f26bb13fe8abf"},
 };
