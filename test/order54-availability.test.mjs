@@ -42,11 +42,20 @@ test("O54: motivo inválido no escribe y los productos existentes alternan/resta
  try{
   const initial=db.prepare("SELECT product_id,regular_cents,promo_cents,wholesale_cents,wholesale_min_qty,promo_active,active FROM catalog_prices ORDER BY product_id").all();
   const historyBefore=db.prepare("SELECT COUNT(*) AS n FROM catalog_price_history").get().n;
-  const first=initial[0],bad=await pricesPut({request:req(updateBody(first,1,"")),env});
-  assert.equal(bad.status,400);
-  assert.equal(db.prepare("SELECT active FROM catalog_prices WHERE product_id=?").get(first.product_id).active,first.active);
-  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM catalog_price_history").get().n,historyBefore);
-  let transitions=0;
+  const noPrice=initial.find(row=>row.regular_cents===null&&row.promo_cents===null&&row.promo_active===0);
+  assert.ok(noPrice,"La fixture debe cubrir un producto sin precio ni promoción");
+  const auto=await pricesPut({request:req(updateBody(noPrice,1,"")),env});
+  assert.equal(auto.status,200,"El handler debe aceptar disponibilidad sin motivo manual");
+  const saved=db.prepare("SELECT regular_cents,promo_cents,promo_active,active FROM catalog_prices WHERE product_id=?").get(noPrice.product_id);
+  assert.equal(saved.regular_cents,null);
+  assert.equal(saved.promo_cents,null);
+  assert.equal(saved.promo_active,0);
+  assert.equal(saved.active,1);
+  const autoReason=db.prepare("SELECT reason FROM catalog_price_history WHERE product_id=? ORDER BY rowid DESC LIMIT 1").get(noPrice.product_id)?.reason;
+  assert.match(autoReason,/Cambio automático/i);
+  const restore=await pricesPut({request:req(updateBody(noPrice,noPrice.active,"")),env});
+  assert.equal(restore.status,200);
+  let transitions=0,autoTransitions=2;
   for(const row of initial){
    const initialActive=row.active,next=initialActive===1?0:1;
    for(const active of [next,initialActive]){
@@ -61,7 +70,7 @@ test("O54: motivo inválido no escribe y los productos existentes alternan/resta
   }
   const restored=db.prepare("SELECT product_id,regular_cents,promo_cents,wholesale_cents,wholesale_min_qty,promo_active,active FROM catalog_prices ORDER BY product_id").all();
   assert.deepEqual(restored,initial);
-  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM catalog_price_history").get().n-historyBefore,transitions);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM catalog_price_history").get().n-historyBefore,transitions+autoTransitions);
  }finally{db.close()}
 });
 test("O54: el catálogo solicita revalidación al recuperar foco/visibilidad y periódicamente solo visible",async()=>{
@@ -76,7 +85,7 @@ test("O54: el catálogo solicita revalidación al recuperar foco/visibilidad y p
 test("O54: el panel revierte la casilla al fallar validación y solo confirma tras PUT exitoso",async()=>{
  const panel=await readFile(new URL("../admin/panel.js",import.meta.url),"utf8");
  assert.match(panel,/form\.onsubmit=async e=>\{e\.preventDefault\(\);const g=generation;b\.disabled=true;msg\.textContent="Guardando…";try\{/);
- assert.match(panel,/Object\.assign\(p,auditPayload\(\)\);await api\("PUT",p\)/);
+ assert.ok(panel.includes("Object.assign(p,priceAuditPayload(row,p))"));
  assert.match(panel,/if\(inputs\.active\)inputs\.active\.checked=row\.active===1;msg\.textContent="No se guardó: "\+e\.message/);
  assert.match(panel,/Guardado correctamente\. "\+\(p\.active===1\?"Disponible en el catálogo":"Oculto del catálogo"\)/);
  assert.match(panel,/notifyCatalogPricesChanged\(row\.product_id,p\.active\)/);

@@ -4,7 +4,7 @@ const CACHE="dw-catalog-shell-order54-availability-r1";
 const SHELL=["/","/index.html","/styles.css","/app.js","/products.js","/catalog-view.js","/pwa.js","/manifest.webmanifest","/favicon.svg"];
 // Hashes and byte lengths were generated from the release source and are also checked by verify:release.
 const PINNED={
- "/app.js":{bytes:70816,sha256:"49af525ac1e0edf7e15c597bb1818c05aaff6aea5e92d284991791d5c1c56699"},
+ "/app.js":{bytes:70811,sha256:"b1b5b681308c8c4c9b4d203044488a6b7b287667d4c1593f6a1ec9a1c66c7974"},
  "/products.js":{bytes:25888,sha256:"2ca308d822747d65659878a41f4a8e18155c9c77c47213ba7b054a784461160f"},
  "/styles.css":{bytes:144840,sha256:"f4b2f831839dacb998357fdea27d9d7d44047db0d558edf2d2046857f719bc7d"},
  "/catalog-view.js":{bytes:1048,sha256:"fe02dc9327227eb39efc36c002d553bf997974cbd8125b2a9a4f26bb13fe8abf"},

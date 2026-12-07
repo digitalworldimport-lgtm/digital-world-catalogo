@@ -1,6 +1,6 @@
 const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
-const auditOk=p=>typeof p?.actor==="string"&&p.actor.trim().length>=2&&p.actor.trim().length<=80&&typeof p.reason==="string"&&p.reason.trim().length>=3&&p.reason.trim().length<=250;
+const auditOk=p=>typeof p?.actor==="string"&&p.actor.trim().length>=2&&p.actor.trim().length<=80&&(p.reason===undefined||p.reason===null||(typeof p.reason==="string"&&p.reason.trim().length<=250));const autoAuditReason=p=>{const changes=[];if(Object.hasOwn(p,"active"))changes.push("disponibilidad "+(p.active===1?"Disponible":"No disponible"));if(Object.hasOwn(p,"promo_active"))changes.push("promoci\u00f3n "+(p.promo_active===1?"activada":"desactivada"));if(["regular_cents","promo_cents","wholesale_cents","wholesale_min_qty"].some(k=>Object.hasOwn(p,k)))changes.push("precios/condiciones comerciales");return("Cambio autom\u00e1tico desde administraci\u00f3n: "+(changes.join("; ")||"actualizaci\u00f3n comercial")+".").slice(0,250)};
 import { authorized } from "./auth-core.js";
 export { authorized };
 export async function onRequestGet({request,env}){
@@ -14,8 +14,8 @@ export async function onRequestPut({request,env}){
  try{
  const raw=await request.text();if(raw.length>4096)return reply({error:"Solicitud demasiado grande"},413);
  const p=JSON.parse(raw);
- if(!auditOk(p))return reply({error:"Indica responsable y motivo (3–250 caracteres)."},400);
- const actor=p.actor.trim(),reason=p.reason.trim();
+ if(!auditOk(p))return reply({error:"Indica un responsable v\u00e1lido."},400);
+ const actor=p.actor.trim(),reason=typeof p.reason==="string"&&p.reason.trim().length>=3?p.reason.trim():autoAuditReason(p);
  if(p&&groups[p.product_id]){
  const prefix=groups[p.product_id], cents=v=>v===null||(Number.isSafeInteger(v)&&v>=0&&v<=100000000);
  if(![p.regular_cents,p.promo_cents,p.wholesale_cents].every(cents)||!(p.wholesale_min_qty===null||(Number.isSafeInteger(p.wholesale_min_qty)&&p.wholesale_min_qty>=1&&p.wholesale_min_qty<=100000))||![0,1].includes(p.promo_active)||(p.promo_active===1&&(p.regular_cents===null||p.promo_cents===null||p.promo_cents>=p.regular_cents)))return reply({error:"Datos inválidos"},400);
