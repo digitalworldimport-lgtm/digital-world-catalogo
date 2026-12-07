@@ -15,8 +15,8 @@
     },
     {
       "path": "admin/panel.js",
-      "bytes": 26473,
-      "sha256": "94822b8f061b8d2675bb0d827207e3ea00eb5b2f49f745d56689a7ea69d29e3e"
+      "bytes": 26660,
+      "sha256": "fc1be0284762872ab4973eef672fee17004f7fb65454833f992a9db36bf52639"
     },
     {
       "path": "app.js",
@@ -1907,6 +1907,11 @@
       "path": "wrangler.toml.disabled",
       "bytes": 290,
       "sha256": "fc738639f386d6438ffed98beb2710561907c9d10416678bd6091758da5fde7f"
+    },
+    {
+      "path": "test/order55-history-render.test.mjs",
+      "bytes": 3134,
+      "sha256": "9f3539f071f0ba9110589302aeea14950e3214310c5700999ef37f117baf4acb"
     }
   ]
 }
