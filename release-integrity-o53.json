@@ -159,6 +159,236 @@
       "sha256": "8918aa61fe01c5c0358709842a5e476cea0a9355c8c324d651604ebd331f81d7"
     },
     {
+      "path": "assets/juguetes/bicicletas-infantiles-rin-20/00_PORTADA.webp",
+      "bytes": 308010,
+      "sha256": "020c4fea9c581df1ff4b404ff0ef48b1481985af757ad5cbd79b31fccd182810"
+    },
+    {
+      "path": "assets/juguetes/bicicletas-infantiles-rin-20/01_01_Roja.webp",
+      "bytes": 316584,
+      "sha256": "dd2c8280ffe4794bef63248efe68d279b9090e825529334feb604a2e0b811791"
+    },
+    {
+      "path": "assets/juguetes/bicicletas-infantiles-rin-20/02_02_Roja.webp",
+      "bytes": 297796,
+      "sha256": "78055e1f602fc733930cc1da8e65147e0ccebff378c1668333d2e13067cc219b"
+    },
+    {
+      "path": "assets/juguetes/bicicletas-infantiles-rin-20/03_03_Verde.webp",
+      "bytes": 334670,
+      "sha256": "332b422dfb8abc209d615282c95619aee9d56e109add7e8b74d9285feee6afdc"
+    },
+    {
+      "path": "assets/juguetes/bicicletas-infantiles-rin-20/04_04_Verde.webp",
+      "bytes": 331992,
+      "sha256": "5804f096a4c3a3b630cab326c7f78175346cde602bd58d08a220b8f3d8ffa6af"
+    },
+    {
+      "path": "assets/juguetes/bicicletas-infantiles-rin-20/05_05_Verde.webp",
+      "bytes": 317032,
+      "sha256": "53a9ae14c6e37608bd765cab9ba1fb4e79a7169dc4937e69269ff86d8ae8b187"
+    },
+    {
+      "path": "assets/juguetes/bicicletas-infantiles-rin-20/06_06_Azul.webp",
+      "bytes": 370582,
+      "sha256": "f5d4ed29e3eacbf279c2386a52cd797e6eb0db4592901a47e475dcb7f616ce0b"
+    },
+    {
+      "path": "assets/juguetes/bicicletas-infantiles-rin-20/07_07_Azul.webp",
+      "bytes": 383086,
+      "sha256": "203934fa4680144cd148f7d7d1426a0f5896674f894a8a090677658a55a0adc6"
+    },
+    {
+      "path": "assets/juguetes/bicicletas-infantiles-rin-20/08_08_Morada.webp",
+      "bytes": 363040,
+      "sha256": "73ff9a2f5c0e65462174bd0b7758679877df2b9d7201b5f0a9fa906c7beb05c5"
+    },
+    {
+      "path": "assets/juguetes/bicicletas-infantiles-rin-20/09_09_Morada.webp",
+      "bytes": 371318,
+      "sha256": "ba5f3f86e9862c47f13f7c4a333afc62026df062ae26795e181d09612aa39751"
+    },
+    {
+      "path": "assets/juguetes/bicicletas-infantiles-rin-20/10_10_Morada.webp",
+      "bytes": 317846,
+      "sha256": "6cd3b6f1babb4bcd2fe1f962a58cd49337a507709cda7286b31cfe53fb370f13"
+    },
+    {
+      "path": "assets/juguetes/hoverboard-rosado-camuflado/00_PORTADA.webp",
+      "bytes": 273424,
+      "sha256": "05ec18f3f0b0fc16d3576d60455b83852025e93dad8579eaa15e452473a94140"
+    },
+    {
+      "path": "assets/juguetes/hoverboard-rosado-camuflado/01_01_Frontal.webp",
+      "bytes": 245590,
+      "sha256": "473376028f789d65ff32671ed376fc33cbd63618a6366d2bac1ed0ac2c999718"
+    },
+    {
+      "path": "assets/juguetes/hoverboard-rosado-camuflado/02_02_Tres_cuartos_luces.webp",
+      "bytes": 258298,
+      "sha256": "dcd72c70267357ebbab184fe4d15622cb8c0d5f5e194fe139d4b115af35fd98a"
+    },
+    {
+      "path": "assets/juguetes/minimoto-electrica-xs-3508/00_PORTADA.webp",
+      "bytes": 258524,
+      "sha256": "e0028cedbfdc242596496d5f3b23d49180aa0177447faeb9400c33017a859465"
+    },
+    {
+      "path": "assets/juguetes/minimoto-electrica-xs-3508/01_01_Minimoto_3_4_Frontal.webp",
+      "bytes": 261094,
+      "sha256": "c96fdb2ff90b5c18fac2eaa9ee76608b74a5bce3052d810fd3837a989714e7a5"
+    },
+    {
+      "path": "assets/juguetes/minimoto-electrica-xs-3508/02_02_Minimoto_3_4_Lateral.webp",
+      "bytes": 269712,
+      "sha256": "19c0effaadd484fb6d6b3892ea18fbe285e869caba15a7ac4f258c89ab521107"
+    },
+    {
+      "path": "assets/juguetes/minimoto-electrica-xs-3508/03_03_Minimoto_Frontal.webp",
+      "bytes": 236730,
+      "sha256": "bc6f55ac817822bea850c2a3e39b9aa46665371a8d8852801f1ff2300b509a40"
+    },
+    {
+      "path": "assets/juguetes/minimoto-electrica-xs-3508/04_04_Minimoto_Frontal_Lateral.webp",
+      "bytes": 296520,
+      "sha256": "c749b1d90160550f19c2a4ca6c560d3348dd55e2b45d09cfd02604b0a626e6b1"
+    },
+    {
+      "path": "assets/juguetes/monopatin-electrico-azul-asiento/00_PORTADA.webp",
+      "bytes": 208924,
+      "sha256": "c811cc2de02179675f8fd296adad1a8b6f57f02c133836a520cc33c7cceb9b12"
+    },
+    {
+      "path": "assets/juguetes/monopatin-electrico-azul-asiento/01_01_lateral.webp",
+      "bytes": 178544,
+      "sha256": "fc40554991ba45d05abbf847b21be1db9861719a70efc70a24caddca74da3571"
+    },
+    {
+      "path": "assets/juguetes/monopatin-electrico-azul-asiento/02_02_frontal_tres_cuartos.webp",
+      "bytes": 182678,
+      "sha256": "82f794c71c972e09f357577e6c4edd7dd8a0375ef6db691323a519074c2f0400"
+    },
+    {
+      "path": "assets/juguetes/monopatin-electrico-azul-asiento/03_03_vista_elevada.webp",
+      "bytes": 195506,
+      "sha256": "49a53b3d4091bbdb42b5fb07d187a3b24035d70f94869f65ef0afcafb9c19ef8"
+    },
+    {
+      "path": "assets/juguetes/monopatin-electrico-negro/00_PORTADA.webp",
+      "bytes": 308284,
+      "sha256": "2645df4cbc88d5fd7c5581c465b3de89bd8baa621c11610a5a2c6351f6dca9e6"
+    },
+    {
+      "path": "assets/juguetes/monopatin-electrico-negro/01_Monopatin_02_Maritimo_01_Lateral.webp",
+      "bytes": 309238,
+      "sha256": "ff5de479b0d2d5a64bb8ec6844114672bde27234013a76022d8569144abfbca8"
+    },
+    {
+      "path": "assets/juguetes/monopatin-electrico-negro/02_Monopatin_02_Maritimo_02_Lateral_alternativa.webp",
+      "bytes": 320288,
+      "sha256": "40a3ced82865ff957d05e8fb12774f8e385d6d8850c555f671f460344b4182db"
+    },
+    {
+      "path": "assets/juguetes/monopatin-electrico-negro/03_Monopatin_02_Maritimo_03_Tres_cuartos.webp",
+      "bytes": 299268,
+      "sha256": "bf961bfd1645ecd6dfac77a8589dee3b20787b5574ad9b0878c766ad63311708"
+    },
+    {
+      "path": "assets/juguetes/monopatin-zmsport-infantil-3-colores/00_PORTADA.webp",
+      "bytes": 353144,
+      "sha256": "7b0f3724ef71556c2245e72fef5ff0c12e97cfd71868d302d3edddfe3e59cf68"
+    },
+    {
+      "path": "assets/juguetes/monopatin-zmsport-infantil-3-colores/01_01_Rosado_Frontal.webp",
+      "bytes": 316030,
+      "sha256": "dd9cd43662d4cc356c39621998565ae300d1b643b1966302450fd9d6dddc0c09"
+    },
+    {
+      "path": "assets/juguetes/monopatin-zmsport-infantil-3-colores/02_02_Rosado_Tres_Cuartos.webp",
+      "bytes": 353620,
+      "sha256": "4fa26be147c26ec1160453578fffc9a632b3a43cc4ad5c9d4aed5ab37f473775"
+    },
+    {
+      "path": "assets/juguetes/monopatin-zmsport-infantil-3-colores/03_03_Azul_Frontal.webp",
+      "bytes": 315338,
+      "sha256": "f8d914e5dd9cf99164d51b04c16d93e8ae7bffa6074eecfd2f5af078e0aa79af"
+    },
+    {
+      "path": "assets/juguetes/monopatin-zmsport-infantil-3-colores/04_04_Azul_Lateral_Posterior.webp",
+      "bytes": 305486,
+      "sha256": "e4b5d92213212a77c4db649c2f08332f88cdfe0493784b4d39fc0fdee70adba5"
+    },
+    {
+      "path": "assets/juguetes/monopatin-zmsport-infantil-3-colores/05_05_Turquesa_Frontal.webp",
+      "bytes": 293548,
+      "sha256": "f382311249b3aaa87b14a65067a798176a4fcf8642dc7b30118b8bde68f08318"
+    },
+    {
+      "path": "assets/juguetes/monopatin-zmsport-infantil-3-colores/06_06_Turquesa_Posterior.webp",
+      "bytes": 245386,
+      "sha256": "17439bd59c230645058fd10d112e9f6c33d947ada2b58ffb8a6d985e932f389c"
+    },
+    {
+      "path": "assets/juguetes/monopatin-zmsport-infantil-3-colores/07_07_Tres_Colores_Grupal.webp",
+      "bytes": 321696,
+      "sha256": "3f409ca075184efdbbdc58c92c558ca62a5ba2b69373f796308cc3e62095405d"
+    },
+    {
+      "path": "assets/juguetes/monopatin-zmsport-negro-rojo/00_PORTADA.webp",
+      "bytes": 311142,
+      "sha256": "34543c9e5e398b6a4b935d164f3ea18ead7d405f8ca825712b3d02e7565a52b6"
+    },
+    {
+      "path": "assets/juguetes/monopatin-zmsport-negro-rojo/01_Monopatin_01_Lamina_1_Lateral.webp",
+      "bytes": 210926,
+      "sha256": "48a2b9f8731c663ea3f5b93d453a687740be62f8e95861ee179a6c09f4994d23"
+    },
+    {
+      "path": "assets/juguetes/monopatin-zmsport-negro-rojo/02_Monopatin_01_Lamina_2_Tres_Cuartos_Trasera.webp",
+      "bytes": 251762,
+      "sha256": "b074f265fb6a151651a455293da44947299391dce3966db901265925a60705f1"
+    },
+    {
+      "path": "assets/juguetes/monopatin-zmsport-negro-rojo/03_Monopatin_01_Lamina_3_Tres_Cuartos_Frontal.webp",
+      "bytes": 305590,
+      "sha256": "015bbb21bb9a78ea35ed9d0799245629e26a37a6f72a3e4fa9f77b5af76dc514"
+    },
+    {
+      "path": "assets/juguetes/moto-electrica-roja/00_PORTADA.webp",
+      "bytes": 288626,
+      "sha256": "4620240ffce6e1c4d26f9a8dc6f792e26a98aab9a44ef2990df757f4e73d539a"
+    },
+    {
+      "path": "assets/juguetes/moto-electrica-roja/01_01_Frontal_tres_cuartos.webp",
+      "bytes": 271114,
+      "sha256": "8f6b101c9a7acd0f056162a3b3fbe7b6d26594f470de4b121615764ab03dabaa"
+    },
+    {
+      "path": "assets/juguetes/moto-electrica-roja/02_02_Frontal_alternativa.webp",
+      "bytes": 241840,
+      "sha256": "857a5588670d22c9737417c5831450abffdcd4eee2598993459d3707e5a2051c"
+    },
+    {
+      "path": "assets/juguetes/moto-electrica-roja/03_03_Lateral.webp",
+      "bytes": 269876,
+      "sha256": "4eb7b17faae8ca65447ded52756b941703fce30ea0536c62e8274057348f1b6f"
+    },
+    {
+      "path": "assets/juguetes/triciclo-electrico-drift-galaxia/00_PORTADA.webp",
+      "bytes": 328932,
+      "sha256": "728f9e7e7e10ee4e0d6d3db50259f3d7c46576882e5cadf291f79e972090d50b"
+    },
+    {
+      "path": "assets/juguetes/triciclo-electrico-drift-galaxia/01_01_Vehiculo_Infantil_Galaxia.webp",
+      "bytes": 334122,
+      "sha256": "44c46a3bb22d2dfeb8877590035f1743b3fde2dc09c7b0eb1389ff6ae49289f5"
+    },
+    {
+      "path": "assets/juguetes/triciclo-electrico-drift-galaxia/02_02_Vehiculo_Infantil_Galaxia.webp",
+      "bytes": 286332,
+      "sha256": "4127f088e97d7a41c5960779160d4fe89db15e79a848f8107664e0b93726c3ce"
+    },
+    {
       "path": "assets/logo-oficial.png",
       "bytes": 688583,
       "sha256": "cd8f2772d8249c940bf72a58c7da78380eb19266a47efc0064e013a15a607668"
@@ -1229,6 +1459,31 @@
       "sha256": "7dd9467a5c4838b4e0e68bbd8180efc6659c271ab7a710a1b9c4eeb370b5c666"
     },
     {
+      "path": "assets/sonido/k9-kit-lavalier/K9-KIT-01.webp",
+      "bytes": 1748188,
+      "sha256": "970b24858cef8688cf5622cafd5d0b3ce0cca808b294d252d1280e8335fbb29d"
+    },
+    {
+      "path": "assets/sonido/k9-kit-lavalier/K9-KIT-02.webp",
+      "bytes": 1874934,
+      "sha256": "3cd7dd32693231c3e041b451273fd3917d04a2ac4f7c13becbd350c939396a5a"
+    },
+    {
+      "path": "assets/sonido/k9-kit-lavalier/K9-KIT-03.webp",
+      "bytes": 1481298,
+      "sha256": "32a1eb74937ddd265bbd975176aa13c14a5bbf91948de0095d20b7a8f05cc9fd"
+    },
+    {
+      "path": "assets/sonido/k9-kit-lavalier/K9-KIT-04.webp",
+      "bytes": 1673830,
+      "sha256": "b02217de4bdec66750a5e76f25d04055e35354ff8bb16523a5ebcda95e9f553b"
+    },
+    {
+      "path": "assets/sonido/k9-kit-lavalier/K9-KIT-05.webp",
+      "bytes": 1573842,
+      "sha256": "4a5ce4ed35f7bf1125e5eb4391bb2c80d6c31f11e4199e7874fec37009a93ba2"
+    },
+    {
       "path": "assets/sonido/kai-bo-yu-md-k8ga/KAI-BO-YU-MD-K8GA-01.webp",
       "bytes": 1942404,
       "sha256": "c631b915b3f8b43adc751009379b4cc26be9003706d331d672a6f8007d3ccc98"
@@ -1252,6 +1507,56 @@
       "path": "assets/sonido/kai-bo-yu-md-k8ga/KAI-BO-YU-MD-K8GA-05.webp",
       "bytes": 1951218,
       "sha256": "31fbe054e54b0933fa4238f38100ee7457bf850b004d806955564dbafd40073c"
+    },
+    {
+      "path": "assets/sonido/kit-doble-microfonos-inalambricos/MICROFONOS-DOBLES-01.webp",
+      "bytes": 1707766,
+      "sha256": "a1ac3ee10cb6af325acdfb37afbae02a41cd9c1f8598e444c7b1279d30613df7"
+    },
+    {
+      "path": "assets/sonido/kit-doble-microfonos-inalambricos/MICROFONOS-DOBLES-02.webp",
+      "bytes": 1733084,
+      "sha256": "0ec3ee1a71efa7343dccc09c4d839087104008ec8423646ae843103c0983ab34"
+    },
+    {
+      "path": "assets/sonido/kit-doble-microfonos-inalambricos/MICROFONOS-DOBLES-03.webp",
+      "bytes": 1652808,
+      "sha256": "49c449b61f1f3483e3851f01b371d20eea620e8b75dc8bdbee1310a9508fcff9"
+    },
+    {
+      "path": "assets/sonido/kit-doble-microfonos-inalambricos/MICROFONOS-DOBLES-04.webp",
+      "bytes": 1625212,
+      "sha256": "0035d547dc75d2029e5746b22706086d939fa886566d0ca871a3ff7d4df20eab"
+    },
+    {
+      "path": "assets/sonido/kit-doble-microfonos-inalambricos/MICROFONOS-DOBLES-05.webp",
+      "bytes": 1725386,
+      "sha256": "0ae89e61d76d04d976b8c1c3cbb3491efdc406bc417099ae866ab2cf3e12715a"
+    },
+    {
+      "path": "assets/sonido/microfono-inalambrico-receptor/MICROFONO-INALAMBRICO-01.webp",
+      "bytes": 1718076,
+      "sha256": "6dc6db81cf1634b0d9ba9b09ad5a568b34ba57315eeb9e74fb37d1fc4755fa43"
+    },
+    {
+      "path": "assets/sonido/microfono-inalambrico-receptor/MICROFONO-INALAMBRICO-02.webp",
+      "bytes": 1878582,
+      "sha256": "74da4ef1842f31504b8ee54954ef03c45b3547ed83c418701edd2f170b52a72f"
+    },
+    {
+      "path": "assets/sonido/microfono-inalambrico-receptor/MICROFONO-INALAMBRICO-03.webp",
+      "bytes": 1633464,
+      "sha256": "f0badffa76eeb0ceb666b3b7d5fa24188f7e706c1049d448141c0730c068f976"
+    },
+    {
+      "path": "assets/sonido/microfono-inalambrico-receptor/MICROFONO-INALAMBRICO-04.webp",
+      "bytes": 1435548,
+      "sha256": "eb27c302099fb62917262d16d3078a0f93e4871de52c246690d693cabbb074b7"
+    },
+    {
+      "path": "assets/sonido/microfono-inalambrico-receptor/MICROFONO-INALAMBRICO-05.webp",
+      "bytes": 1604890,
+      "sha256": "f721dddc97fca0b3ec2836162c64109d61380ac951a7d56e1c969ddd1c561a2e"
     },
     {
       "path": "assets/sonido/pervoi-ctc-62a/PERVOI-CTC-62A-01.webp",
@@ -1452,6 +1757,31 @@
       "path": "assets/sonido/scp-scp-2511e/SCP-SCP-2511E-05.webp",
       "bytes": 1532938,
       "sha256": "0003e8c3391b5c940015cc393241a3b5ce0446df5b99d06f9621c1322575946a"
+    },
+    {
+      "path": "assets/sonido/soway-tw-2509/SOWAY-TW-2509-01.webp",
+      "bytes": 1828804,
+      "sha256": "e78172325c71ebbe281993b0a0ca89fe0ff53bca72d3768a397abc6a3a208752"
+    },
+    {
+      "path": "assets/sonido/soway-tw-2509/SOWAY-TW-2509-02.webp",
+      "bytes": 1837412,
+      "sha256": "4ce3d32b8cb34c149d79096c3fb849138fc5c3ac565ca6efb1dae7b9830d606f"
+    },
+    {
+      "path": "assets/sonido/soway-tw-2509/SOWAY-TW-2509-03.webp",
+      "bytes": 1749982,
+      "sha256": "3af6c71b08653b41acdab3b2cb02791368e872635fe3bd0916b785f329d63bcb"
+    },
+    {
+      "path": "assets/sonido/soway-tw-2509/SOWAY-TW-2509-04.webp",
+      "bytes": 1824808,
+      "sha256": "0b394d133ce3f2974ee0fc4f814a9509af4c4f2bf40390162930cabd9c6d9161"
+    },
+    {
+      "path": "assets/sonido/soway-tw-2509/SOWAY-TW-2509-05.webp",
+      "bytes": 1748402,
+      "sha256": "0c62233a5ecdb276562b4f313be3ba71cbe60b3504ba1031073d3d7e014c26fb"
     },
     {
       "path": "assets/sonido/star-104s/STAR-104S-01.webp",
@@ -1864,6 +2194,11 @@
       "sha256": "d290f2fa0107b9648428f58b7ac21744b311499341d302c33d0c671fc3c3d7cf"
     },
     {
+      "path": "test/order55-history-render.test.mjs",
+      "bytes": 3134,
+      "sha256": "9f3539f071f0ba9110589302aeea14950e3214310c5700999ef37f117baf4acb"
+    },
+    {
       "path": "test/order9-mobile.test.mjs",
       "bytes": 3651,
       "sha256": "4d36483eee1f422cdf8275990ad7ff3d3c307a059a0fd820d3a35a03fb2d1e64"
@@ -1907,11 +2242,6 @@
       "path": "wrangler.toml.disabled",
       "bytes": 290,
       "sha256": "fc738639f386d6438ffed98beb2710561907c9d10416678bd6091758da5fde7f"
-    },
-    {
-      "path": "test/order55-history-render.test.mjs",
-      "bytes": 3134,
-      "sha256": "9f3539f071f0ba9110589302aeea14950e3214310c5700999ef37f117baf4acb"
     }
   ]
 }
