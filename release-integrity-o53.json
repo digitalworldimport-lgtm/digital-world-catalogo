@@ -998,3 +998,915 @@
       "bytes": 325110,
       "sha256": "b1e762b3a311127a948c78d09e8cfa455134cd4d9804a557b41b0b94187c1e11"
     },
+    {
+      "path": "assets/sonido/STAR_Audio_MS-M10PRO_03.webp",
+      "bytes": 327098,
+      "sha256": "fd6022a8952748fae3c44d3ff81fee7df707702a8ae078cdd878a2042c769745"
+    },
+    {
+      "path": "assets/sonido/STAR_Audio_MS-M10PRO_04.webp",
+      "bytes": 346656,
+      "sha256": "c689defe7c7724a5dc96398503b242a56d07a0fcf6d5486a8465d6e1a6dfb0ac"
+    },
+    {
+      "path": "assets/sonido/STETSOM-HL400-4-01.webp",
+      "bytes": 238046,
+      "sha256": "7b83ae83d73b46629a2d3aee83ab605efc3adba11bfc0d4ca815ff0f84d06e64"
+    },
+    {
+      "path": "assets/sonido/STETSOM-HL400-4-02.webp",
+      "bytes": 203512,
+      "sha256": "96e0cdc0d7b7ebad55707158722b4aec866442e4a2511e2123dbb802c5e46e91"
+    },
+    {
+      "path": "assets/sonido/STETSOM-HL400-4-03.webp",
+      "bytes": 206250,
+      "sha256": "7a95ecf975a5b693dfa073c75dae36153f79a6767dfac8a40dba239f363facc0"
+    },
+    {
+      "path": "assets/sonido/SounDigital-1200-4-EVO5-01-Corregida.webp",
+      "bytes": 168946,
+      "sha256": "817a58a8f0ce96f1e2b8f72f6fd62f8abd4952b0e888b1ff8920d584688a45e3"
+    },
+    {
+      "path": "assets/sonido/SounDigital-1200-4-EVO5-02.webp",
+      "bytes": 193046,
+      "sha256": "abe634881b2331085475cee50f0cec521656516fc18317fb88fba2bf5edaa28a"
+    },
+    {
+      "path": "assets/sonido/SounDigital-1200-4-EVO5-03.webp",
+      "bytes": 198464,
+      "sha256": "4f984c3228e769f30967abaaeb27a44f2aaf4499e54ffdfcee7543f85999be8c"
+    },
+    {
+      "path": "assets/sonido/SounDigital-1200-4-EVO5-04.webp",
+      "bytes": 219772,
+      "sha256": "0c0e081e8a72da5819090b2f009a64832f70031711439592749bba20314b88c1"
+    },
+    {
+      "path": "assets/sonido/SounDigital-2000-4-EVO5-2Ohm-01.webp",
+      "bytes": 232230,
+      "sha256": "364e5b1dfb1a8dab716f1663af52dbf49496bcdc7322db2951a1cb3fc254eb2c"
+    },
+    {
+      "path": "assets/sonido/SounDigital-2000-4-EVO5-2Ohm-02.webp",
+      "bytes": 254396,
+      "sha256": "ca61b044d582ed2c6e54e46e209b44e5b82d652e1fd72708520ff1ce5d7498b4"
+    },
+    {
+      "path": "assets/sonido/SounDigital-5000.1-EVO5-01.webp",
+      "bytes": 176084,
+      "sha256": "d07e24953ccb74077ca35ae5310b78fd24ebf0a86602cc081402ba95fe8d4784"
+    },
+    {
+      "path": "assets/sonido/SounDigital-5000.1-EVO5-02.webp",
+      "bytes": 156294,
+      "sha256": "35626470cb8f346b0918f016bc6751b9afc508056f52c18956a715ed91e42895"
+    },
+    {
+      "path": "assets/sonido/SounDigital-5000.1-EVO5-03.webp",
+      "bytes": 122242,
+      "sha256": "1e0162068ce0be4ab503bc31dcbe65c82fb37db9e41f0e22b0ea13401d4c62d8"
+    },
+    {
+      "path": "assets/sonido/SounDigital-5000.1-EVO5-04.webp",
+      "bytes": 175114,
+      "sha256": "44cfdcb44336b4b79feb8074d321734c2e7633d2c919f1084551adaa013f2c3a"
+    },
+    {
+      "path": "assets/sonido/chevrolet-tahoe/CHEVROLET-TAHOE-01.webp",
+      "bytes": 1833780,
+      "sha256": "9efae7d54ca9919fb90c5608e3be63afa86f2db4c0e2be72f00b7085d8a74cee"
+    },
+    {
+      "path": "assets/sonido/chevrolet-tahoe/CHEVROLET-TAHOE-02.webp",
+      "bytes": 1861136,
+      "sha256": "bd4d57f7c20d481101210d6586164aa5e1c3cfc443edfb9c694bba6eae692c34"
+    },
+    {
+      "path": "assets/sonido/chevrolet-tahoe/CHEVROLET-TAHOE-03.webp",
+      "bytes": 1775580,
+      "sha256": "e60d632f0a9002b5a4b43f178339be9c29dc303279ba3b140045b45046fbbef1"
+    },
+    {
+      "path": "assets/sonido/chevrolet-tahoe/CHEVROLET-TAHOE-04.webp",
+      "bytes": 1861336,
+      "sha256": "ca94c7686bb3ed7ca1224d39bf1004c6cf2707a1d7e8fc874a62cd6cbf6aff73"
+    },
+    {
+      "path": "assets/sonido/chevrolet-tahoe/CHEVROLET-TAHOE-05.webp",
+      "bytes": 1825444,
+      "sha256": "9a8275c65ef7320ae9a2c6de3a45f3047f09a1096ef55978d562d9e7178ed3d4"
+    },
+    {
+      "path": "assets/sonido/chevrolet-tahoe/CHEVROLET-TAHOE-06.webp",
+      "bytes": 1773770,
+      "sha256": "f91ed1ec86e3aaf12ff241f2c6088e310dddf9aaf5caeceff2577068f076b39d"
+    },
+    {
+      "path": "assets/sonido/danom-da-l16t1-kit/DANOM-DA-L16T1-KIT-01.webp",
+      "bytes": 1773240,
+      "sha256": "79811ccc269be6d9e8ae199754e81d980554849cf2f44e6277b8730fbc347710"
+    },
+    {
+      "path": "assets/sonido/danom-da-l16t1-kit/DANOM-DA-L16T1-KIT-02.webp",
+      "bytes": 1755794,
+      "sha256": "74d53242cd219c6624ae374662d788a566ffdd990c270f6ffb0bdc25711431f1"
+    },
+    {
+      "path": "assets/sonido/danom-da-l16t1-kit/DANOM-DA-L16T1-KIT-03.webp",
+      "bytes": 1682706,
+      "sha256": "eb33e945721fe5984351e85e94a567cb928990f2245cdb003b22cde4cb4325ea"
+    },
+    {
+      "path": "assets/sonido/danom-da-l16t1-kit/DANOM-DA-L16T1-KIT-04.webp",
+      "bytes": 1711870,
+      "sha256": "3822869efb28f17279982d2ce384e5f34031d1947b258ef90cee5dd9699f2293"
+    },
+    {
+      "path": "assets/sonido/danom-da-l16t1-kit/DANOM-DA-L16T1-KIT-05.webp",
+      "bytes": 1701854,
+      "sha256": "164417acf998706b3d67d970190911d70ea04dfdfa8e1a0e6658e5f3ef3807b8"
+    },
+    {
+      "path": "assets/sonido/danom-da-l1a1600-4ab/DANOM-DA-L1A1600-4AB-01.webp",
+      "bytes": 1739152,
+      "sha256": "5fb365c7d4e660c1a35e5068f3fc05dc9060d2235eb2af871e2753841ab4ed64"
+    },
+    {
+      "path": "assets/sonido/danom-da-l1a1600-4ab/DANOM-DA-L1A1600-4AB-02.webp",
+      "bytes": 1669042,
+      "sha256": "9d7e10c7f78c87695f639bc06affcfea67c78316b13cf5ba27d63e3f3779d32f"
+    },
+    {
+      "path": "assets/sonido/danom-da-l1a1600-4ab/DANOM-DA-L1A1600-4AB-03.webp",
+      "bytes": 1640684,
+      "sha256": "da4d0611ddc2b137e26eb4ed9729b6bd69540112153beea96be949d6a1018769"
+    },
+    {
+      "path": "assets/sonido/danom-da-l1hst8/DANOM-DA-L1HST8-01.webp",
+      "bytes": 1825784,
+      "sha256": "cb204eee84649ca4a26e84ac1a2b176c072280b13f1999a9d49637efbaafa666"
+    },
+    {
+      "path": "assets/sonido/danom-da-l1hst8/DANOM-DA-L1HST8-02.webp",
+      "bytes": 1885710,
+      "sha256": "259fd2bdbfda29fa74e403cf4b26035359b3cf2ea50282e0f41d3a52d82cdf40"
+    },
+    {
+      "path": "assets/sonido/danom-da-l1hst8/DANOM-DA-L1HST8-03.webp",
+      "bytes": 1806804,
+      "sha256": "604f762cda148e501a5a952aa8492f13928b802ff42d2b39523776598cd56ace"
+    },
+    {
+      "path": "assets/sonido/danom-da-l1hst8/DANOM-DA-L1HST8-04.webp",
+      "bytes": 1870598,
+      "sha256": "870193d3dd6a0fb246666851b88dc0424616fbd5013c1c89976fdeb6f1718509"
+    },
+    {
+      "path": "assets/sonido/danom-da-l1hst8/DANOM-DA-L1HST8-05.webp",
+      "bytes": 1819570,
+      "sha256": "2d558ec06341d6e2b75b5960e5d614769c6879e82efbe6e83ab3661d3c68dd65"
+    },
+    {
+      "path": "assets/sonido/danom-da-l265cmp/DANOM-DA-L265CMP-01.webp",
+      "bytes": 1856634,
+      "sha256": "c066124c428601b357a6f7fea305f762ee724033522e26625320f2c50e311764"
+    },
+    {
+      "path": "assets/sonido/danom-da-l265cmp/DANOM-DA-L265CMP-02.webp",
+      "bytes": 1841214,
+      "sha256": "b26a050ba1e780dde225dc7c57c7d5856962d636f3e77c8d524c005969687ef3"
+    },
+    {
+      "path": "assets/sonido/danom-da-l265cmp/DANOM-DA-L265CMP-03.webp",
+      "bytes": 1779146,
+      "sha256": "df0a104da4a32506c2a8e140550c673b183d85e90b8b4e6b5fc333c1e1c3356a"
+    },
+    {
+      "path": "assets/sonido/danom-da-l265cmp/DANOM-DA-L265CMP-04.webp",
+      "bytes": 1772818,
+      "sha256": "cee55df36e7580ea0fcc587ed3ccdc82321bbafc52e4d6267544427685743aca"
+    },
+    {
+      "path": "assets/sonido/danom-da-l265cmp/DANOM-DA-L265CMP-05.webp",
+      "bytes": 1854976,
+      "sha256": "0eff267b1ee4518cd99e3f3c2f5aff68fba4c1eac990481d18338e41480e607f"
+    },
+    {
+      "path": "assets/sonido/danom-dl-6917/DANOM-DL-6917-01.webp",
+      "bytes": 1705042,
+      "sha256": "6b89b2f367ff331d713916d5afe55d6192e8eb587127e9009ca93aef46c0db11"
+    },
+    {
+      "path": "assets/sonido/danom-dl-6917/DANOM-DL-6917-02.webp",
+      "bytes": 1726530,
+      "sha256": "74c2c40ef21bec81cc34e560f64fdff777db19aa223e9ae960a9f8002e2c6c74"
+    },
+    {
+      "path": "assets/sonido/danom-dl-6917/DANOM-DL-6917-03.webp",
+      "bytes": 1791922,
+      "sha256": "86e3448436b55afab77e129efbab718fcbf59ab94a4c74f47448fa386507eb39"
+    },
+    {
+      "path": "assets/sonido/danom-dl-6917/DANOM-DL-6917-04.webp",
+      "bytes": 1751470,
+      "sha256": "3989f73faccdb5b74093cf2579097f3a34bdde8c1c8859bee81d85dcefa14c98"
+    },
+    {
+      "path": "assets/sonido/danom-dl-6917/DANOM-DL-6917-05.webp",
+      "bytes": 1771078,
+      "sha256": "e1935cefd8fd7fd0c5f74dbb8a8016dfdf376061f85a15dd7fd871bde77da6bf"
+    },
+    {
+      "path": "assets/sonido/danom-extreme-compartida/DANOM-EXTREME-COMPARTIDA-01.webp",
+      "bytes": 1786166,
+      "sha256": "7ceaef0946c42f307ca29d6fc61ceab6b5eff74717bfd78c2114a8de4264c9d4"
+    },
+    {
+      "path": "assets/sonido/danom-extreme-compartida/DANOM-EXTREME-COMPARTIDA-02.webp",
+      "bytes": 1820142,
+      "sha256": "7dd9467a5c4838b4e0e68bbd8180efc6659c271ab7a710a1b9c4eeb370b5c666"
+    },
+    {
+      "path": "assets/sonido/kai-bo-yu-md-k8ga/KAI-BO-YU-MD-K8GA-01.webp",
+      "bytes": 1942404,
+      "sha256": "c631b915b3f8b43adc751009379b4cc26be9003706d331d672a6f8007d3ccc98"
+    },
+    {
+      "path": "assets/sonido/kai-bo-yu-md-k8ga/KAI-BO-YU-MD-K8GA-02.webp",
+      "bytes": 1823614,
+      "sha256": "e13f348ddecaba2d3b45aeebbecc4602f26a177878193be53a391f51805da08e"
+    },
+    {
+      "path": "assets/sonido/kai-bo-yu-md-k8ga/KAI-BO-YU-MD-K8GA-03.webp",
+      "bytes": 1809874,
+      "sha256": "33bf211c96df4cdeaae0afc99dde8c8d629557eca1ef17de8e4d3c00d27b4329"
+    },
+    {
+      "path": "assets/sonido/kai-bo-yu-md-k8ga/KAI-BO-YU-MD-K8GA-04.webp",
+      "bytes": 1827772,
+      "sha256": "217a26c35f1961e57394583dcfad571ec3cebe704d28ddceead3035666a62637"
+    },
+    {
+      "path": "assets/sonido/kai-bo-yu-md-k8ga/KAI-BO-YU-MD-K8GA-05.webp",
+      "bytes": 1951218,
+      "sha256": "31fbe054e54b0933fa4238f38100ee7457bf850b004d806955564dbafd40073c"
+    },
+    {
+      "path": "assets/sonido/pervoi-ctc-62a/PERVOI-CTC-62A-01.webp",
+      "bytes": 1816714,
+      "sha256": "0f9adb4f3a74a4c1bc772dd7950870458a89ab589dbe6a424b61bab56e179083"
+    },
+    {
+      "path": "assets/sonido/pervoi-ctc-62a/PERVOI-CTC-62A-02.webp",
+      "bytes": 1783700,
+      "sha256": "463101175f89922ad6a7fbb27a89c4e032968658eebeae8a009c3102658f1e06"
+    },
+    {
+      "path": "assets/sonido/pervoi-ctc-62a/PERVOI-CTC-62A-03.webp",
+      "bytes": 1774680,
+      "sha256": "34de3d55b4042e72b557d52c3656f01935e2b49998e6781bbadfb15473c82fb7"
+    },
+    {
+      "path": "assets/sonido/pervoi-ctc-62a/PERVOI-CTC-62A-04.webp",
+      "bytes": 1786676,
+      "sha256": "b2c18c76ab94237d596209c3bb0c8ac7c02cc8d0548c024f988b9dd46804d470"
+    },
+    {
+      "path": "assets/sonido/pervoi-ctc-62a/PERVOI-CTC-62A-05.webp",
+      "bytes": 1952270,
+      "sha256": "ceda2b5b941238477482cb34226e5814145354952b2b68119e85d7cc05211837"
+    },
+    {
+      "path": "assets/sonido/pioneer-ts-1698g/PIONEER-TS-1698G-01.webp",
+      "bytes": 1741568,
+      "sha256": "4adc06415a6e0839b89a1c0b91b9dd5ba62938c261e9ce3fae76aec979c6fe54"
+    },
+    {
+      "path": "assets/sonido/pioneer-ts-1698g/PIONEER-TS-1698G-02.webp",
+      "bytes": 1762840,
+      "sha256": "b737064e018cc160962a6dbcea61787e86eaf89ef2e50658856786af2113e85e"
+    },
+    {
+      "path": "assets/sonido/pioneer-ts-1698g/PIONEER-TS-1698G-03.webp",
+      "bytes": 1738584,
+      "sha256": "21b7133ba918c2bf000a90449b6541a1ffafca6616088e4b88e03baed0e8a539"
+    },
+    {
+      "path": "assets/sonido/pioneer-ts-1698g/PIONEER-TS-1698G-04.webp",
+      "bytes": 1630082,
+      "sha256": "f86af82d8074481109fa46619e5c29002d424cf2aa08f46109487330b4edaa93"
+    },
+    {
+      "path": "assets/sonido/pioneer-ts-1698g/PIONEER-TS-1698G-05.webp",
+      "bytes": 1755408,
+      "sha256": "5800cf555ddf5cda9a91717e0737ec84fa4c97a0b6553dd7fa112c4152360c55"
+    },
+    {
+      "path": "assets/sonido/scp-d-scp-1500-1/SCP-D-SCP-1500-1-01.webp",
+      "bytes": 1666432,
+      "sha256": "329a850a529decdf2e141e9d9c5c844f961101cde2d1a1da44015b8632eb85c1"
+    },
+    {
+      "path": "assets/sonido/scp-d-scp-1500-1/SCP-D-SCP-1500-1-02.webp",
+      "bytes": 1662952,
+      "sha256": "e2adc691e2049f60910543f675818a81d750bcb88eece93207822d60783c1f06"
+    },
+    {
+      "path": "assets/sonido/scp-d-scp-1500-1/SCP-D-SCP-1500-1-03.webp",
+      "bytes": 1728164,
+      "sha256": "ed66502e072390d973fe6e7453d15f6e75e483b57db2d469b410d111e8df4d87"
+    },
+    {
+      "path": "assets/sonido/scp-d-scp-1500-1/SCP-D-SCP-1500-1-04.webp",
+      "bytes": 1805216,
+      "sha256": "3036190c8abf2198e2f331f2605b8a47ead687177f3ecf11be859a093a063384"
+    },
+    {
+      "path": "assets/sonido/scp-d-scp-1500-1/SCP-D-SCP-1500-1-05.webp",
+      "bytes": 1826670,
+      "sha256": "f669496bb417776e2053648e24594394cc57d6c99e1e1c9ad5251136d665c937"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-100-4/SCP-P-SCP-100-4-01.webp",
+      "bytes": 1668338,
+      "sha256": "157cd792702c027776572823ba933ddd4aa761150eeb18338851e5174bfca9d6"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-100-4/SCP-P-SCP-100-4-02.webp",
+      "bytes": 1828110,
+      "sha256": "df8bdd20ee3afb381f70217be68347545545094fb63d5bca07e1f65c879e60cc"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-100-4/SCP-P-SCP-100-4-03.webp",
+      "bytes": 1783290,
+      "sha256": "570c5dc430f33bccd10685063d694d02b36afe1980101606fefe44f93f3e4804"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-100-4/SCP-P-SCP-100-4-04.webp",
+      "bytes": 1853052,
+      "sha256": "beb509224102a721036feed14f515ec347def02acc3c9e41f83574c49e1edb2f"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-100-4/SCP-P-SCP-100-4-05.webp",
+      "bytes": 1721926,
+      "sha256": "31aa2bfdcbb527a1f0294906021f4c4032a24fe9b2b5b5108d57d2dc0a3b02ab"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-440-5/SCP-P-SCP-440-5-01.webp",
+      "bytes": 1767064,
+      "sha256": "e5a9d2613ca923d56b28f46e8797257f8530cd9025ced26f623943d30def8d7d"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-440-5/SCP-P-SCP-440-5-02.webp",
+      "bytes": 1753540,
+      "sha256": "4dbe3223fb0343cbdcac5282bca66043970751a195fa8eca40bfe9cb02c1c773"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-440-5/SCP-P-SCP-440-5-03.webp",
+      "bytes": 1721482,
+      "sha256": "638db4f06d361514146673c64ac42a009d5b4728ca7aa92af7dd8dfc6b84606d"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-440-5/SCP-P-SCP-440-5-04.webp",
+      "bytes": 1726242,
+      "sha256": "3e2710fa2afc9fec018e7e8b59eb6e13f430533fbef707a604d0802aafd7e384"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-440-5/SCP-P-SCP-440-5-05.webp",
+      "bytes": 1769106,
+      "sha256": "9349ce76f9910cdb6a8e3c9f4c31e8d533ef35b06fa7fea8a6e3c712e8511827"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-600-1/SCP-P-SCP-600-1-01.webp",
+      "bytes": 1760290,
+      "sha256": "840c272ce84af93ca2bb4f311a591372001bf67bb6681d0a395c925b2e9d4651"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-600-1/SCP-P-SCP-600-1-02.webp",
+      "bytes": 1832492,
+      "sha256": "e8951226620d7af065bc9ad3e372eb88dae5a7a6686fae98457e4343fdf39619"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-600-1/SCP-P-SCP-600-1-03.webp",
+      "bytes": 1676180,
+      "sha256": "192dd10e858df677b2cd9b67ef72ee82b61a12ed89cedc7e477ffd2ace73535d"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-600-1/SCP-P-SCP-600-1-04.webp",
+      "bytes": 1630550,
+      "sha256": "3817dcff7e8095a63092a7b1d2b4cfbfa2c196bd2d31653bdd52037ae51148b8"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-600-1/SCP-P-SCP-600-1-05.webp",
+      "bytes": 1790966,
+      "sha256": "37bb9f4754634889738b26f11f3d4e79cc840fb61d99a1ba80f89ecfa74a80a1"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-70-4/SCP-P-SCP-70-4-01.webp",
+      "bytes": 1771922,
+      "sha256": "dd7a45e35f928e2c1e2370315056fc3e746fdb125c9c461a99ded00323f50c0e"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-70-4/SCP-P-SCP-70-4-02.webp",
+      "bytes": 1711244,
+      "sha256": "b1ecc8ffe8ab671a490b67236573630bc1fd4458f873642c0dd67186b6307189"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-70-4/SCP-P-SCP-70-4-03.webp",
+      "bytes": 1813136,
+      "sha256": "90a8fdbfda2add882a33e2ec03a59194f83b6f94ed0c326e3ff1851db32d6298"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-70-4/SCP-P-SCP-70-4-04.webp",
+      "bytes": 1732890,
+      "sha256": "15abe37c85020f60dcbdf43f1679fad95fd62c3fc13d9cc6d0e2ff1aadc10a3f"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-70-4/SCP-P-SCP-70-4-05.webp",
+      "bytes": 1770808,
+      "sha256": "853fc6cd2b4e29a015d8e75adf5b8fc026f63526cb2cfde035807c857af53800"
+    },
+    {
+      "path": "assets/sonido/scp-scp-2511e/SCP-SCP-2511E-01.webp",
+      "bytes": 1771488,
+      "sha256": "b8f10ea0e5c03e70ad1264e5475c6d6e51fdbe53d6d7cedddade42980d22e208"
+    },
+    {
+      "path": "assets/sonido/scp-scp-2511e/SCP-SCP-2511E-02.webp",
+      "bytes": 1629084,
+      "sha256": "c317812e19bf563cf949cba8502a61411f2967c5786aada721b602738ec752ad"
+    },
+    {
+      "path": "assets/sonido/scp-scp-2511e/SCP-SCP-2511E-03.webp",
+      "bytes": 1542074,
+      "sha256": "f691943b4a9edc28211687a7e165223dfab5d735bc619254d869ebd12522d0c5"
+    },
+    {
+      "path": "assets/sonido/scp-scp-2511e/SCP-SCP-2511E-04.webp",
+      "bytes": 1787806,
+      "sha256": "3c341811247c27c608446ca5367ed6c81dd48b81d98b77ad9d666f79d1a76c19"
+    },
+    {
+      "path": "assets/sonido/scp-scp-2511e/SCP-SCP-2511E-05.webp",
+      "bytes": 1532938,
+      "sha256": "0003e8c3391b5c940015cc393241a3b5ce0446df5b99d06f9621c1322575946a"
+    },
+    {
+      "path": "assets/sonido/star-104s/STAR-104S-01.webp",
+      "bytes": 1642288,
+      "sha256": "65fd67190429f1c72a367c3bd468a3367cd08fc8fb41b1b908f27b722c10fdc0"
+    },
+    {
+      "path": "assets/sonido/star-104s/STAR-104S-02.webp",
+      "bytes": 1670026,
+      "sha256": "b7e252a9affc3902896bf2a7a090b7821b3241d45fd8bbc1b8546c628e90cfb0"
+    },
+    {
+      "path": "assets/sonido/star-104s/STAR-104S-03.webp",
+      "bytes": 1525952,
+      "sha256": "6e8b1e4994ef0c476f20493ec3b3c42601358fa3ac27e23060c5684b28786db7"
+    },
+    {
+      "path": "assets/sonido/star-ba-400-4/STAR-BA-400-4-01.webp",
+      "bytes": 1731336,
+      "sha256": "c23dae7f00f3cac4e9f22ea9d6525b7bace978f3a39c0f9045208c2f3fb00a41"
+    },
+    {
+      "path": "assets/sonido/star-ba-400-4/STAR-BA-400-4-02.webp",
+      "bytes": 1759230,
+      "sha256": "01a868acc82bc7a569799d4e6dd75dc5617ed4805a8894756c39b060437c0e2f"
+    },
+    {
+      "path": "assets/sonido/star-ba-400-4/STAR-BA-400-4-03.webp",
+      "bytes": 1720936,
+      "sha256": "10e0842f69c9e4ce3ba09e7879a056f68e2457c7daf9bc651496c0072ca0ef7d"
+    },
+    {
+      "path": "assets/sonido/star-ba-400-4/STAR-BA-400-4-04.webp",
+      "bytes": 1764532,
+      "sha256": "d1d717a55eeef73217dff63bebd00769432fe0cdec10a19c7eadb849ca20101f"
+    },
+    {
+      "path": "assets/sonido/star-ba-400-4/STAR-BA-400-4-05.webp",
+      "bytes": 1778628,
+      "sha256": "7922e500eeda688130d3b07375e7189599707939e073fa878a9a6027a25c43f1"
+    },
+    {
+      "path": "assets/sonido/star-ms-8pe31-pro/STAR-MS-8PE31-PRO-01.webp",
+      "bytes": 1822690,
+      "sha256": "e77877b0c05bd71fea24a62eda7c4daddec7fa3ebeeced3c49a7067d281bee15"
+    },
+    {
+      "path": "assets/sonido/star-ms-8pe31-pro/STAR-MS-8PE31-PRO-02.webp",
+      "bytes": 1855712,
+      "sha256": "34d89352dd65bee893cf1521d3a3d6888acad95de5c11ee4783c5bb33c581526"
+    },
+    {
+      "path": "assets/sonido/star-ms-8pe31-pro/STAR-MS-8PE31-PRO-03.webp",
+      "bytes": 1673742,
+      "sha256": "611046f7193a9baef684eb6c45736ae8852199cea1567be5af69a523129b87fe"
+    },
+    {
+      "path": "assets/sonido/star-ms-8pe31-pro/STAR-MS-8PE31-PRO-04.webp",
+      "bytes": 1779882,
+      "sha256": "83968289f96621d941689885a362ae53909ef025bbbb2675458f2aa07c34f356"
+    },
+    {
+      "path": "assets/sonido/star-ms-8pe31-pro/STAR-MS-8PE31-PRO-05.webp",
+      "bytes": 1818726,
+      "sha256": "50be4d6a9c530e1c20da046c25dbd9a7c5c428a9ec9e6409941857375c41098f"
+    },
+    {
+      "path": "assets/sonido/yet-r20/YET-R20-01.webp",
+      "bytes": 1785516,
+      "sha256": "690fbf65b03719fac2c0159ac1bbfc4123eeffed38f830401aa1e58aa10cbbdd"
+    },
+    {
+      "path": "assets/sonido/yet-r20/YET-R20-02.webp",
+      "bytes": 1646272,
+      "sha256": "becae0f23177cc6ddbed3e8e6a13b3c8dd86f3e4ecd94ed7b8a0825783dff4ee"
+    },
+    {
+      "path": "assets/sonido/yet-r20/YET-R20-03.webp",
+      "bytes": 1680060,
+      "sha256": "3beb88a8f7f1934c15c0dcdccbb8f5f7587d01763ee67c248aefe1ecb50e5dbf"
+    },
+    {
+      "path": "assets/sonido/yet-r20/YET-R20-04.webp",
+      "bytes": 1929940,
+      "sha256": "2a484529e63fab09ae83df29bc352bb3700447d864498c047d825dafb5514868"
+    },
+    {
+      "path": "catalog-view.js",
+      "bytes": 1048,
+      "sha256": "fe02dc9327227eb39efc36c002d553bf997974cbd8125b2a9a4f26bb13fe8abf"
+    },
+    {
+      "path": "docs/ORDEN44-ACTIVACION-Y-REVERSIÓN.md",
+      "bytes": 3522,
+      "sha256": "373384012a538a1bc96025d82d062d4197143cf3065bc24f0fcc6419bd7a7437"
+    },
+    {
+      "path": "docs/ORDEN44-FLUJO-IMAGENES.md",
+      "bytes": 1790,
+      "sha256": "c02bdf1ba63bb334bcbdaaba6f614ee68b49966d554b3349e802022b19acec8e"
+    },
+    {
+      "path": "docs/ORDEN45-CONCILIACION-COMERCIAL-Y-PREPARACION.md",
+      "bytes": 7779,
+      "sha256": "082faf8a2c8cfd6d2490b00f0123b69f0105cb1874e5ea1e6f88d241a1bb482f"
+    },
+    {
+      "path": "docs/ORDEN53-ELIMINACION-COMPARADOR.md",
+      "bytes": 2858,
+      "sha256": "e31b9628ac09db6e49541c68d6f71e85d5a7bfe293699ae49375baec63ba2619"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 334,
+      "sha256": "8fa4c33958ac81bcd95fc7649795763893e788eec6372fd328561abd5f62d53a"
+    },
+    {
+      "path": "functions/api/admin/auth-core.js",
+      "bytes": 5441,
+      "sha256": "404e694964b5f2dca72cf9df426e5dd53e69dda6bde0a58fb69dbcb42fa0fb07"
+    },
+    {
+      "path": "functions/api/admin/auth.js",
+      "bytes": 2716,
+      "sha256": "c32cc4552b93a5bc071251f8ae74671ff7f36bb5ecdd88fddabd02bf6f6676ba"
+    },
+    {
+      "path": "functions/api/admin/auth/password.js",
+      "bytes": 4746,
+      "sha256": "247fbb0735d9427e0344943c288d2704226e072193a739a15405fd784c43b7ec"
+    },
+    {
+      "path": "functions/api/admin/auth/setup.js",
+      "bytes": 1880,
+      "sha256": "b209818d643ae1ef73cb48a9561b82f5ebffc58d1cf2ebe70ba6245e3df5a54b"
+    },
+    {
+      "path": "functions/api/admin/categories.js",
+      "bytes": 5723,
+      "sha256": "7abcb2153d2a03048a389446a6ee88513461f07e37e5efb6c0a293e22501d9f9"
+    },
+    {
+      "path": "functions/api/admin/history.js",
+      "bytes": 807,
+      "sha256": "3ad87160fc1f835379a098a6d0de5ec296d04f70a715ccd0e2e20133e01287ab"
+    },
+    {
+      "path": "functions/api/admin/prices.js",
+      "bytes": 5751,
+      "sha256": "8041875e4ad7044cf65482a657b3ead1089ad416909a3011c91a6031d657b6cb"
+    },
+    {
+      "path": "functions/api/admin/product-stats.js",
+      "bytes": 1316,
+      "sha256": "25acc9b1152de27078dcec4e1001f17e0f7c96007ccc237fc2f8863eccc9da12"
+    },
+    {
+      "path": "functions/api/admin/products.js",
+      "bytes": 11110,
+      "sha256": "33134f959a389b5ce90c8a6590c3454972b5fa33b266f3d47f21df55446d0506"
+    },
+    {
+      "path": "functions/api/admin/settings.js",
+      "bytes": 2312,
+      "sha256": "8f797dd198a75c6014265b0a9d9344d190192aeb0e09e75825f04e37d54b8f81"
+    },
+    {
+      "path": "functions/api/catalog-content.js",
+      "bytes": 1292,
+      "sha256": "b2c9464d469427605e13140edc17f91abff23c5af93c6c3f8967ec72755eaa72"
+    },
+    {
+      "path": "functions/api/catalog-prices.js",
+      "bytes": 539,
+      "sha256": "e44edbd206cbd63bf6c0557cc72c54cf509a8a0ca27e7b66e436b67fe7444916"
+    },
+    {
+      "path": "functions/api/health.js",
+      "bytes": 362,
+      "sha256": "7cd678ef2c2d1d46471bab8ee7d7c09850e35e9abe9138ca0415864eefc5a0da"
+    },
+    {
+      "path": "functions/api/meta-feed.js",
+      "bytes": 2659,
+      "sha256": "b8fbc682dc9b1a13bf7ccf83b38dd56905bbc14dd70b15ac391b786ccd916e52"
+    },
+    {
+      "path": "functions/api/product-interactions.js",
+      "bytes": 3465,
+      "sha256": "2c8832088b22556d48c685c76723dba456d53dbe05142cc60f0070e4c60ba97b"
+    },
+    {
+      "path": "functions/api/public-download-settings.js",
+      "bytes": 486,
+      "sha256": "7d0f1f8c7c218ee1fd1a8a389ea7699a37b17aafedfb2253ba6aa09c54263948"
+    },
+    {
+      "path": "functions/api/public-prices.js",
+      "bytes": 3047,
+      "sha256": "57a358d1f5dd9c96f4268d563df4082a442825e3ac7770951dcd09fc083c1176"
+    },
+    {
+      "path": "functions/p/[id].js",
+      "bytes": 3776,
+      "sha256": "947d4dbed11772461cb784fda79e707e2fbb6db6a04729c281c4fb06533266bd"
+    },
+    {
+      "path": "index.html",
+      "bytes": 25430,
+      "sha256": "7c3b5b676de2a06a97e53b5d77ce1ce27cb1f58960a12a3dfea8da166fae1cbd"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 485,
+      "sha256": "59e32537e3eb6f213f03b38ffc0f39d19cffa8f1d5526a23ff9fa1e74d7ec619"
+    },
+    {
+      "path": "migrations/0002_price_history.sql",
+      "bytes": 1209,
+      "sha256": "0474f0bed6f8a0f979f4a7d0cab527d03a6bdaafb92365725226a3b408aebe7d"
+    },
+    {
+      "path": "migrations/0003_history_actor_reason.sql",
+      "bytes": 1381,
+      "sha256": "e303e3ca3abb6cecdd65da4be1e5cd9761e113d6a259bb36879642f4e5c9cf90"
+    },
+    {
+      "path": "migrations/0004_public_price_download_setting.sql",
+      "bytes": 572,
+      "sha256": "578be327c60c8c486a7e36a0318b4b2e988f9421e024f38dc15251484b8c9bab"
+    },
+    {
+      "path": "migrations/0005_product_interactions.sql",
+      "bytes": 572,
+      "sha256": "fc2e5c1fff4ee34625d8ded6ccf615af5d69b5d1f44fc612ba3717fae20a6aff"
+    },
+    {
+      "path": "migrations/0006_admin_auth.sql",
+      "bytes": 1020,
+      "sha256": "c3ba79765eae147b107f0afd29863b21ef1c38a2ab4a206bd5804ebf2907f129"
+    },
+    {
+      "path": "migrations/0007_catalog_content.sql",
+      "bytes": 4085,
+      "sha256": "91de51e69b3732c30c880b985ea7d9dbfd5073a1ad0a5c92e5b5bc85d29a41ae"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 159,
+      "sha256": "41a3ca920bd5dd29546299b427c347899025cd5110c919e1d842a52f4ea7f663"
+    },
+    {
+      "path": "package.json",
+      "bytes": 432,
+      "sha256": "727cd324c8f2ca507cf54db3852e6e736ae80d641b089ebf1b058f1e35e971de"
+    },
+    {
+      "path": "preparacion/erp-inventario-readiness.md",
+      "bytes": 3234,
+      "sha256": "484ccf39a669b749bf480156460a49f4f116e08643b01453d61f17225342f2de"
+    },
+    {
+      "path": "preparacion/imagenes-sonido-lote-2.json",
+      "bytes": 5331,
+      "sha256": "ffadfe4af74b0effb51ec516bbc6a092862c7f8c6614632c68f7dfabfd0deb0d"
+    },
+    {
+      "path": "preparacion/imagenes-sonido-lote-3.json",
+      "bytes": 2980,
+      "sha256": "809c07452140147b5b1b1c66bd662c999311c23b83d5f885158babe8d64294ca"
+    },
+    {
+      "path": "preparacion/imagenes-sonido-verificadas-parcial.md",
+      "bytes": 2007,
+      "sha256": "a6147b8dbbc612bb29a604fc8fd8fe294207dd4487a7564c15cf8e750635ad7f"
+    },
+    {
+      "path": "preparacion/inventario-sonido-pendiente.md",
+      "bytes": 1497,
+      "sha256": "2300fd71d96f40daba4703ed7611de4109c65ab461c13c788a8edd663f30b029"
+    },
+    {
+      "path": "preparacion/productos-sonido-verificados.json",
+      "bytes": 8413,
+      "sha256": "5fcc380dda20663b7e4817511407437f08ea9a157e0537aacc7a87d9188d8f9c"
+    },
+    {
+      "path": "products.js",
+      "bytes": 25888,
+      "sha256": "2ca308d822747d65659878a41f4a8e18155c9c77c47213ba7b054a784461160f"
+    },
+    {
+      "path": "pwa.js",
+      "bytes": 415,
+      "sha256": "ba36c0c464a5f74d881e62176eab73473d476b213231661c8a8e9df62b225199"
+    },
+    {
+      "path": "release-integrity-o52.json",
+      "bytes": 50050,
+      "sha256": "2c4d2e3fe3f51be9b3e430f708d507f9f31393225513104f7217313100e7e885"
+    },
+    {
+      "path": "service-worker.js",
+      "bytes": 2817,
+      "sha256": "243f7aa9ab99fab5f455df5971b693088d8d6ee11bd86419d50dbc1f301efee2"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 144840,
+      "sha256": "f4b2f831839dacb998357fdea27d9d7d44047db0d558edf2d2046857f719bc7d"
+    },
+    {
+      "path": "test/order11-optimizations.test.mjs",
+      "bytes": 1422,
+      "sha256": "d8601d2f5d6bdb499ae861e2f8a99968eb50f0eec7360381dd5a784a0af0eb7e"
+    },
+    {
+      "path": "test/order12-corrections.test.mjs",
+      "bytes": 2346,
+      "sha256": "ff96fcbb8e88d245308a0aec1709ed8b148b6fb10c5ba00db044d83b4aa2e123"
+    },
+    {
+      "path": "test/order14-description.test.mjs",
+      "bytes": 4158,
+      "sha256": "2c41f7fdee55e2319fb7091738e3561b5cedf13469854093cb869aed925e47e8"
+    },
+    {
+      "path": "test/order16-views-pwa.test.mjs",
+      "bytes": 5377,
+      "sha256": "ec27387e66e53a12acce446ddfcee31d3a26330ec19d8d304dce2f429cdced3a"
+    },
+    {
+      "path": "test/order30-regressions.test.mjs",
+      "bytes": 3395,
+      "sha256": "09fec58ce99fb006d508665399c41d7a5a636dbceb54b87f2a69ddd6ece76bbb"
+    },
+    {
+      "path": "test/order32-header.test.mjs",
+      "bytes": 2537,
+      "sha256": "3d58520ee09117150c80d8f10aae1dda3b2884db0b7e4f10c3e1c039edf0d96a"
+    },
+    {
+      "path": "test/order34-regressions.test.mjs",
+      "bytes": 3595,
+      "sha256": "ac23a9c961e958b20249fd7937c4121f71ac20b425e0ad1c387004fffcb6fb59"
+    },
+    {
+      "path": "test/order35-functionality.test.mjs",
+      "bytes": 2402,
+      "sha256": "5b2efdff2df6216c38b8ccd5796c630589ef6a837e4b183c21f60b17ec728b73"
+    },
+    {
+      "path": "test/order36-interactions.test.mjs",
+      "bytes": 2202,
+      "sha256": "2544de03da11d5b65a981c303d8f75bb9061f30b2158fadd2f0249cce5abb036"
+    },
+    {
+      "path": "test/order37-compact-ficha.test.mjs",
+      "bytes": 1990,
+      "sha256": "940080552558db3bec85e7ea1b8ad73f2436a9cd9d88185b2a685bcb51e1c206"
+    },
+    {
+      "path": "test/order38-navigation-share.test.mjs",
+      "bytes": 4001,
+      "sha256": "de8f2ea9f8877fdfa9c7eef37d783e66e535947f043b3f804038fdb999273990"
+    },
+    {
+      "path": "test/order39-admin-auth.test.mjs",
+      "bytes": 9549,
+      "sha256": "a63a65ab2e9459f86c5e6ff0965ade6aa86b1d5551b96bddc6d6c4bed09efdd0"
+    },
+    {
+      "path": "test/order4-interactions.test.mjs",
+      "bytes": 4112,
+      "sha256": "1c5785cf7516716320e9e143f0c7d3d5be314a9d77df728d6adb5b75946ef290"
+    },
+    {
+      "path": "test/order44-admin.test.mjs",
+      "bytes": 8050,
+      "sha256": "76c1974557bb801a220f5c13dfc20d73292ceed8709750ac7ecfdae865b1ac54"
+    },
+    {
+      "path": "test/order47-auth.test.mjs",
+      "bytes": 5496,
+      "sha256": "7e6e1e0e9d1f5955117404feebe1d486a084b11c55523d33d419b880d40fd933"
+    },
+    {
+      "path": "test/order5-navigation.test.mjs",
+      "bytes": 2360,
+      "sha256": "66522eef313ca7f5e5d23ef38fe9c1905309c661505bf2b1f8967d25eeb1e1cd"
+    },
+    {
+      "path": "test/order52-service-worker.test.mjs",
+      "bytes": 3023,
+      "sha256": "c0e38e78faf9f289fd05f9e1beb7113628cc94492120911f8064495069a316ec"
+    },
+    {
+      "path": "test/order52-ui-integrity.test.mjs",
+      "bytes": 1893,
+      "sha256": "6560e701487cd95673c1e3c87f2783641a9c8e419b7a75745a60783f80e3f93f"
+    },
+    {
+      "path": "test/order53-no-comparison.test.mjs",
+      "bytes": 1529,
+      "sha256": "92a7771071b12a0a3c4f674606978e6a1988cd39a07b5a5ba5e06b19452ebfea"
+    },
+    {
+      "path": "test/order54-availability.test.mjs",
+      "bytes": 6039,
+      "sha256": "34b35fdc92d549f5a67b2e60e81af368ec641d7fe83a36325853a0e5d9ba7ef8"
+    },
+    {
+      "path": "test/order9-mobile.test.mjs",
+      "bytes": 3651,
+      "sha256": "4d36483eee1f422cdf8275990ad7ff3d3c307a059a0fd820d3a35a03fb2d1e64"
+    },
+    {
+      "path": "tools/browser-certification.mjs",
+      "bytes": 18639,
+      "sha256": "f7652ffb1b91cdb66f51e3201a75318bcea03a2b62008bcfcf0606e8b9092860"
+    },
+    {
+      "path": "tools/build-release.mjs",
+      "bytes": 1599,
+      "sha256": "c1d181e4390222ee43eb3f59c75e21f996b44f3009f6f6c64f730620be3920f4"
+    },
+    {
+      "path": "tools/create-release-integrity.mjs",
+      "bytes": 2067,
+      "sha256": "01a8e47932b5153f4cc611e1cf9cf22bcb41255eeda0f1d5ae761028a5f369cf"
+    },
+    {
+      "path": "tools/subir_imagenes.py",
+      "bytes": 4053,
+      "sha256": "5ed4dfdf9cbde1340f9d89ba5488130945449fb36aff3e3de8718b2e069cac00"
+    },
+    {
+      "path": "tools/verify-release.mjs",
+      "bytes": 2405,
+      "sha256": "935e8d55badeecabcf41d95ed1a87ef8f0e31bb6519720ffb641902010616dfb"
+    },
+    {
+      "path": "tools/verify-remote-release.mjs",
+      "bytes": 1727,
+      "sha256": "0484f51b0524f41daf58bfaf4b9c26ef450e0bb655d81510fee887f8a8118fd0"
+    },
+    {
+      "path": "wrangler.jsonc",
+      "bytes": 515,
+      "sha256": "f043f8ede71317768c7d74592271e290df24fb922bd2643e0a5f0ab82c298eae"
+    },
+    {
+      "path": "wrangler.toml.disabled",
+      "bytes": 290,
+      "sha256": "fc738639f386d6438ffed98beb2710561907c9d10416678bd6091758da5fde7f"
+    }
+  ]
+}
