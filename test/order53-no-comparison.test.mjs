@@ -19,6 +19,6 @@ test("commercial action order and purchase control are preserved",()=>{
 });
 test("legacy preference cleanup and fresh service-worker generation are present",()=>{
  assert.match(app,/localStorage\.removeItem\(["']dw-compare-v1/);
- assert.match(worker,/dw-catalog-shell-order54-availability-r1/);
+ assert.match(worker,/dw-catalog-shell-o58-price-label-r1/);
  assert.doesNotMatch(worker,/order52-app-integrity-r1/);
 });

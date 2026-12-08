@@ -35,8 +35,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 71350,
-      "sha256": "3cc445d34df80f608d896121a94c0d434be8a64ab52303d5f9f7fdb411593318"
+      "bytes": 71518,
+      "sha256": "d79d223dacdb4bbce33b96260554849d8b14e182ea7fe2ed73d7e3a28050d534"
     },
     {
       "path": "assets/Carpa_Infantil_Rosada_Para_Ninas_1080x1440.png",
@@ -2230,8 +2230,8 @@
     },
     {
       "path": "service-worker.js",
-      "bytes": 2817,
-      "sha256": "73b37a963cd249e5a95cebd322b2c7592ac798e3ce148884e757f56ce6a13644"
+      "bytes": 2812,
+      "sha256": "9737a94be2fac5c6efc5e097783d7da13becbe31f4bec42e6f106824801e222c"
     },
     {
       "path": "styles.css",
@@ -2320,18 +2320,18 @@
     },
     {
       "path": "test/order52-service-worker.test.mjs",
-      "bytes": 3023,
-      "sha256": "c0e38e78faf9f289fd05f9e1beb7113628cc94492120911f8064495069a316ec"
+      "bytes": 3013,
+      "sha256": "a56c081b0ab8fae3e5a45e59927c3ec6a1049c44bfc90f9eafbf3d131713a430"
     },
     {
       "path": "test/order52-ui-integrity.test.mjs",
-      "bytes": 1893,
-      "sha256": "6560e701487cd95673c1e3c87f2783641a9c8e419b7a75745a60783f80e3f93f"
+      "bytes": 1888,
+      "sha256": "884181b41adc07a987452370159eb255771e35da5f58d3b482ed17f15033ed89"
     },
     {
       "path": "test/order53-no-comparison.test.mjs",
-      "bytes": 1529,
-      "sha256": "92a7771071b12a0a3c4f674606978e6a1988cd39a07b5a5ba5e06b19452ebfea"
+      "bytes": 1524,
+      "sha256": "9c89360cc8e07901eb5bfa4f9530808f3605743a65c955192b59b148bb5c6c82"
     },
     {
       "path": "test/order54-availability.test.mjs",

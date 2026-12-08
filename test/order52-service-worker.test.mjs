@@ -24,13 +24,13 @@ test("Service Worker instala el shell íntegro y conserva el cache V2 anterior",
  assert.equal(result.skipped,true);
  assert.ok(result.cacheStore.has("dw-catalog-shell-order44-admin-content-r1"));
  assert.ok(result.cacheStore.has("dw-catalog-shell-order53-actions-r1"));
- assert.ok(result.cacheStore.has("dw-catalog-shell-order54-availability-r1"));
+ assert.ok(result.cacheStore.has("dw-catalog-shell-o58-price-label-r1"));
  assert.deepEqual(result.deleted,[]);
 });
 test("una app truncada nunca se activa y solo elimina su cache O52 incompleto",async()=>{
  const result=await run(true);assert.equal(result.installError?.message,"Unexpected length: /app.js");
  assert.equal(result.skipped,false);
- assert.deepEqual(result.deleted,["dw-catalog-shell-order54-availability-r1"]);
+ assert.deepEqual(result.deleted,["dw-catalog-shell-o58-price-label-r1"]);
  assert.ok(result.cacheStore.has("dw-catalog-shell-order44-admin-content-r1"));
  assert.ok(result.cacheStore.has("dw-catalog-shell-order53-actions-r1"));
  assert.equal(result.cacheStore.get("dw-catalog-shell-order44-admin-content-r1").get("/app.js").toString(),"previous");
