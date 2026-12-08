@@ -2242,6 +2242,111 @@
       "path": "wrangler.toml.disabled",
       "bytes": 290,
       "sha256": "fc738639f386d6438ffed98beb2710561907c9d10416678bd6091758da5fde7f"
+    },
+    {
+      "path": "assets/sonido/generic-deh-7010dp/GENERIC-DEH-7010DP-01.webp",
+      "bytes": 1694424,
+      "sha256": "2e3088f7e5dc23a2308b0277a36124a9660926328d3bf07a6dd09c0027d43c1f"
+    },
+    {
+      "path": "assets/sonido/generic-deh-7010dp/GENERIC-DEH-7010DP-02.webp",
+      "bytes": 1602602,
+      "sha256": "de073b4a22d85e9d204cc3ab8eb3411f91f810ccb501add5b9c0aa5e834fe2b1"
+    },
+    {
+      "path": "assets/sonido/generic-deh-7010dp/GENERIC-DEH-7010DP-03.webp",
+      "bytes": 1716992,
+      "sha256": "e7b817ea4ccd6eb6131eefd50237f56a1ec32be166ae19f23d8bd6db9b30bc2e"
+    },
+    {
+      "path": "assets/sonido/generic-deh-7010dp/GENERIC-DEH-7010DP-04.webp",
+      "bytes": 1727680,
+      "sha256": "1f5c48a47cdd426942318fb8ecdd592c0e68ecec18aff65a1dc3cdb1edc55d10"
+    },
+    {
+      "path": "assets/sonido/generic-deh-7010dp/GENERIC-DEH-7010DP-05.webp",
+      "bytes": 1501790,
+      "sha256": "321f44960a4e0fb94753fe0f111cab0522d1641b0ef5a2732f460fcf5ef1a4ff"
+    },
+    {
+      "path": "assets/sonido/gama-gm-mp0801/GAMA-GM-MP0801-01.webp",
+      "bytes": 1780742,
+      "sha256": "3c459240be5a138f20e64b01c7ffa0f5b39738603e3586939a78e5b380b0c51f"
+    },
+    {
+      "path": "assets/sonido/gama-gm-mp0801/GAMA-GM-MP0801-02.webp",
+      "bytes": 1706720,
+      "sha256": "99f138662314eb903d729f84e7e14d17b50bdfdcdbdf4837c91ad66c0dda821a"
+    },
+    {
+      "path": "assets/sonido/gama-gm-mp0801/GAMA-GM-MP0801-03.webp",
+      "bytes": 1791708,
+      "sha256": "2fad291df75a518a899d29d3ce2755cfee37f58a488e7d503fc7f27a2d3076f6"
+    },
+    {
+      "path": "assets/sonido/gama-gm-mp0801/GAMA-GM-MP0801-04.webp",
+      "bytes": 1789224,
+      "sha256": "e13e18973de9d9ca43055c1a87fb21000bee118a981702c4a53137bb11aa2dc2"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-0660/SCP-P-SCP-0660-01.webp",
+      "bytes": 1751260,
+      "sha256": "943e5dd528fe61c4e66bd79604c4ef11ca997b5fc2599b148dfa7e2cf9d8e561"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-0660/SCP-P-SCP-0660-02.webp",
+      "bytes": 1805862,
+      "sha256": "ab3502f55900d67df474c2bf4ae3111d880a5f34e9eb19b6f83d3aa68a1777e7"
+    },
+    {
+      "path": "assets/sonido/scp-p-scp-0660/SCP-P-SCP-0660-03.webp",
+      "bytes": 1663820,
+      "sha256": "a1cdc1fb173da455830c80408b0298a3e3e679900641531e8b3988dca83408e5"
+    },
+    {
+      "path": "assets/sonido/star-ms-dr1450f/STAR-MS-DR1450F-01.webp",
+      "bytes": 1666600,
+      "sha256": "a1ed3f18280b7381bd60fce5197452218e9ecadc12cafc478edf905e0c757729"
+    },
+    {
+      "path": "assets/sonido/star-ms-dr1450f/STAR-MS-DR1450F-02.webp",
+      "bytes": 1686114,
+      "sha256": "7fb0feb5333dca2be365da6978492efb7b4d25b855da4494e896d26f62c42c3d"
+    },
+    {
+      "path": "assets/sonido/star-ms-dr1450f/STAR-MS-DR1450F-03.webp",
+      "bytes": 1809710,
+      "sha256": "bf0fae090ef2a67b54d6f87adccbae21070b2e6beb715f17f7642fa4c2951304"
+    },
+    {
+      "path": "assets/sonido/star-ms-dr1450f/STAR-MS-DR1450F-04.webp",
+      "bytes": 1788460,
+      "sha256": "462d68c575b98175e43f6aa3539c78f2b841c831e7b31294ab37bd227abdd039"
+    },
+    {
+      "path": "assets/sonido/pioneer-ts-a6996s/PIONEER-TS-A6996S-01.webp",
+      "bytes": 1814018,
+      "sha256": "7b6e295470e7ba2c4b566518c9b80acd92c8d9a436cb19486ce2922153ec96db"
+    },
+    {
+      "path": "assets/sonido/pioneer-ts-a6996s/PIONEER-TS-A6996S-02.webp",
+      "bytes": 1804632,
+      "sha256": "1db107f104b9155f181e1d7087afb09b246396d049ed91110172207f7cbdcb93"
+    },
+    {
+      "path": "assets/sonido/pioneer-ts-a6996s/PIONEER-TS-A6996S-03.webp",
+      "bytes": 1834306,
+      "sha256": "c96e23e803dcb103df67b05b8774324bd5f955d9c38c744998ec0e57ebee1134"
+    },
+    {
+      "path": "assets/sonido/pioneer-ts-a6996s/PIONEER-TS-A6996S-04.webp",
+      "bytes": 1765496,
+      "sha256": "a7b308cb80495970ac2cbdbd221a623847956e1d72b37ecb72d2d2a5d586e50c"
+    },
+    {
+      "path": "assets/sonido/pioneer-ts-a6996s/PIONEER-TS-A6996S-05.webp",
+      "bytes": 1842142,
+      "sha256": "1ac98bc3dc37c65023cb7c445dd37c9e6220ad48f035aeda0a79bb3039ce52cf"
     }
   ]
 }
