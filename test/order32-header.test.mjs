@@ -33,5 +33,5 @@ test('O32 aumenta los pictogramas con trazo plano y acentos semánticos',()=>{
 });
 test('O35 versiona el shell y conserva sin borrar las cachés históricas',()=>{
  assert.ok(sw.includes('dw-catalog-shell-order44-admin-content-r1'));
- assert.ok(!sw.includes('caches.delete'));
+ assert.ok(sw.includes('caches.delete(CACHE)'));assert.ok(!sw.includes('caches.keys'));
 });

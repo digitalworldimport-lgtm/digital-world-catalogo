@@ -7,7 +7,7 @@
 <title>Administración | Digital World Import</title>
 <link rel="stylesheet" href="/admin/panel.css?v=order44-admin-2">
 <script defer src="/products.js"></script>
-<script defer src="/admin/panel.js?v=order44-admin-3"></script>
+<script defer src="/admin/panel.js?v=order52-secure-admin-1"></script>
 </head>
 <body>
 <header><img src="/assets/logo-oficial.png" alt="Digital World Import"><h1>Administración del catálogo</h1><a href="/">Ver catálogo</a><label class="themeControl">Tema <select id="adminTheme"><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></header>
@@ -19,9 +19,10 @@
 <label>Contraseña <span class="passwordField"><input id="loginPassword" type="password" required minlength="14" maxlength="128" autocomplete="current-password"><button class="eyeToggle" type="button" data-toggle-password="loginPassword" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
 <div class="authActions"><button type="submit">Ingresar</button><button type="button" id="showRecovery">Recuperar acceso</button></div>
 </form>
+<section id="setupDisabled" hidden><h2>Alta inicial deshabilitada</h2><p>El acceso administrativo aún no está configurado. Solicita al propietario que habilite el procedimiento seguro de recuperación.</p></section>
 <form id="setup" hidden>
 <h2>Configuración inicial del propietario</h2>
-<p>Esta configuración solo está disponible en el laboratorio y requiere la clave temporal que el propietario establezca en Cloudflare.</p>
+<p>El propietario debe completar esta configuración una sola vez; requiere la clave temporal guardada como secreto en Cloudflare.</p>
 <label>Clave temporal de configuración <input id="setupSecret" type="password" required minlength="32" autocomplete="off"></label>
 <label>Usuario <input id="setupUsername" type="text" required minlength="3" maxlength="40" autocomplete="username"></label>
 <label>Crear contraseña <span class="passwordField"><input id="setupPassword" type="password" required minlength="14" maxlength="128" autocomplete="new-password"><button class="eyeToggle" type="button" data-toggle-password="setupPassword" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
@@ -39,14 +40,14 @@
 <h2>Acceso recuperado</h2>
 <p>Guarda este nuevo código de recuperación. El código anterior ya no sirve.</p>
 <code id="recoveryCodeDisplay"></code>
-<button type="button" data-copy-recovery>Copiar código</button>
+<button type="button" data-copy-recovery data-copy-target="recoveryCodeDisplay">Copiar código</button>
 <button type="button" data-back-login>Ir al inicio de sesión</button>
 </section>
 <section id="setupComplete" hidden>
 <h2>Acceso creado</h2>
-<p>Guarda ahora el código de recuperación; solo se muestra esta vez. Después elimina la clave temporal CATALOG_ADMIN_SETUP_TOKEN de la configuración del proyecto de laboratorio.</p>
+<p>Guarda ahora el código de recuperación; solo se muestra esta vez. El alta inicial queda cerrada después de crear la cuenta.</p>
 <code id="setupRecoveryCode"></code>
-<button type="button" data-copy-recovery>Copiar código</button>
+<button type="button" data-copy-recovery data-copy-target="setupRecoveryCode">Copiar código</button>
 <button type="button" id="continueAdmin">Ya guardé el código</button>
 </section>
 </section>
@@ -54,7 +55,7 @@
 <section id="panel" hidden>
 <div class="toolbar">
 <label>Buscar producto <input id="search" type="search"></label>
-<label>Motivo del cambio <input id="changeReason" type="text" minlength="3" maxlength="250" placeholder="Motivo verificable"></label>
+<label>Motivo manual (opcional) <input id="changeReason" type="text" minlength="3" maxlength="250" placeholder="Opcional; se genera si queda vacío"></label>
 <button type="button" id="exportPrices">Descargar lista mayorista</button>
 <label class="settingToggle"><input type="checkbox" id="publicDownloads" disabled> Permitir descarga pública de listas de precios</label>
 <label class="settingToggle"><input type="checkbox" id="publicViews" disabled> Mostrar visualizaciones públicas</label>
@@ -69,9 +70,22 @@
 <button type="submit">Actualizar contraseña</button>
 </form>
 </details>
+<details id="recoverySettings">
+<summary>Código de recuperación</summary>
+<form id="rotateRecovery">
+<label>Contraseña actual <span class="passwordField"><input id="rotationPassword" type="password" required minlength="14" maxlength="128" autocomplete="current-password"><button class="eyeToggle" type="button" data-toggle-password="rotationPassword" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<button type="submit">Invalidar y regenerar código</button>
+</form>
+<section id="rotationComplete" hidden>
+<p>El código anterior ya está invalidado. Guarda este nuevo código en un lugar seguro; solo se muestra ahora.</p>
+<code id="rotatedRecoveryCode"></code>
+<button type="button" data-copy-recovery data-copy-target="rotatedRecoveryCode">Copiar código</button>
+<button type="button" id="dismissRotatedCode">Ya lo guardé</button>
+</section>
+</details>
 <aside class="adminSidebar" aria-label="Navegación administrativa"><div class="adminBrand"><span>DW</span><div><strong>Digital World Import</strong><small>Panel comercial</small></div></div><nav class="adminNav" aria-label="Módulos administrativos"><button type="button" data-admin-tab="content"><span aria-hidden="true">▦</span>Productos y categorías</button><button type="button" data-admin-tab="prices"><span aria-hidden="true">$</span>Precios y disponibilidad</button><button type="button" data-admin-tab="stats"><span aria-hidden="true">▥</span>Estadísticas</button><button type="button" data-admin-tab="history"><span aria-hidden="true">◷</span>Historial</button><button type="button" data-admin-tab="security"><span aria-hidden="true">♙</span>Seguridad</button></nav><div class="adminSideFoot"><span>●</span> Laboratorio aislado</div></aside>
 <section id="contentModule" class="adminModule">
-<h2>Productos</h2><p>Los productos nuevos quedan inactivos y sin precio hasta su revisión comercial. Las imágenes se incorporan como archivos aprobados en assets/.</p>
+<h2>Productos</h2><p><a href="/admin/carga/" id="o58Loader" hidden>Módulo de carga O58</a></p><p>Los productos nuevos quedan inactivos y sin precio hasta su revisión comercial. Las imágenes se incorporan como archivos aprobados en assets/.</p>
 <form id="contentProductForm" class="contentForm">
 <label>Código permanente <input id="contentId" required maxlength="32" placeholder="DW-SON-045"></label><label>Nombre <input id="contentName" required maxlength="180"></label>
 <label>Categoría <select id="contentCategory" required></select></label><label>Subcategoría <select id="contentSubcategory"></select></label>

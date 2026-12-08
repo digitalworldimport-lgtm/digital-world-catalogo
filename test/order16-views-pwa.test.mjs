@@ -9,11 +9,11 @@ const [html,view,pwa,worker,manifest,products,app,css]=await Promise.all([
 await import("../products.js");
 const catalog=globalThis.DW_CATALOG_METADATA;
 
-test("el catálogo actual conserva una sola vista y los controles comerciales aprobados",()=>{
+test("el catálogo conserva los controles comerciales y ofrece Moderna y Clásica",()=>{
  assert.equal(html.split('<script src="products.js"></script>').length-1,1);
- assert.doesNotMatch(html,/data-catalog-view-choice="(?:classic|modern)"/);
- for(const id of ["products","search","promoOnly","favoritesOnly","cartBtn","favoritesPanel"])assert.ok(html.includes('id="'+id+'"'));
- assert.doesNotMatch(html,/id="compareOpen"/);
+ assert.match(html,/data-catalog-view-choice="modern"/);
+ assert.match(html,/data-catalog-view-choice="classic"/);
+ for(const id of ["products","search","promoOnly","favoritesOnly","cartBtn","favoritesPanel",])assert.ok(html.includes('id="'+id+'"'));
  assert.ok(css.includes("overflow-wrap:anywhere"),"el encabezado móvil debe ajustarse al ancho disponible");
 });
 
@@ -43,7 +43,7 @@ test("se respeta la preferencia guardada y se sincroniza entre pestañas",()=>{
  assert.equal(document.body.dataset.catalogView,"modern");
 });
 
-test("la preparación PWA no intercepta ni guarda respuestas comerciales/API",()=>{
+test("la preparación PWA no intercepta ni guarda respuestas comerciales/API",async()=>{
  const parsed=JSON.parse(manifest);
  assert.equal(parsed.start_url,"/");
  assert.equal(parsed.display,"standalone");
@@ -52,12 +52,13 @@ test("la preparación PWA no intercepta ni guarda respuestas comerciales/API",()
  assert.ok(worker.includes('url.pathname.startsWith("/api/")'));
  assert.ok(worker.includes('request.mode==="navigate"'));
  const handlers={};const serviceWorker={location:{origin:"https://catalog.test"},clients:{claim:()=>Promise.resolve()},addEventListener:(name,fn)=>handlers[name]=fn};
- const apiContext={self:serviceWorker,URL,caches:{match:async()=>undefined,open:async()=>({addAll:async()=>{},match:async()=>undefined,put:async()=>{}})},fetch:async()=>({ok:true,clone(){return this}})};
+ const apiContext={self:serviceWorker,URL,Response,caches:{match:async()=>undefined,open:async()=>({addAll:async()=>{},match:async()=>undefined,put:async()=>{}})},fetch:async()=>new Response("verified fixture",{status:200})};
  vm.runInNewContext(worker,apiContext);
  let apiIntercepted=false;handlers.fetch({request:{method:"GET",url:"https://catalog.test/api/catalog-prices",mode:"cors"},respondWith(){apiIntercepted=true}});
  assert.equal(apiIntercepted,false,"la API no debe quedar bajo caché/offline");
- let assetIntercepted=false;handlers.fetch({request:{method:"GET",url:"https://catalog.test/styles.css",mode:"cors"},respondWith(){assetIntercepted=true}});
- assert.equal(assetIntercepted,true,"se permite interceptar la hoja estática");
+ let assetIntercepted=false,assetPromise;handlers.fetch({request:{method:"GET",url:"https://catalog.test/manifest.webmanifest",mode:"cors"},respondWith(promise){assetIntercepted=true;assetPromise=promise}});
+ assert.equal(assetIntercepted,true,"se permite interceptar el manifiesto estático");
+ await assetPromise;
  assert.ok(!products.includes("dw_catalog_view_v1"));
 });
 
@@ -78,7 +79,7 @@ test("IDs de productos, fotografías locales y asociaciones de colecciones conse
 });
 
 test("la vista no replica los precios: conserva la conversión de centavos de la API existente",()=>{
- assert.ok(app.includes("p.price=r.regular_cents===null?null:r.regular_cents/100"));
- assert.ok(app.includes("p.promoPrice=r.promo_cents===null?null:r.promo_cents/100"));
+ assert.ok(app.includes("const price=row?.regular_cents===null||!row?null:row.regular_cents/100"));
+ assert.ok(app.includes("const promoPrice=row?.promo_cents===null||!row?null:row.promo_cents/100"));
  assert.ok(app.includes("rows.get(p.id)"));
 });

@@ -20,6 +20,21 @@ export async function onRequestPost({request,env}){
    return json({ok:true,username:user.username,recovery_code:recoveryCode},200,{"Set-Cookie":clearCookie()});
   }catch{return json({error:"No se pudo recuperar el acceso."},503)}
  }
+ if(p.action==="rotate_recovery"){
+  const session=await getSession(request,env);if(!session)return json({error:"Sesión vencida. Inicia sesión nuevamente."},401);
+  const key=await rateKey(request,"recovery-rotate");
+  if(await isRateLimited(env,key))return json({error:"Demasiados intentos. Espera 15 minutos."},429);
+  if(typeof p.current_password!=="string")return json({error:"Indica la contraseña actual."},400);
+  try{
+   const user=await env.CATALOG_DB.prepare("SELECT id,username,password_salt,password_hash,password_iterations,recovery_hash FROM catalog_admin_users WHERE id=?").bind(session.userId).first();
+   if(!await verifyPassword(p.current_password,user)){await recordFailure(env,key);return json({error:"La contraseña actual no coincide."},401)}
+   const code=newRecoveryCode(),recovery=await hashPassword(code);
+   const result=await env.CATALOG_DB.prepare("UPDATE catalog_admin_users SET recovery_salt=?,recovery_hash=?,recovery_iterations=? WHERE id=? AND recovery_hash=?").bind(recovery.salt,recovery.hash,recovery.iterations,session.userId,user.recovery_hash).run();
+   if(result.meta?.changes!==1)return json({error:"El código de recuperación cambió en otra solicitud. Vuelve a intentarlo."},409);
+   await clearFailures(env,key);
+   return json({ok:true,username:user.username,recovery_code:code});
+  }catch{return json({error:"No se pudo sustituir el código de recuperación."},503)}
+ }
  if(p.action!=="change")return json({error:"Acción inválida."},400);
  const session=await getSession(request,env);if(!session)return json({error:"Sesión vencida. Inicia sesión nuevamente."},401);
  if(typeof p.current_password!=="string"||!validPassword(p.new_password))return json({error:"La nueva contraseña debe tener entre 14 y 128 caracteres."},400);

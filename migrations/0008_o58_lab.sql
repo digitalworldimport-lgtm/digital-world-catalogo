@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS o58_lab_guard (scope TEXT PRIMARY KEY CHECK(scope='o58-local'));
+INSERT OR IGNORE INTO o58_lab_guard VALUES ('o58-local');
+CREATE TABLE IF NOT EXISTS o58_media (id TEXT PRIMARY KEY, bytes BLOB NOT NULL CHECK(length(bytes)<=460800));
+CREATE TABLE IF NOT EXISTS o58_drafts (id TEXT PRIMARY KEY, payload TEXT NOT NULL CHECK(json_valid(payload)), updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS o58_published (product_id TEXT PRIMARY KEY REFERENCES catalog_products(product_id));
+CREATE TABLE IF NOT EXISTS o58_settings (key TEXT PRIMARY KEY,value INTEGER NOT NULL CHECK(value IN (0,1)));
+INSERT OR IGNORE INTO o58_settings VALUES('delivery_enabled',1);

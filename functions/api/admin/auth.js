@@ -2,9 +2,9 @@ import {clearCookie,clearFailures,getSession,isRateLimited,json,newSession,norma
 export async function onRequestGet({request,env}){
  try{
   const user=await env.CATALOG_DB.prepare("SELECT username FROM catalog_admin_users WHERE id=1").first();
-  if(!user)return json({configured:false,authenticated:false});
+  if(!user)return json({configured:false,authenticated:false,setup_available:env.ADMIN_SETUP_ENABLED==="true"&&typeof env.ADMIN_SETUP_SECRET==="string"&&env.ADMIN_SETUP_SECRET.length>=32});
   const session=await getSession(request,env);
-  return json({configured:true,authenticated:!!session,username:session?.username||null});
+  return json({configured:true,authenticated:!!session,username:session?.username||null,setup_available:false});
  }catch{return json({error:"La base aislada requiere la migración de autenticación."},503)}
 }
 export async function onRequestPost({request,env}){

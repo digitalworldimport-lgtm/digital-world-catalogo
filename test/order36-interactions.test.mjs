@@ -36,5 +36,5 @@ test("O36 aplica zoom temporal por pinch sin anular el zoom del navegador", () =
 
 test("O36 conserva la versión de caché nueva sin borrar caches anteriores", () => {
   assert.ok(sw.includes('const CACHE="dw-catalog-shell-order44-admin-content-r1"'));
-  assert.ok(!sw.includes("caches.delete"));
+  assert.ok(sw.includes("caches.delete(CACHE)"));assert.ok(!sw.includes("caches.keys"));
 });

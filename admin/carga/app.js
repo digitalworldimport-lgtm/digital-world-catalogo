@@ -1,0 +1,175 @@
+const $ = id => document.getElementById(id);
+const fields=['title','code','category','subcategory','regular','promo','available','delivery','description'];
+const urls=new Map();
+let photos=[],index=0,id=null,saved=[],currentDescription='',busy=false,editing=false,categories=[];
+function photoUrl(photo){
+ if(photo.path)return photo.path.startsWith('api/o58-media/')?'/api/admin/o58-load?media='+photo.path.split('/').at(-1):'/'+photo.path;
+ if(!urls.has(photo.key))urls.set(photo.key,URL.createObjectURL(photo.blob));
+ return urls.get(photo.key);
+}
+function clearUrls(){for(const url of urls.values())URL.revokeObjectURL(url);urls.clear();}
+function option(value,label){return new Option(label,value);}
+function subcategories(){
+ const selected=$('subcategory').value;
+ $('subcategory').replaceChildren(option('','Sin subcategoría'),...categories.filter(c=>c.parent_id===$('category').value).map(c=>option(c.category_id,c.label)));
+ if([...$('subcategory').options].some(o=>o.value===selected))$('subcategory').value=selected;
+}
+$('category').onchange=subcategories;
+async function request(path,options){
+ const r=await fetch(path,{cache:'no-store',...options});
+ const data=await r.json();
+ if(!r.ok)throw Object.assign(new Error(data.error||'Servicio no disponible'),{duplicate:data.duplicate});
+ return data;
+}
+function message(text,error=false){$('message').textContent=text;$('message').className=error?'error':'';}
+function button(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;return b;}
+function rotate(from,to){
+  if(from===to||!photos[from]||to<0||to>=photos.length)return;
+  photos.splice(to,0,photos.splice(from,1)[0]);index=0;render();
+}
+async function convert(file){
+  const bmp = await createImageBitmap(file);
+  try{
+    const ratio = Math.min(1,1600/Math.max(bmp.width,bmp.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1,Math.round(bmp.width*ratio));
+    canvas.height = Math.max(1,Math.round(bmp.height*ratio));
+    canvas.getContext('2d').drawImage(bmp,0,0,canvas.width,canvas.height);
+    let blob;
+    for(const quality of [0.91,0.83,0.72,0.60]){
+      blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',quality));
+      if(blob&&blob.size<=460800)break;
+    }
+    if(!blob||blob.size>460800)throw Error("La foto supera 450 KB.");
+    if(blob?.type!=='image/webp')throw Error('No se pudo convertir a WebP.');
+    const verify = await createImageBitmap(blob);verify.close();
+    const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+    return {key:hash,blob,name:file.name};
+  }finally{bmp.close();}
+}
+async function upload(files,position){
+  if(!files.length||busy)return;
+  busy=true;render();
+  const failures=[];
+  try{
+    for(const file of files){
+      try{
+        const p=await convert(file);
+        const duplicate=photos.findIndex(x=>x.key===p.key);
+        if(position===undefined){if(duplicate<0)photos.push(p);}
+        else if(duplicate<0||duplicate===position)photos[position]=p;
+        else throw Error('La foto ya está en otra posición.');
+      }catch{failures.push(file.name);}
+    }
+    index=0;
+    message(failures.length?'Fotos conservadas. No se pudo incorporar: '+failures.join(', '):'Fotos verificadas. Guarda para conservar los cambios.',!!failures.length);
+  }finally{busy=false;render();}
+}
+$('upload').onchange=()=>{const files=[...$('upload').files];$('upload').value='';void upload(files);};
+function render(){
+  const desc=$('description').value;
+  $('count').textContent=desc.length+' / 4000 caracteres';
+  $('count').className=desc.length>4000?'error':'';
+  $('draft').disabled=$('publish').disabled=$('upload').disabled=busy;
+  $('pvTitle').textContent=$('title').value||'Título del producto';
+  $('pvMeta').textContent=[$('code').value,$('category').value||'Sin categoría',$('available').value==='true'?'Disponible':'Agotado'].filter(Boolean).join(' · ');
+  const regular=$('regular').value,promo=$('promo').value;
+  $('pvPrice').textContent=regular?(promo?'Regular $'+regular+' · Promoción $'+promo:'$'+regular):'A consultar';
+  $('pvDelivery').textContent=$('delivery').checked&&$('deliveryGlobal').checked?'Delivery · A consultar':'';
+  $('pvDesc').textContent=desc;
+  $('details').hidden=!desc;
+  $('photos').replaceChildren();$('viewer').replaceChildren();
+  if(photos.length){
+    const photo=photos[index]??photos[0],img=document.createElement('img');img.src=photoUrl(photo);img.alt=photo.name||'Foto del producto';
+    $('viewer').append(img,button('Anterior',()=>{index=(index+photos.length-1)%photos.length;render();}),button('Siguiente',()=>{index=(index+1)%photos.length;render();}),document.createTextNode(' '+(index+1)+' de '+photos.length));
+  }
+  photos.forEach((p,i)=>{
+    const li=document.createElement('li'),img=document.createElement('img');img.src=photoUrl(p);img.alt='';li.draggable=!busy;
+    li.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i));
+    li.ondragover=e=>e.preventDefault();
+    li.ondrop=e=>{e.preventDefault();if(!busy)rotate(Number(e.dataTransfer.getData('text/plain')),i);};
+    const name=document.createElement('span');name.textContent=i===0?'Portada':String(i+1);
+    const replace=button('Reemplazar',()=>{const f=document.createElement('input');f.type='file';f.accept=$('upload').accept;f.onchange=()=>void upload([...f.files],i);f.click();});
+    const up=button('↑',()=>rotate(i,i-1)),down=button('↓',()=>rotate(i,i+1));
+    up.setAttribute('aria-label','Subir foto '+(i+1));down.setAttribute('aria-label','Bajar foto '+(i+1));
+    up.disabled=busy||i===0;down.disabled=busy||i===photos.length-1;replace.disabled=busy;
+    const remove=button('Quitar',()=>{photos.splice(i,1);index=0;render();});remove.disabled=busy;
+    li.append(img,name,up,down,replace,remove);$('photos').append(li);
+  });
+}
+async function refresh(){
+ const [data,prices,legacy]=await Promise.all([request('/api/admin/o58-load'),request('/api/admin/prices'),request('/api/admin/products')]);
+ categories=data.categories;
+ $('deliveryGlobal').checked=data.deliveryGlobal;
+ const currentCategory=$('category').value;
+ $('category').replaceChildren(option('','Sin categoría'),...categories.filter(c=>!c.parent_id).map(c=>option(c.category_id,c.label)));
+ $('category').value=currentCategory;subcategories();
+ const priceById=new Map(prices.products.map(p=>[p.product_id,p]));
+ const cents=v=>v===null||v===undefined?'':String(v/100);
+ saved=data.drafts.map(p=>({...p,id:p.draftId,state:'Borrador',regular:cents(p.regular),promo:cents(p.promo),available:String(p.available)}));
+ for(const p of legacy.products.filter(p=>p.record_type==='product')){
+  const price=priceById.get(p.product_id);
+  const paths=[...new Set([p.image_path,...(p.images||[])].filter(Boolean))];
+  saved.push({id:p.product_id,edit:true,state:'Existente',code:p.product_id,title:p.name,description:p.description||'',category:p.category_id||'',subcategory:p.subcategory_id||'',photos:paths.map(path=>({path})),regular:cents(price?.regular_cents),promo:price?.promo_active===1?cents(price.promo_cents):'',available:String(price ? price.active===1 : p.active!==false),delivery:!!p.delivery_text});
+ }
+ $('records').replaceChildren(option('','Selecciona una ficha'),...saved.map(p=>option(p.id,(p.title||'Sin título')+' · '+p.state)));
+ $('records').value=id??'';
+ $('published').replaceChildren();
+ for(const p of saved.filter(x=>x.state==='Existente'&&!x.description)){
+  const li=document.createElement('li');
+  li.append(button(p.title,()=>open(p.id)),document.createTextNode(' · Pendiente de descripción'));
+  $('published').append(li);
+ }
+}
+function open(recordId){
+ if(busy)return;
+ const p=saved.find(r=>r.id===recordId);
+ id=p?.id??null;editing=!!p?.edit;clearUrls();photos=p?.photos?.map(x=>({...x,key:x.path??x.key}))??[];index=0;
+ $('form').reset();$('available').value='true';$('code').readOnly=editing;
+ if(p)for(const k of fields){
+  if($(k).type==='checkbox')$(k).checked=!!p[k];
+  else $(k).value=p[k]??'';
+  if(k==='category')subcategories();
+ }
+ if(!p)subcategories();
+ currentDescription=p?.description??'';$('records').value=id??'';message('');render();
+}
+async function toPhoto(photo){
+ if(photo.path)return {path:photo.path};
+ const bytes=new Uint8Array(await photo.blob.arrayBuffer());
+ let raw='';
+ for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ return {data:btoa(raw)};
+}
+async function save(action){
+ if(busy)return;
+ const p=Object.fromEntries(fields.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));
+ p.title=p.title.trim();
+ if(p.description.length>4000&&p.description!==currentDescription)return message('Acorta la descripción '+(p.description.length-4000)+' caracteres.',true);
+ if(action==='publish'&&(!p.title||!photos.length))return message('Para publicar necesitas título y foto.',true);
+ if(!$('regular').checkValidity()||!$('promo').checkValidity())return message('Revisa los precios.',true);
+ const previous=saved.find(r=>r.id===id);
+ const draftId=previous?.draftId??(id&&!editing?id:crypto.randomUUID());
+ busy=true;render();
+ try{
+  const payload={...p,action,draftId,edit:editing,available:p.available==='true',regular:p.regular?Math.round(Number(p.regular)*100):null,promo:p.promo?Math.round(Number(p.promo)*100):null,photos:await Promise.all(photos.map(toPhoto))};
+  const send=()=>request('/api/admin/o58-load',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  let result;
+  try{result=await send();}catch(e){if(!e.duplicate||!confirm(e.message))throw e;payload.confirmDuplicate=true;result=await send();}
+  id=action==='draft'?draftId:result.product_id;
+  await refresh();
+  busy=false;open(id);
+  message(action==='draft'?'Borrador guardado.':'Ficha publicada en laboratorio.');
+ }catch(e){message(e.message,true);}
+ finally{busy=false;render();}
+}
+$('form').oninput=render;$('form').onsubmit=e=>e.preventDefault();
+$('records').onchange=()=>open($('records').value);$('new').onclick=()=>open(null);
+$('draft').onclick=()=>void save('draft');$('publish').onclick=()=>void save('publish');
+$('deliveryGlobal').onchange=async()=>{
+ const f=$('deliveryGlobal'),value=f.checked;f.disabled=true;
+ try{await request('/api/admin/o58-load',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({deliveryGlobal:value})});}
+ catch(e){f.checked=!value;message(e.message,true);}
+ finally{f.disabled=false;render();}
+};
+try{await refresh();render();}catch(e){message(e.message,true);$('form').querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=true);}

@@ -22,11 +22,8 @@ test("variant images are preloaded at low priority while the horizontal gesture 
   assert.match(app, /classifySwipe\(dx,dy,\{threshold:32,ratio:1\.2\}\)/);
 });
 
-test("the approved catalog exposes no comparison action", () => {
-  assert.doesNotMatch(html, /id="compareOpen"|data-compare(?:=|Open)/);
-});
-
-test("comparison state and dock are not restored", () => {
-  assert.doesNotMatch(app, /function clearComparison\(|dw-compare-v1|compareDockDismissed/);
-  assert.doesNotMatch(html, /compareClearDock|compareOpen/);
+test("O53 removes comparison controls and no longer loads their module", async () => {
+  assert.doesNotMatch(html, /compareDock|comparePanel|comparison\.js/i);
+  assert.doesNotMatch(app, /data-detail-compare|data-compare/);
+  await assert.rejects(readFile(new URL("../comparison.js", import.meta.url), "utf8"));
 });
