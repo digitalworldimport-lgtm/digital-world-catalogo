@@ -22,7 +22,7 @@ test("product detail keeps four commercial actions in order and Comprar",()=>{
 test("legacy comparison state is removed and the fresh cache cannot load old modules",async()=>{
  assert.match(app,/localStorage\.removeItem\(["']dw-compare-v1/);
  assert.doesNotMatch(worker,/compare|comparison/i);
- assert.match(worker,/dw-catalog-shell-o58-price-label-r1/);
+ assert.match(worker,/dw-catalog-shell-o58-price-label-r2/);
  assert.doesNotMatch(worker,/order52-app-integrity-r1/);
  for(const f of ["../comparison.js","../compare-core.js"])await assert.rejects(access(new URL(f,import.meta.url)));
  assert.match(pwa,/updateViaCache:\s*["']none["']/);

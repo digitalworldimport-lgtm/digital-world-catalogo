@@ -306,7 +306,17 @@ async function initialize(){
  try{await loadCatalogPrices()}catch{
   const offline=!navigator.onLine;
   products.textContent=offline?"Sin conexión. El catálogo se actualizará cuando vuelva la conexión.":"No se pudo consultar el catálogo actualizado. Recarga la página para intentar nuevamente.";
-  if(offline)window.addEventListener("online",()=>location.reload(),{once:true});
+  if(offline){
+   // Some browsers recover their network state without firing the online event.
+   const retryWhenOnline=()=>{
+    if(!navigator.onLine)return;
+    clearInterval(recoveryTimer);
+    window.removeEventListener("online",retryWhenOnline);
+    location.reload();
+   };
+   const recoveryTimer=setInterval(retryWhenOnline,1500);
+   window.addEventListener("online",retryWhenOnline);
+  }
   return;
  }
  await loadInteractions();let deepId="",variantParam="",fichaId="";try{if(location.hash.startsWith("#producto-"))deepId=decodeURIComponent(location.hash.slice(10));if(location.hash.startsWith("#ficha-"))fichaId=decodeURIComponent(location.hash.slice(7));variantParam=new URLSearchParams(location.search).get("variant")||""}catch{}let targetId=deepId;if(variantParam){const variant=CATALOG.products.find(p=>p.id===variantParam&&!p.collection);const parent=variant&&CATALOG.products.find(p=>p.collection&&models(p).some(x=>x.id===variant.id));if(parent){selectedVariants[parent.id]=variant.id;targetId=parent.id;$("#search").value="";$("#searchClear").hidden=true}}if(deepId&&!variantParam){$("#search").value=deepId;$("#searchClear").hidden=false;selected="Todos";subcategory=null;collectionView=null;$("#promoOnly").checked=false;$("#favoritesOnly").checked=false}if(fichaId||variantParam){selected="Todos";subcategory=null;collectionView=null;$("#search").value="";$("#searchClear").hidden=true;$("#promoOnly").checked=false;$("#favoritesOnly").checked=false;fichaId=fichaId||variantParam}cart=restoreCart();renderCats();resetRender();renderCart();if(targetId)requestAnimationFrame(()=>document.getElementById("producto-"+targetId)?.scrollIntoView({block:"center"}));if(fichaId)requestAnimationFrame(()=>openProductFicha(fichaId));
