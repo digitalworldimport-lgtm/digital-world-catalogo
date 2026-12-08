@@ -2347,6 +2347,11 @@
       "path": "assets/sonido/pioneer-ts-a6996s/PIONEER-TS-A6996S-05.webp",
       "bytes": 1842142,
       "sha256": "1ac98bc3dc37c65023cb7c445dd37c9e6220ad48f035aeda0a79bb3039ce52cf"
+    },
+    {
+      "path": "assets/Muneca_Realista_Imagen_1_Portada_20261208.webp",
+      "bytes": 209134,
+      "sha256": "c058dbd3b3af6bae534deb6b45a71c2667ab7f0964837913bb95ca55d6ad5e07"
     }
   ]
 }
