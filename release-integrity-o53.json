@@ -35,8 +35,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 71012,
-      "sha256": "f5292daef6aae51877be6289b5a739aa3120e52d4d83433622af137aa0fa83d2"
+      "bytes": 71350,
+      "sha256": "3cc445d34df80f608d896121a94c0d434be8a64ab52303d5f9f7fdb411593318"
     },
     {
       "path": "assets/Carpa_Infantil_Rosada_Para_Ninas_1080x1440.png",
@@ -2231,7 +2231,7 @@
     {
       "path": "service-worker.js",
       "bytes": 2817,
-      "sha256": "8a224f66dd167d8c1561fbc05a3c91844fa568fed9e7a510b91df07302da2fe2"
+      "sha256": "73b37a963cd249e5a95cebd322b2c7592ac798e3ce148884e757f56ce6a13644"
     },
     {
       "path": "styles.css",
