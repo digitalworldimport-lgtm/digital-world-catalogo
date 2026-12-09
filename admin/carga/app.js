@@ -26,7 +26,7 @@ $('category').onchange=subcategories;
 async function request(path,options){
  const r=await fetch(path,{cache:'no-store',...options});
  const data=await r.json();
- if(!r.ok)throw Object.assign(new Error(data.error||'Servicio no disponible'),{duplicate:data.duplicate});
+ if(!r.ok)throw Object.assign(new Error(data.error||'Servicio no disponible'),{duplicate:data.duplicate,status:r.status});
  return data;
 }
 function message(text,error=false){$('message').textContent=text;$('message').className=error?'error':'';}
@@ -220,4 +220,4 @@ $('backToEditor').onclick=()=>{
  $('previewToggle').textContent='Ver vista previa';
 };
 $('draft').onclick=()=>void save('draft');$('publish').onclick=()=>void save('publish');
-try{await refresh();render();const params=new URLSearchParams(location.search),target=params.get('id');if(target){open(target);await restoreLocalDraft(localDraftKey())}else{const cat=params.get('category'),sub=params.get('subcategory');if(cat){$('category').value=cat;subcategories();if(sub)$('subcategory').value=sub;render();}await restoreLocalDraft('new')}}catch(e){message(e.message,true);$('form').querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=true);}const exitDialog=$('exitDialog');$('closeEditor').onclick=()=>{if(!dirty){location.href='/admin/';return}exitDialog.showModal()};$('exitContinue').onclick=()=>exitDialog.close();$('exitDiscard').onclick=()=>{dirty=false;void localDraftDelete(localDraftKey());location.href='/admin/'};$('exitSave').onclick=()=>{exitDialog.close();$('draft').click()};
+try{await refresh();render();const params=new URLSearchParams(location.search),target=params.get('id');if(target){open(target);await restoreLocalDraft(localDraftKey())}else{const cat=params.get('category'),sub=params.get('subcategory');if(cat){$('category').value=cat;subcategories();if(sub)$('subcategory').value=sub;render();}await restoreLocalDraft('new')}}catch(e){if(e.status===401){const login=new URL('/admin/',location.origin);login.searchParams.set('auth_return',location.pathname+location.search+location.hash);location.replace(login.href);}else{message(e.message,true);$('form').querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=true);}}const exitDialog=$('exitDialog');$('closeEditor').onclick=()=>{if(!dirty){location.href='/admin/';return}exitDialog.showModal()};$('exitContinue').onclick=()=>exitDialog.close();$('exitDiscard').onclick=()=>{dirty=false;void localDraftDelete(localDraftKey());location.href='/admin/'};$('exitSave').onclick=()=>{exitDialog.close();$('draft').click()};

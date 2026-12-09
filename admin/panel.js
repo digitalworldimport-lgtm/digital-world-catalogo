@@ -35,18 +35,25 @@ document.querySelectorAll("[data-toggle-password]").forEach(button=>button.addEv
 document.querySelectorAll("[data-back-login]").forEach(button=>button.addEventListener("click",()=>{showAccessMode("login");$("status").textContent=""}));
 document.querySelectorAll("[data-copy-recovery]").forEach(button=>button.addEventListener("click",async()=>{const code=$(button.dataset.copyTarget)?.textContent||"";try{await navigator.clipboard.writeText(code);$("status").textContent="Código copiado. Guárdalo en un lugar seguro."}catch{$("status").textContent="Selecciona y copia el código para guardarlo de forma segura."}}));
 async function openAdminBase(username){actor=username;const d=await api("GET",null,"/api/admin/prices");rows=d.products;$("accessViews").hidden=true;$("panel").hidden=false;$("status").textContent="Sesión: "+actor+" · "+displayRows().length+" productos · "+rows.length+" registros";render();try{await loadSettings();await loadStats()}catch{$("publicDownloads").disabled=true;$("publicViews").disabled=true}}
+function redirectEditorAfterLogin(){
+ const raw=new URLSearchParams(location.search).get("auth_return");
+ const target=globalThis.DWAdminReturnToEditor?.(raw,location.origin);
+ if(!target)return false;
+ location.replace(target);
+ return true;
+}
 async function refreshAdminAuth(){
  $("status").textContent="Verificando estado del acceso…";
  try{
   const r=await fetch("/api/admin/auth",{credentials:"same-origin",cache:"no-store"}),d=await r.json();
   if(!r.ok)throw Error(d.error||"No se pudo consultar la configuración.");
-  if(d.authenticated){await openAdmin(d.username);return}
+  if(d.authenticated){if(redirectEditorAfterLogin())return;await openAdmin(d.username);return}
   $("accessViews").hidden=false;$("panel").hidden=true;showAccessMode(d.configured?"login":d.setup_available?"setup":"setupDisabled");$("status").textContent=d.configured?"Ingresa con tu usuario y contraseña.":d.setup_available?"El acceso del propietario aún no está configurado.":"Alta inicial cerrada. El propietario debe habilitarla mediante el procedimiento seguro."
  }catch(e){$("accessViews").hidden=false;$("panel").hidden=true;["login","setup","setupDisabled","recovery","setupComplete","recoveryComplete"].forEach(id=>$(id).hidden=true);$("status").textContent=e.message+" No se habilitó el panel."}
 }
 $("login").onsubmit=async e=>{
  e.preventDefault();const username=$("loginUsername").value.trim(),password=$("loginPassword").value;$("loginPassword").value="";$("status").textContent="Verificando acceso…";
- try{const d=await api("POST",{action:"login",username,password},"/api/admin/auth");await openAdmin(d.username)}catch(error){$("status").textContent=error.message}
+  try{const d=await api("POST",{action:"login",username,password},"/api/admin/auth");if(redirectEditorAfterLogin())return;await openAdmin(d.username)}catch(error){$("status").textContent=error.message}
 };
 $("setup").onsubmit=async e=>{
  e.preventDefault();const setup_token=$("setupSecret").value,username=$("setupUsername").value.trim(),password=$("setupPassword").value;$("setupSecret").value="";$("setupPassword").value="";$("status").textContent="Creando acceso…";
