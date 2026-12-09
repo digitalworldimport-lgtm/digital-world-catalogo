@@ -45,8 +45,8 @@
     },
     {
       "path": "admin/o58-workspace.js",
-      "bytes": 15714,
-      "sha256": "cb49f73ba65acec2fa1b683b3ecea8ecfee59a3e03b2f46948bdc11e28bc19a8"
+      "bytes": 15700,
+      "sha256": "eb4c5fb8c87827dc097dd0fc1e7849b3fb2526eff559a7a07b39a027ef67780f"
     },
     {
       "path": "admin/panel.css",
@@ -2390,8 +2390,8 @@
     },
     {
       "path": "test/order58-three-panels.test.mjs",
-      "bytes": 6397,
-      "sha256": "794b7ee39fdc875f2d0909d411c92661b1f3b669d7b0e92170b11a5de3008b9d"
+      "bytes": 6495,
+      "sha256": "5626e0fc4521cc39cbbd562fbf391d4d6f09a8c4237193a555d8a255b30acc1e"
     },
     {
       "path": "test/order9-mobile.test.mjs",
