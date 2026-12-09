@@ -31,18 +31,20 @@
           <ol id="photos" aria-label="Fotos del producto en orden"></ol>
           <p class="field-hint">La primera foto será la portada. Arrastra las miniaturas para cambiar el orden.</p>
         </fieldset>
-        <label>Título <input id="title" autocomplete="off" maxlength="180" placeholder="Nombre del producto"></label>
-        <label>Código permanente <input id="code" autocomplete="off" placeholder="DW-SON-090"></label>
+        <label>Título <input id="title" autocomplete="off" maxlength="180" placeholder="Nombre del producto"><output id="titleCount">0 / 100 caracteres</output></label>
         <div class="field-row">
           <label>Precio regular <input id="regular" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="A consultar"></label>
           <label>Precio promocional <input id="promo" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Opcional"></label>
         </div>
         <label>Categoría <select id="category"><option value="">Sin categoría</option></select></label>
         <label>Subcategoría <select id="subcategory"><option value="">Sin subcategoría</option></select></label>
-        <label>Disponibilidad <select id="available"><option value="true">Disponible</option><option value="false">Agotado</option></select></label>
-        <label class="switch-row"><input id="delivery" type="checkbox"><span>Mostrar Delivery en esta ficha</span></label>
+        <details class="detail-fields" open><summary>Detalles</summary>
+          <label>Código permanente <input id="code" autocomplete="off" placeholder="DW-SON-090"></label>
+          <label class="switch-row"><input id="delivery" type="checkbox"><span>Mostrar Delivery en esta ficha</span></label>
+        </details>
         <label class="description-label" for="description">Descripción <output id="count">0 / 4000 caracteres</output></label>
         <textarea id="description" rows="7" aria-describedby="count" placeholder="Escribe la información del producto"></textarea>
+        <label>Disponibilidad <select id="available"><option value="true">Disponible</option><option value="false">Agotado</option></select></label>
         <p id="message" role="status" aria-live="polite"></p>
       </form>
     </div>
