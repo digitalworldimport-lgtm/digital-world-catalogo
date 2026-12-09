@@ -49,4 +49,4 @@ jobs:
           name: o58-evidencias-${{ github.sha }}
           path: o58-evidence/
           if-no-files-found: warn
-          retention-days: 1
+          retention-days: 30
