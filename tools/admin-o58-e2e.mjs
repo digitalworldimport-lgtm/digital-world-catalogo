@@ -80,7 +80,7 @@ await page.locator("#loginPassword").fill("CertificacionLaboratorio2026!");await
 await check("21 Login sintético de prueba abre el panel",()=>page.locator("#panel").isVisible());
 await check("22 Navegación principal conserva cinco módulos",()=>page.locator("[data-admin-tab]").count().then(n=>n===5));
 await page.locator("#o58Workspace").waitFor({state:"visible",timeout:15000});
-await page.getByRole("button",{name:"Otros módulos administrativos"}).waitFor({state:"visible",timeout:15000});
+try{await page.getByRole("button",{name:"Otros módulos administrativos"}).waitFor({state:"visible",timeout:15000})}catch(e){const msg=(await page.locator("#o58Workspace").innerText()).slice(0,800);throw Error("Contenido O58 tras iniciar: "+msg+"; "+e.message)}
 await page.getByRole("button",{name:"Otros módulos administrativos"}).click();
 await page.locator("#o58Return").waitFor({state:"visible",timeout:5000});
 await check("23 Selector O58 permite volver a los módulos existentes",()=>page.locator("#o58Workspace").isHidden()&&page.locator("#o58Return").isVisible());
