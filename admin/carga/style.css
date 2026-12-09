@@ -35,3 +35,18 @@
 .preview-device{display:flex;gap:3px;padding:3px;border:1px solid #3c434c;border-radius:9px;background:#202329}.preview-device button{min-height:34px;padding:6px 10px;border:0;border-radius:6px;background:transparent;color:#b8c0ca;font-size:12px;font-weight:650;white-space:nowrap}.preview-device button[aria-pressed=true]{background:#315272;color:#fff}
 @media(min-width:701px){.preview-panel.preview-phone-mode .product-preview{width:min(390px,100%);height:min(760px,calc(100dvh - 162px));min-height:460px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,43%) minmax(0,57%);margin:0 auto}.preview-panel.preview-phone-mode .preview-gallery{padding:9px;min-height:0}.preview-panel.preview-phone-mode .viewer{height:100%;min-height:0;aspect-ratio:3/4}.preview-panel.preview-phone-mode .preview-info{height:100%;min-height:0;padding:12px 14px;overflow-y:auto}.preview-panel.preview-phone-mode .preview-info h3{font-size:21px}.preview-panel.preview-phone-mode .preview-description p{font-size:14px}}
 @media(max-width:700px){.preview-heading{flex-wrap:wrap}.preview-device{order:3;width:max-content}.live-indicator{margin-left:auto}.preview-device button{min-height:32px}.preview-panel.preview-phone-mode .product-preview{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(34dvh,42dvh) minmax(0,1fr)}}
+
+/* O58: keep the viewer frame at the catalog photo ratio (1080×1440); preserve form and controls. */
+.preview-panel .viewer{flex:0 1 auto;width:auto;max-width:100%;aspect-ratio:3/4;align-self:center}
+@media(min-width:701px){
+ .preview-panel:not(.preview-phone-mode) .viewer{height:min(62dvh,590px);max-height:calc(100% - 70px)}
+ .preview-panel.preview-phone-mode .product-preview{grid-template-rows:minmax(0,72%) minmax(0,28%)}
+ .preview-panel.preview-phone-mode .viewer{height:100%;max-height:calc(100% - 70px)}
+}
+@media(max-width:700px){
+ .preview-panel .product-preview{height:auto;min-height:0;max-height:none;grid-template-rows:auto auto}
+ .preview-panel .preview-gallery{min-height:0}
+ .preview-panel .viewer{flex:0 0 auto;width:100%;height:auto;max-width:100%;max-height:none;min-height:0}
+ .preview-panel .preview-info{height:auto;min-height:0;max-height:none;overflow:visible}
+ .preview-panel .preview-thumbnails{flex:0 0 auto}
+}
