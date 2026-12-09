@@ -15,6 +15,13 @@
  .viewer{width:auto;max-width:100%;height:100%;aspect-ratio:3/4;margin:auto}
 }
 
+/* O58 V3: campos alineados con la especificación aprobada. */
+.field-row{grid-template-columns:1fr}
+#deliveryCustomWrap[hidden]{display:none!important}
+#photos li button[aria-label^="Retirar"]{font-size:19px;line-height:1;padding:2px 7px}
+.description-label output{color:var(--muted);font-size:12px;font-weight:500}
+@media(min-width:701px){.workspace{grid-template-columns:clamp(300px,24vw,460px) minmax(0,1fr)}.editor-scroll{scrollbar-gutter:stable}.preview-panel{scrollbar-gutter:stable}}
+
 #form .detail-fields{border:1px solid var(--border,#d7dbe0);border-radius:10px;padding:10px 12px}
 #form .detail-fields summary{font-weight:700;cursor:pointer;margin-bottom:10px}
 #form .detail-fields[open]{display:grid;gap:12px}

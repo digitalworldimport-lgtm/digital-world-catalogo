@@ -1,7 +1,15 @@
 const $ = id => document.getElementById(id);
-const fields=['title','code','category','subcategory','regular','promo','available','delivery','description'];
+const fields=['title','code','category','subcategory','regular','promo','available','delivery','deliveryCustom','description'];
 const urls=new Map();
-let photos=[],index=0,id=null,saved=[],currentDescription='',busy=false,editing=false,categories=[],dirty=false;
+let photos=[],index=0,id=null,saved=[],currentDescription='',busy=false,editing=false,categories=[],dirty=false,deliveryGlobal=true;
+let localSaveTimer=null,localDbPromise=null;
+function localDb(){if(!localDbPromise)localDbPromise=new Promise((resolve,reject)=>{const request=indexedDB.open('dw-o58-local-drafts-v1',1);request.onupgradeneeded=()=>request.result.createObjectStore('drafts',{keyPath:'key'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});return localDbPromise;}
+async function localDraftPut(key,value){const db=await localDb();return new Promise((resolve,reject)=>{const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').put({key,...value});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});}
+async function localDraftGet(key){const db=await localDb();return new Promise((resolve,reject)=>{const req=db.transaction('drafts').objectStore('drafts').get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});}
+async function localDraftDelete(key){const db=await localDb();return new Promise((resolve,reject)=>{const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});}
+function localDraftKey(){return editing?'edit:'+id:id?'draft:'+id:'new';}
+function scheduleLocalDraft(){if(!dirty)return;clearTimeout(localSaveTimer);localSaveTimer=setTimeout(()=>{const values=Object.fromEntries(fields.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));void localDraftPut(localDraftKey(),{values,photos:photos.map(p=>({path:p.path||null,key:p.key,name:p.name||'',blob:p.blob||null})),savedAt:new Date().toISOString()}).then(()=>message('Borrador local guardado.')).catch(()=>message('No se pudo guardar el borrador local.',true));},350);}
+async function restoreLocalDraft(key){try{const local=await localDraftGet(key);if(!local)return false;for(const k of fields){if($(k).type==='checkbox')$(k).checked=!!local.values?.[k];else if(local.values?.[k]!==undefined)$(k).value=local.values[k]}subcategories();photos=(local.photos||[]).map(p=>({...p}));index=0;dirty=true;render();message('Borrador local recuperado. Revisa la ficha y guarda o continúa.');return true}catch{return false}}
 function photoUrl(photo){
  if(photo.path)return photo.path.startsWith('api/o58-media/')?'/api/admin/o58-load?media='+photo.path.split('/').at(-1):'/'+photo.path;
  if(!urls.has(photo.key))urls.set(photo.key,URL.createObjectURL(photo.blob));
@@ -25,7 +33,7 @@ function message(text,error=false){$('message').textContent=text;$('message').cl
 function button(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;return b;}
 function rotate(from,to){
   if(from===to||!photos[from]||to<0||to>=photos.length)return;
-  photos.splice(to,0,photos.splice(from,1)[0]);index=0;render();
+  photos.splice(to,0,photos.splice(from,1)[0]);index=0;dirty=true;render();scheduleLocalDraft();
 }
 async function convert(file){
   const bmp = await createImageBitmap(file);
@@ -49,7 +57,7 @@ async function convert(file){
 }
 async function upload(files,position){
   if(!files.length||busy)return;
-  busy=true;render();
+  const before=photos.map(p=>p.key||p.path).join('|');busy=true;render();
   const failures=[];
   try{
     for(const file of files){
@@ -63,17 +71,16 @@ async function upload(files,position){
       }catch{failures.push(file.name);}
     }
     index=0;
-    message(failures.length?'Fotos conservadas. No se pudo incorporar: '+failures.join(', '):'Fotos verificadas. Guarda para conservar los cambios.',!!failures.length);
-  }finally{busy=false;render();}
+    message(failures.length?'Fotos conservadas. No se pudo incorporar: '+failures.join(', '):'Fotos verificadas. Guarda para conservar los cambios.',!!failures.length);if(before!==photos.map(p=>p.key||p.path).join('|'))dirty=true;
+  }finally{busy=false;render();scheduleLocalDraft();}
 }
 $('upload').onchange=()=>{const files=[...$('upload').files];$('upload').value='';void upload(files);};
 function render(){
   const desc=$('description').value;
-  $('count').textContent=desc.length+' / 4000 caracteres';$('titleCount').textContent=$('title').value.length+' / 100 caracteres';$('titleCount').className=$('title').value.length>100?'error':'';
-  $('count').className=desc.length>4000?'error':'';
+  $('count').textContent=desc.length+' caracteres';$('titleCount').textContent=$('title').value.length+' / 100 caracteres';$('titleCount').className=$('title').value.length>100?'error':'';
   $('draft').disabled=$('publish').disabled=$('upload').disabled=busy;
   $('editorTitle').textContent=editing?'Editar producto':'Crear producto';
-  $('publish').textContent=editing?'Actualizar en laboratorio':'Publicar en laboratorio';
+  $('publish').textContent=editing?'Actualizar':'Publicar';
   $('pvTitle').textContent=$('title').value||'Título del producto';
   $('pvCode').textContent=$('code').value?'Código: '+$('code').value:'Código permanente';
   $('pvCategory').textContent=$('category').selectedOptions[0]?.textContent||'Categoría';
@@ -93,7 +100,10 @@ function render(){
     savings.textContent=regularValue>promoValue?'Ahorras $'+(regularValue-promoValue).toFixed(2)+' · '+Math.round((regularValue-promoValue)/regularValue*100)+'%':'';
     price.append(caption,old,current,savings);
   }else price.textContent='$'+regular;
-  const delivery=$('pvDelivery');delivery.hidden=!($('delivery').checked&&$('deliveryGlobal').checked);
+  const delivery=$('pvDelivery'),deliveryMode=$('delivery').value,custom=$('deliveryCustom').value.trim();
+  delivery.hidden=!deliveryGlobal||deliveryMode==='none';
+  delivery.textContent=deliveryMode==='available'?'🚚 Delivery · Disponible':deliveryMode==='custom'?'🚚 Delivery · '+(custom||'Personalizado'):'🚚 Delivery · A consultar';
+  $('deliveryCustomWrap').hidden=deliveryMode!=='custom';
   $('pvDesc').textContent=desc||'La descripción aparecerá aquí.';
   $('pvDesc').classList.toggle('description-placeholder',!desc);
   $('photoCount').textContent=photos.length+' / 10';
@@ -127,46 +137,39 @@ function render(){
     const up=button('↑',()=>rotate(i,i-1)),down=button('↓',()=>rotate(i,i+1));
     up.setAttribute('aria-label','Subir foto '+(i+1));down.setAttribute('aria-label','Bajar foto '+(i+1));
     up.disabled=busy||i===0;down.disabled=busy||i===photos.length-1;replace.disabled=busy;
-    const remove=button('Quitar',()=>{photos.splice(i,1);index=0;render();});remove.disabled=busy;
+    const remove=button('×',()=>{photos.splice(i,1);index=0;dirty=true;render();scheduleLocalDraft();});remove.setAttribute('aria-label','Retirar foto '+(i+1));remove.disabled=busy;
     li.append(img,name,up,down,replace,remove);$('photos').append(li);
   });
 }
 async function refresh(){
  const [data,prices,legacy]=await Promise.all([request('/api/admin/o58-load'),request('/api/admin/prices'),request('/api/admin/products')]);
  categories=data.categories;
- $('deliveryGlobal').checked=data.deliveryGlobal;
+ deliveryGlobal=data.deliveryGlobal;
  const currentCategory=$('category').value;
  $('category').replaceChildren(option('','Sin categoría'),...categories.filter(c=>!c.parent_id).map(c=>option(c.category_id,c.label)));
  $('category').value=currentCategory;subcategories();
  const priceById=new Map(prices.products.map(p=>[p.product_id,p]));
  const cents=v=>v===null||v===undefined?'':String(v/100);
- saved=data.drafts.map(p=>({...p,id:p.draftId,state:'Borrador',regular:cents(p.regular),promo:cents(p.promo),available:String(p.available)}));
+ saved=data.drafts.map(p=>({...p,id:p.draftId,state:'Borrador',regular:cents(p.regular),promo:cents(p.promo),available:String(p.available),deliveryMode:p.deliveryMode||(p.delivery?'ask':'none'),deliveryCustom:p.deliveryText||''}));
  for(const p of legacy.products.filter(p=>p.record_type==='product')){
   const price=priceById.get(p.product_id);
   const paths=[...new Set([p.image_path,...(p.images||[])].filter(Boolean))];
-  saved.push({id:p.product_id,edit:true,state:'Existente',code:p.product_id,title:p.name,description:p.description||'',category:p.category_id||'',subcategory:p.subcategory_id||'',photos:paths.map(path=>({path})),regular:cents(price?.regular_cents),promo:price?.promo_active===1?cents(price.promo_cents):'',available:String(price ? price.active===1 : p.active!==false),delivery:!!p.delivery_text});
- }
- $('records').replaceChildren(option('','Selecciona una ficha'),...saved.map(p=>option(p.id,(p.title||'Sin título')+' · '+p.state)));
- $('records').value=id??'';
- $('published').replaceChildren();
- for(const p of saved.filter(x=>x.state==='Existente'&&!x.description)){
-  const li=document.createElement('li');
-  li.append(button(p.title,()=>open(p.id)),document.createTextNode(' · Pendiente de descripción'));
-  $('published').append(li);
+  const deliveryText=p.delivery_text||p.delivery||'';
+  saved.push({id:p.product_id,edit:true,state:'Existente',code:p.product_id,title:p.name,description:p.description||'',category:p.category_id||'',subcategory:p.subcategory_id||'',photos:paths.map(path=>({path})),regular:cents(price?.regular_cents),promo:price?.promo_active===1?cents(price.promo_cents):'',available:String(price ? price.active===1 : p.active!==false),deliveryMode:deliveryText==='A consultar'?'ask':deliveryText==='Disponible'?'available':deliveryText?'custom':'none',deliveryCustom:deliveryText&&!['A consultar','Disponible'].includes(deliveryText)?deliveryText:''});
  }
 }
 function open(recordId){
  if(busy)return;
  const p=saved.find(r=>r.id===recordId);
  id=p?.id??null;editing=!!p?.edit;clearUrls();photos=p?.photos?.map(x=>({...x,key:x.path??x.key}))??[];index=0;
- $('form').reset();$('available').value='true';$('code').readOnly=editing;
+ $('form').reset();$('available').value='true';$('delivery').value='none';$('code').readOnly=editing;
  if(p)for(const k of fields){
   if($(k).type==='checkbox')$(k).checked=!!p[k];
   else $(k).value=p[k]??'';
   if(k==='category')subcategories();
  }
  if(!p)subcategories();
- currentDescription=p?.description??'';$('records').value=id??'';message('');render();
+ currentDescription=p?.description??'';dirty=false;message('');render();
 }
 async function toPhoto(photo){
  if(photo.path)return {path:photo.path};
@@ -179,28 +182,30 @@ async function save(action){
  if(busy)return;
  const p=Object.fromEntries(fields.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));
  p.title=p.title.trim();
- if(!editing&&p.title.length>100)return message('El título nuevo admite hasta 100 caracteres.',true);
- if(p.description.length>4000&&p.description!==currentDescription)return message('Acorta la descripción '+(p.description.length-4000)+' caracteres.',true);
+ if(p.title.length>100&&(!editing||p.title!==saved.find(r=>r.id===id)?.title))return message('El título admite hasta 100 caracteres.',true);
+ if(p.delivery==='custom'&&!p.deliveryCustom.trim())return message('Indica las condiciones de delivery personalizado.',true);
+ if(p.promo&&(!p.regular||Number(p.promo)>=Number(p.regular)))return message('El precio promocional debe ser menor que el regular.',true);
  if(action==='publish'&&(!p.title||!photos.length))return message('Para publicar necesitas título y foto.',true);
  if(!$('regular').checkValidity()||!$('promo').checkValidity())return message('Revisa los precios.',true);
- const previous=saved.find(r=>r.id===id);
+ const previous=saved.find(r=>r.id===id),wasEditing=editing,localKeyBefore=localDraftKey();
  const draftId=previous?.draftId??(id&&!editing?id:crypto.randomUUID());
  busy=true;render();
  try{
-  const payload={...p,action,draftId,edit:editing,available:p.available==='true',regular:p.regular?Math.round(Number(p.regular)*100):null,promo:p.promo?Math.round(Number(p.promo)*100):null,photos:await Promise.all(photos.map(toPhoto))};
+  const payload={...p,action,draftId,edit:editing,available:p.available==='true',deliveryMode:p.delivery,deliveryText:p.delivery==='custom'?p.deliveryCustom.trim():'',regular:p.regular?Math.round(Number(p.regular)*100):null,promo:p.promo?Math.round(Number(p.promo)*100):null,photos:await Promise.all(photos.map(toPhoto))};
   const send=()=>request('/api/admin/o58-load',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   let result;
   try{result=await send();}catch(e){if(!e.duplicate||!confirm(e.message))throw e;payload.confirmDuplicate=true;result=await send();}
   id=action==='draft'?draftId:result.product_id;
   await refresh();
-  dirty=false;busy=false;open(id);
-  message(action==='draft'?'Borrador guardado.':'Ficha publicada en laboratorio.');
+  dirty=false;busy=false;clearTimeout(localSaveTimer);await localDraftDelete(localKeyBefore).catch(()=>{});
+  if(action==='publish'&&!wasEditing)open(null);else open(id);
+  message(action==='draft'?'Borrador guardado.':wasEditing?'Ficha actualizada en laboratorio.':'Ficha publicada en laboratorio.');
   if(new URLSearchParams(location.search).has('return'))location.href='/admin/';
  }catch(e){message(e.message,true);}
  finally{busy=false;render();}
 }
-$('form').oninput=()=>{dirty=true;render()};$('form').onchange=()=>{dirty=true;render()};$('form').onsubmit=e=>e.preventDefault();
-$('records').onchange=()=>open($('records').value);$('new').onclick=()=>open(null);
+$('form').oninput=()=>{dirty=true;render();scheduleLocalDraft()};$('form').onchange=()=>{dirty=true;render();scheduleLocalDraft()};$('form').onsubmit=e=>e.preventDefault();
+$('delivery').onchange=()=>{dirty=true;render();scheduleLocalDraft()};$('deliveryCustom').oninput=()=>{dirty=true;render();scheduleLocalDraft()};
 $('previewToggle').onclick=()=>{
  const openPreview=!$('workspace').classList.contains('preview-open');
  $('workspace').classList.toggle('preview-open',openPreview);
@@ -213,10 +218,4 @@ $('backToEditor').onclick=()=>{
  $('previewToggle').textContent='Ver vista previa';
 };
 $('draft').onclick=()=>void save('draft');$('publish').onclick=()=>void save('publish');
-$('deliveryGlobal').onchange=async()=>{
- const f=$('deliveryGlobal'),value=f.checked;f.disabled=true;
- try{await request('/api/admin/o58-load',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({deliveryGlobal:value})});}
- catch(e){f.checked=!value;message(e.message,true);}
- finally{f.disabled=false;render();}
-};
-try{await refresh();render();const params=new URLSearchParams(location.search),target=params.get('id');if(target)open(target);else{const cat=params.get('category'),sub=params.get('subcategory');if(cat){$('category').value=cat;subcategories();if(sub)$('subcategory').value=sub;render();}}}catch(e){message(e.message,true);$('form').querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=true);}const exitDialog=$('exitDialog');$('closeEditor').onclick=()=>{if(!dirty){location.href='/admin/';return}exitDialog.showModal()};$('exitContinue').onclick=()=>exitDialog.close();$('exitDiscard').onclick=()=>{dirty=false;location.href='/admin/'};$('exitSave').onclick=()=>{exitDialog.close();$('draft').click()};
+try{await refresh();render();const params=new URLSearchParams(location.search),target=params.get('id');if(target){open(target);await restoreLocalDraft(localDraftKey())}else{const cat=params.get('category'),sub=params.get('subcategory');if(cat){$('category').value=cat;subcategories();if(sub)$('subcategory').value=sub;render();}await restoreLocalDraft('new')}}catch(e){message(e.message,true);$('form').querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=true);}const exitDialog=$('exitDialog');$('closeEditor').onclick=()=>{if(!dirty){location.href='/admin/';return}exitDialog.showModal()};$('exitContinue').onclick=()=>exitDialog.close();$('exitDiscard').onclick=()=>{dirty=false;void localDraftDelete(localDraftKey());location.href='/admin/'};$('exitSave').onclick=()=>{exitDialog.close();$('draft').click()};

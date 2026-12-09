@@ -5,23 +5,33 @@
   "files": [
     {
       "path": "admin/carga/app.js",
-      "bytes": 13632,
-      "sha256": "6a7eaadfd3ce70b85759581a045ceb732d02fd99fcb0f244e1daf21f61d7fffc"
+      "bytes": 17443,
+      "sha256": "18dcd7831043439bbdccfbf27053aa122e837cfd1ce4ed60f8c68ebefd46311f"
     },
     {
       "path": "admin/carga/index.html",
-      "bytes": 5902,
-      "sha256": "a72abd63583f50731c06f823cdc991766b32d3e31a4f11dc1ad2963b00836bee"
+      "bytes": 6357,
+      "sha256": "75a8ebe94af2a9151495b77e5c94da6442a28483281c478f883e41656e0a5fc9"
     },
     {
       "path": "admin/carga/style.css",
-      "bytes": 12618,
-      "sha256": "0f7bd384206f0a80104b274aae0a6db4722853c46b11a734c17c308cd57aa5e3"
+      "bytes": 13821,
+      "sha256": "c48ffe6b15e1f59f2c26a624613b77983d61935a3edd9bbf21656df4a1eac808"
     },
     {
       "path": "admin/index.html",
-      "bytes": 12300,
-      "sha256": "a896e005aa263b8808ede4886dbf649014ea99425d07b5b945a8b1ff9ed8d99e"
+      "bytes": 12452,
+      "sha256": "6e89f8e128dff3e3dc6e5e2ae5047f2ea929db22aa3dfdc69372a870e40b5c0f"
+    },
+    {
+      "path": "admin/o58-workspace.css",
+      "bytes": 8935,
+      "sha256": "8b35184b10373d8b4b0a17934bd5bebe64284745b3166bd86753a137ba14d551"
+    },
+    {
+      "path": "admin/o58-workspace.js",
+      "bytes": 15714,
+      "sha256": "af63d36e95bcf83ebe29f407c9e19b2c121decd1b3ed2cd6c51c60506ecabc38"
     },
     {
       "path": "admin/panel.css",
@@ -2060,8 +2070,8 @@
     },
     {
       "path": "functions/api/admin/o58-load.js",
-      "bytes": 9874,
-      "sha256": "939ec61e3ae125de2d27cf63ad016b8aef114c91b1fcade95819d83457699867"
+      "bytes": 10390,
+      "sha256": "3d4114b86eac44ecf17a475580e033efc486248469db62536b44856c50dda4c1"
     },
     {
       "path": "functions/api/admin/prices.js",
@@ -2075,8 +2085,8 @@
     },
     {
       "path": "functions/api/admin/products.js",
-      "bytes": 11110,
-      "sha256": "33134f959a389b5ce90c8a6590c3454972b5fa33b266f3d47f21df55446d0506"
+      "bytes": 13942,
+      "sha256": "30ece88c8407641db666ab8f558b8a9e15a871365602f78d4431a348a739531e"
     },
     {
       "path": "functions/api/admin/settings.js",

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111318">
 <title>Módulo de carga · Digital World Import</title>
-<link rel="stylesheet" href="style.css?v=o58-three-panels-2">
+<link rel="stylesheet" href="style.css?v=o58-three-panels-3">
 </head>
 <body>
 <header class="topbar">
@@ -19,9 +19,6 @@
         <div><p class="eyebrow">CATÁLOGO</p><h1 id="editorTitle">Crear producto</h1></div>
         <button id="draft" class="quiet-button" type="button">Guardar borrador</button><button id="closeEditor" class="quiet-button" type="button" aria-label="Cerrar editor">×</button>
       </div>
-      <label class="record-picker">Abrir una ficha
-        <select id="records"><option value="">Selecciona una ficha</option></select>
-      </label>
       <button id="previewToggle" class="preview-toggle" type="button" aria-expanded="false" aria-controls="previewPanel">Ver vista previa</button>
       <form id="form">
         <fieldset class="photo-fieldset">
@@ -31,7 +28,7 @@
           <ol id="photos" aria-label="Fotos del producto en orden"></ol>
           <p class="field-hint">La primera foto será la portada. Arrastra las miniaturas para cambiar el orden.</p>
         </fieldset>
-        <label>Título <input id="title" autocomplete="off" maxlength="180" placeholder="Nombre del producto"><output id="titleCount">0 / 100 caracteres</output></label>
+        <label>Título <input id="title" autocomplete="off" maxlength="100" placeholder="Nombre del producto"><output id="titleCount">0 / 100 caracteres</output></label>
         <div class="field-row">
           <label>Precio regular <input id="regular" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="A consultar"></label>
           <label>Precio promocional <input id="promo" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Opcional"></label>
@@ -40,18 +37,16 @@
         <label>Subcategoría <select id="subcategory"><option value="">Sin subcategoría</option></select></label>
         <details class="detail-fields" open><summary>Detalles</summary>
           <label>Código permanente <input id="code" autocomplete="off" placeholder="DW-SON-090"></label>
-          <label class="switch-row"><input id="delivery" type="checkbox"><span>Mostrar Delivery en esta ficha</span></label>
+          <label>Delivery de este producto <select id="delivery"><option value="none">No mostrar</option><option value="ask">A consultar</option><option value="available">Disponible</option><option value="custom">Personalizado</option></select></label>
+          <label id="deliveryCustomWrap" hidden>Condiciones de delivery <input id="deliveryCustom" maxlength="120" placeholder="Costo, zona o condición"></label>
         </details>
-        <label class="description-label" for="description">Descripción <output id="count">0 / 4000 caracteres</output></label>
+        <label class="description-label" for="description">Descripción <output id="count">0 caracteres</output></label>
         <textarea id="description" rows="7" aria-describedby="count" placeholder="Escribe la información del producto"></textarea>
         <label>Disponibilidad <select id="available"><option value="true">Disponible</option><option value="false">Agotado</option></select></label>
         <p id="message" role="status" aria-live="polite"></p>
       </form>
     </div>
-    <div class="editor-footer">
-      <label class="global-delivery"><input id="deliveryGlobal" type="checkbox"><span>Delivery general</span></label>
-      <button id="publish" class="primary-button" type="button">Publicar en laboratorio</button>
-    </div>
+    <div class="editor-footer"><button id="publish" class="primary-button" type="button">Publicar</button></div>
   </aside>
 
   <section id="previewPanel" class="preview-panel" aria-label="Vista previa de la ficha">
@@ -82,10 +77,9 @@
         <small id="previewPosition" class="preview-position">Nuevo producto</small>
       </div>
     </article>
-    <section class="pending-products"><h2>Fichas sin descripción</h2><ul id="published"></ul></section>
   </section>
 </main>
 <dialog id="exitDialog" class="exit-dialog"><p>Hay cambios sin guardar.</p><div><button id="exitSave" type="button">Guardar borrador</button><button id="exitDiscard" type="button">Descartar cambios</button><button id="exitContinue" type="button">Seguir editando</button></div></dialog>
-<script type="module" src="app.js?v=o58-three-panels-2"></script>
+<script type="module" src="app.js?v=o58-three-panels-3"></script>
 </body>
 </html>
