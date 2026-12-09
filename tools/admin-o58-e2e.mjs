@@ -27,9 +27,21 @@ await check("15 API real: precios responde 401 sin cookie",()=>pr.status===401);
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
 await mkdir(out,{recursive:true});
 const live=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
+const browserErrors=[],resourceLog=[];
+live.on("pageerror",error=>browserErrors.push("pageerror: "+error.message));
+live.on("console",message=>{if(message.type()==="error")browserErrors.push("console: "+message.text())});
+live.on("response",response=>{if(new URL(response.url()).pathname.startsWith("/admin/"))resourceLog.push({url:response.url(),status:response.status(),type:response.headers()["content-type"]||""})});
+live.on("requestfailed",request=>resourceLog.push({url:request.url(),failure:request.failure()?.errorText||"failed"}));
 await live.goto(new URL("admin/",preview).href,{waitUntil:"domcontentloaded",timeout:30000});
-await check("16 Chrome headless operativo muestra el login real",async()=>{await live.locator("#login").waitFor({state:"visible",timeout:20000});return live.locator("#login").isVisible()});
-await live.screenshot({path:out+"/01-acceso-real.png",fullPage:true});
+let loginVisible=false;
+try{await live.locator("#login").waitFor({state:"visible",timeout:20000});loginVisible=await live.locator("#login").isVisible()}catch{}
+await check("16 Chrome headless operativo muestra el login real",()=>loginVisible);
+if(loginVisible)await live.screenshot({path:out+"/01-acceso-real.png",fullPage:true});
+else{
+ let diagnostic="no se pudo leer DOM";
+ try{diagnostic=await Promise.race([live.evaluate(()=>JSON.stringify({ready:document.readyState,title:document.title,body:document.body?.innerText?.slice(0,1200),loginHidden:document.querySelector("#login")?.hidden,accessHidden:document.querySelector("#accessViews")?.hidden,scripts:[...document.scripts].map(s=>s.src)})),sleep(5000).then(()=>"DOM execute timeout")])}catch(e){diagnostic="DOM error "+e.message}
+ console.error("ADMIN_BROWSER_DIAGNOSTIC "+JSON.stringify({diagnostic,browserErrors,resourceLog}));
+}
 
 let mode="fault",writes=[];
 const root={category_id:"cat-sonido",parent_id:null,label:"Sonido para carros",sort_order:1,active:1};
