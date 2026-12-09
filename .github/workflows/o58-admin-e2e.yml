@@ -1,0 +1,52 @@
+name: O58 Admin E2E Lab
+on:
+  push:
+    branches: [catalogo-v2-laboratorio]
+    paths: [".github/workflows/o58-admin-e2e.yml", "tools/admin-o58-e2e.mjs", "release-integrity-o53.json", "admin/**", "functions/api/admin/**", "products.js"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  checks: read
+  actions: read
+jobs:
+  admin-e2e:
+    if: github.ref == 'refs/heads/catalogo-v2-laboratorio'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout del SHA candidato
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Confirmar navegador preinstalado
+        run: |
+          google-chrome --version
+          chromedriver --version
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Ejecutar regresiones y compilación
+        run: |
+          npm ci
+          npm test
+          npm run create:integrity
+          git diff --exit-code -- release-integrity-o53.json
+          npm run verify:release
+          npm run build
+      - name: Instalar Playwright Core sin descargar navegador
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.65.2
+      - name: Probar preview del SHA exacto en navegador
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CHROME_BIN: /usr/bin/google-chrome
+          O58_EVIDENCE_DIR: o58-evidence
+        run: node tools/admin-o58-e2e.mjs
+      - name: Guardar evidencia por 1 día
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: o58-evidencias-${{ github.sha }}
+          path: o58-evidence/
+          if-no-files-found: warn
+          retention-days: 1
