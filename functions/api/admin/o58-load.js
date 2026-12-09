@@ -42,7 +42,7 @@ export async function onRequestPost({request,env}){
  const parsed=await parseJson(request,7500000);
  if(parsed.error)return reject(parsed.error,parsed.status);
  const p=parsed.value,db=env.CATALOG_DB;
- if(!p||!pattern.test(p.draftId||"")||!["draft","publish"].includes(p.action)||typeof p.description!=="string"||!Array.isArray(p.photos)||p.photos.length>12)return reject("Revisa los datos de la ficha.");
+ if(!p||!pattern.test(p.draftId||"")||!["draft","publish"].includes(p.action)||typeof p.description!=="string"||!Array.isArray(p.photos)||p.photos.length>10)return reject("Revisa los datos de la ficha.");
  const title=typeof p.title==="string"?p.title.trim():"";
  if(title.length>180)return reject("El título supera 180 caracteres.");
  if(p.action==="publish"&&!p.edit&&!p.code){
