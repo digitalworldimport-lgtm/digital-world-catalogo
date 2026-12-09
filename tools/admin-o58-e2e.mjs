@@ -24,6 +24,17 @@ const ar=await fetch(new URL("api/admin/auth",preview),{signal:AbortSignal.timeo
 await check("14 API real: cuenta configurada y sin sesión",()=>ar.status===200&&ad.configured===true&&ad.authenticated===false);
 const pr=await fetch(new URL("api/admin/prices",preview),{signal:AbortSignal.timeout(20000)});
 await check("15 API real: precios responde 401 sin cookie",async()=>{assert(pr.status===401,"HTTP "+pr.status+" "+(await pr.text()).slice(0,300));return true});
+const [publicContentResponse,publicPricesResponse]=await Promise.all([
+ fetch(new URL("api/catalog-content",preview),{signal:AbortSignal.timeout(20000)}),
+ fetch(new URL("api/catalog-prices",preview),{signal:AbortSignal.timeout(20000)})
+]);
+const [publicContent,publicPrices]=await Promise.all([publicContentResponse.json(),publicPricesResponse.json()]);
+await check("16 API públicas omiten el registro O58 sintético inactivo",()=>{
+ assert(publicContentResponse.ok&&publicPricesResponse.ok,"API pública no disponible");
+ assert(!publicContent.products.some(row=>row.id==="DW-SON-320404"),"El contenido público expone DW-SON-320404");
+ assert(!publicPrices.products.some(row=>row.product_id==="DW-SON-320404"),"Los precios públicos exponen DW-SON-320404");
+ return true
+});
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
 await mkdir(out,{recursive:true});
 const live=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
