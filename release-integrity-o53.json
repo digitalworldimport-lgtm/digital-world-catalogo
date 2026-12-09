@@ -26,7 +26,7 @@
     {
       "path": "admin/index.html",
       "bytes": 12520,
-      "sha256": "feef85d5a84175372ad930f0f78c0981d4040a62a7af72ffa63efaf7420b816c"
+      "sha256": "13d04c6a3958965cc27745f1104305f2403640f68107c1012ef78885eff15ae9"
     },
     {
       "path": "admin/o58-workspace.css",
@@ -45,8 +45,8 @@
     },
     {
       "path": "admin/panel.js",
-      "bytes": 27103,
-      "sha256": "db4cfdb23c3f613b5e8804d8636fd5a0f437cef2fbc86a816fa7830b5611d14e"
+      "bytes": 27528,
+      "sha256": "a757b43f9c495ad39137a89ad127ddfc877b7d8332b5eb68e7cc2d8d0acd13ba"
     },
     {
       "path": "app.js",
@@ -2321,7 +2321,7 @@
     {
       "path": "test/order44-admin.test.mjs",
       "bytes": 8045,
-      "sha256": "0a15fd747159fabfad764548d8c764e515ebb5492f9652b061ace46d09fca093"
+      "sha256": "17f1fa65d0f3c1cb46a2b874da13b5b916f5f06ef579f9ab25e4c63eb79fdd2e"
     },
     {
       "path": "test/order47-auth.test.mjs",
@@ -2360,8 +2360,8 @@
     },
     {
       "path": "test/order58-admin-auth-redirect.test.mjs",
-      "bytes": 1636,
-      "sha256": "b6f862ab24d0d69d940dfe9fa63577ca41a4a9537c31db8830de1fe2487f01ec"
+      "bytes": 2348,
+      "sha256": "e3abdcc0f2cf532fff0643ca33b33452c3b880c8e5ae4a9d3f2cac0de23d4344"
     },
     {
       "path": "test/order58-three-panels.test.mjs",

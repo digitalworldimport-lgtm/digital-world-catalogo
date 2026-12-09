@@ -29,3 +29,12 @@ test("el editor redirige solo al detectar 401 y el panel reanuda el retorno desp
  assert.match(panel,/function redirectEditorAfterLogin\([\s\S]*DWAdminReturnToEditor/);
  assert.match(panel,/if\(redirectEditorAfterLogin\(\)\)return/);
 });
+
+test("el acceso principal muestra login antes de consultar estado y limita la espera del servidor",async()=>{
+ const panel=await readFile(new URL("../admin/panel.js",import.meta.url),"utf8");
+ const refresh=panel.slice(panel.indexOf("async function refreshAdminAuth()"),panel.indexOf('$("login").onsubmit'));
+ assert.match(panel,/async function adminJson\([\s\S]*?setTimeout\(\(\)=>controller\.abort\(\),timeoutMs\)/);
+ const loginShown=refresh.indexOf('showAccessMode("login")'),requestStarted=refresh.indexOf('adminJson("/api/admin/auth"');
+ assert.ok(loginShown>=0&&requestStarted>loginShown);
+ assert.match(refresh,/catch\(e\)\{[\s\S]*?showAccessMode\("login"\)[\s\S]*?El formulario sigue disponible/);
+});

@@ -3,7 +3,8 @@ const $=id=>document.getElementById(id);let actor="",rows=[],generation=0;
 const photos=new Map(CATALOG.products.map(p=>[p.id,p.image]));
 const names=new Map(CATALOG.products.map(p=>[p.id,p.name]));
 const fields=[["regular_cents","Precio regular USD"],["promo_cents","Promoción USD"],["wholesale_cents","Mayorista USD"],["wholesale_min_qty","Cantidad mínima"]];
-async function api(method,body,path="/api/admin/prices"){const r=await fetch(path,{method,credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||"Error de conexión");return d}
+async function adminJson(path,options={},timeoutMs=15000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);try{const r=await fetch(path,{...options,signal:controller.signal}),d=await r.json();return{r,d}}catch(error){if(error?.name==="AbortError")throw Error("Tiempo de espera agotado al consultar el servidor.");throw error}finally{clearTimeout(timer)}}
+async function api(method,body,path="/api/admin/prices"){const{r,d}=await adminJson(path,{method,credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Error(d.error||"Error de conexión");return d}
 function notifyCatalogPricesChanged(productId,active){try{const channel=new BroadcastChannel("dw-catalog-prices-v1");channel.postMessage({type:"prices-updated",productId,active});channel.close()}catch{}}
 function auditPayload(){const reason=$("changeReason").value.trim();if(actor.length<2)throw Error("Indica quién realiza el cambio.");if(reason.length<3||reason.length>250)throw Error("Indica el motivo (3–250 caracteres).");return{actor,reason}}
 function priceAuditPayload(before,after){const manual=$("changeReason").value.trim();if(actor.length<2)throw Error("Indica qui\u00e9n realiza el cambio.");if(manual.length>=3&&manual.length<=250)return{actor,reason:manual};const changed=fields.filter(([key])=>Object.hasOwn(after,key)&&before[key]!==after[key]).map(([,label])=>label);if(Object.hasOwn(after,"promo_active")&&before.promo_active!==after.promo_active)changed.push("promoci\u00f3n");if(Object.hasOwn(after,"active")&&before.active!==after.active)changed.push("disponibilidad "+(after.active===1?"Disponible":"No disponible"));return{actor,reason:("Cambio autom\u00e1tico en panel: "+(changed.join(", ")||"actualizaci\u00f3n comercial")+" ("+(after.product_id||before.product_id||"producto")+").").slice(0,250)}}
@@ -43,13 +44,14 @@ function redirectEditorAfterLogin(){
  return true;
 }
 async function refreshAdminAuth(){
+ $("accessViews").hidden=false;$("panel").hidden=true;showAccessMode("login");
  $("status").textContent="Verificando estado del acceso…";
  try{
-  const r=await fetch("/api/admin/auth",{credentials:"same-origin",cache:"no-store"}),d=await r.json();
+  const{r,d}=await adminJson("/api/admin/auth",{credentials:"same-origin",cache:"no-store"});
   if(!r.ok)throw Error(d.error||"No se pudo consultar la configuración.");
   if(d.authenticated){if(redirectEditorAfterLogin())return;await openAdmin(d.username);return}
   $("accessViews").hidden=false;$("panel").hidden=true;showAccessMode(d.configured?"login":d.setup_available?"setup":"setupDisabled");$("status").textContent=d.configured?"Ingresa con tu usuario y contraseña.":d.setup_available?"El acceso del propietario aún no está configurado.":"Alta inicial cerrada. El propietario debe habilitarla mediante el procedimiento seguro."
- }catch(e){$("accessViews").hidden=false;$("panel").hidden=true;["login","setup","setupDisabled","recovery","setupComplete","recoveryComplete"].forEach(id=>$(id).hidden=true);$("status").textContent=e.message+" No se habilitó el panel."}
+ }catch(e){$("accessViews").hidden=false;$("panel").hidden=true;showAccessMode("login");$("status").textContent=e.message+" El formulario sigue disponible; el servidor validará el acceso antes de abrir el panel."}
 }
 $("login").onsubmit=async e=>{
  e.preventDefault();const username=$("loginUsername").value.trim(),password=$("loginPassword").value;$("loginPassword").value="";$("status").textContent="Verificando acceso…";
