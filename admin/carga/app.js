@@ -69,7 +69,7 @@ async function upload(files,position){
 $('upload').onchange=()=>{const files=[...$('upload').files];$('upload').value='';void upload(files);};
 function render(){
   const desc=$('description').value;
-  $('count').textContent=desc.length+' / 4000 caracteres';
+  $('count').textContent=desc.length+' / 4000 caracteres';$('titleCount').textContent=$('title').value.length+' / 100 caracteres';$('titleCount').className=$('title').value.length>100?'error':'';
   $('count').className=desc.length>4000?'error':'';
   $('draft').disabled=$('publish').disabled=$('upload').disabled=busy;
   $('editorTitle').textContent=editing?'Editar producto':'Crear producto';
@@ -179,6 +179,7 @@ async function save(action){
  if(busy)return;
  const p=Object.fromEntries(fields.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));
  p.title=p.title.trim();
+ if(!editing&&p.title.length>100)return message('El título nuevo admite hasta 100 caracteres.',true);
  if(p.description.length>4000&&p.description!==currentDescription)return message('Acorta la descripción '+(p.description.length-4000)+' caracteres.',true);
  if(action==='publish'&&(!p.title||!photos.length))return message('Para publicar necesitas título y foto.',true);
  if(!$('regular').checkValidity()||!$('promo').checkValidity())return message('Revisa los precios.',true);
