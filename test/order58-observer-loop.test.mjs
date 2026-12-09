@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const source=await readFile(new URL("../admin/o58-workspace.js",import.meta.url),"utf8");
 test("O58 observes solo hidden del panel y no re-observa sus escrituras",()=>{
- assert.match(source,/const panel=\$\("panel"\);if\(panel\)new MutationObserver/);
+ assert.match(source,/const panel=\$\("#panel"\);if\(panel\)new MutationObserver/);
  assert.match(source,/\.observe\(panel,\{attributes:true,attributeFilter:\["hidden"\]\}\)/);
  assert.doesNotMatch(source,/\.observe\(document\.body,\{subtree:true,attributes:true,attributeFilter:\["hidden"\]\}\)/);
 });

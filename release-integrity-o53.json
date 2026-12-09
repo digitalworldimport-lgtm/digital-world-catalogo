@@ -2385,8 +2385,8 @@
     },
     {
       "path": "test/order58-observer-loop.test.mjs",
-      "bytes": 587,
-      "sha256": "fc2bdce1837d93ba8bccf2aadb9320c6a6855d10416674c563aa34f642ca219d"
+      "bytes": 588,
+      "sha256": "a48c582bc10a4f14e806e6f6852dfa33182c2f94b2f4c6797169d631592246e5"
     },
     {
       "path": "test/order58-three-panels.test.mjs",
