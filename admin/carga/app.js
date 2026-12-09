@@ -96,7 +96,7 @@ function render(){
   const delivery=$('pvDelivery');delivery.hidden=!($('delivery').checked&&$('deliveryGlobal').checked);
   $('pvDesc').textContent=desc||'La descripción aparecerá aquí.';
   $('pvDesc').classList.toggle('description-placeholder',!desc);
-  $('photoCount').textContent=photos.length+' / 12';
+  $('photoCount').textContent=photos.length+' / 10';
   $('photos').replaceChildren();$('viewer').replaceChildren();
   if(photos.length){
     const photo=photos[index]??photos[0],img=document.createElement('img');img.src=photoUrl(photo);img.alt=photo.name||'Foto del producto';
