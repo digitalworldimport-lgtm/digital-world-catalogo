@@ -124,7 +124,7 @@ await check("41 Vista previa actualiza el título",()=>page.locator("#pvTitle").
 await page.screenshot({path:out+"/04-panel-2-formulario-1920x1080.png",fullPage:true});
 await page.getByRole("button",{name:"Teléfono"}).click();
 await check("42 Selector de dispositivo activa teléfono",()=>page.getByRole("button",{name:"Teléfono"}).getAttribute("aria-pressed").then(x=>x==="true"));
-await page.getByRole("button",{name:"Computadora"}).click();await page.getByRole("button",{name:"Ver vista previa"}).click();
+await page.getByRole("button",{name:"Computadora"}).click();
 await check("43 Panel 3 abre sin pulsar Publicar",async()=>await page.locator("#previewPanel").isVisible()&&await page.locator("#publish").innerText()==="Publicar");
 await page.screenshot({path:out+"/05-panel-3-vista-previa-1920x1080.png",fullPage:true});
 await page.reload({waitUntil:"domcontentloaded",timeout:30000});await page.locator("#title").waitFor({state:"visible",timeout:15000});
