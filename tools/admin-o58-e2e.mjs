@@ -52,7 +52,7 @@ const draft={draftId:"00000000-0000-4000-8000-000000000058",title:"Borrador sint
 const reply=(route,status,obj)=>route.fulfill({status,contentType:"application/json",body:JSON.stringify(obj)});
 const ctx=await browser.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:1}),page=await ctx.newPage();
 await page.route("**/api/admin/**",async route=>{
- const q=route.request(),path=new URL(q.url()).pathname,m=q.method();if(m!=="GET")writes.push(m+" "+path);
+ const q=route.request(),path=new URL(q.url()).pathname,m=q.method();if(m!=="GET"&&path!=="/api/admin/auth")writes.push(m+" "+path);
  if(path==="/api/admin/auth"&&m==="GET")return mode==="fault"?reply(route,503,{error:"Temporal"}):reply(route,200,{configured:true,authenticated:false,setup_available:false});
  if(path==="/api/admin/auth"&&m==="POST"){const b=q.postDataJSON();return b.username==="admin-lab"&&b.password==="CertificacionLaboratorio2026!"?reply(route,200,{ok:true,username:"admin-lab"}):reply(route,401,{error:"Usuario o contraseña incorrectos."})}
  if(path==="/api/admin/prices")return reply(route,200,{products:[price]});
@@ -79,16 +79,20 @@ await check("20 Credencial inválida no oculta el login",async()=>{await page.ge
 await page.locator("#loginPassword").fill("CertificacionLaboratorio2026!");await page.locator("#login button[type=submit]").click();await page.locator("#panel").waitFor({state:"visible",timeout:15000});
 await check("21 Login sintético de prueba abre el panel",()=>page.locator("#panel").isVisible());
 await check("22 Navegación principal conserva cinco módulos",()=>page.locator("[data-admin-tab]").count().then(n=>n===5));
-await check("23 Panel inicial Productos y categorías es visible",()=>page.locator("#contentModule").isVisible());
-await check("24 Controles de configuración cargados",()=>page.locator("#publicDownloads").isEnabled().then(Boolean));
+await page.getByRole("button",{name:"Otros módulos administrativos"}).click();
+await page.locator("#o58Return").waitFor({state:"visible",timeout:5000});
+await check("23 Selector O58 permite volver a los módulos existentes",()=>page.locator("#o58Workspace").isHidden()&&page.locator("#o58Return").isVisible());
+await check("24 Panel inicial Productos y categorías es visible",()=>page.locator("#contentModule").isVisible());
+await check("Controles de configuración cargados",()=>page.locator("#publicDownloads").isEnabled().then(Boolean));
 await page.getByRole("button",{name:/Estadísticas/}).click();
 await check("25 Panel de estadísticas abre",()=>page.locator("#statsPanel").isVisible());
 await page.getByRole("button",{name:/Precios y disponibilidad/}).click();
 await check("26 Panel de precios abre",()=>page.locator("#priceModule").isVisible());
 await page.getByRole("button",{name:/Historial/}).click();
 await check("27 Panel de historial abre",()=>page.locator("#historyPanel").isVisible());
-await page.getByRole("button",{name:/Productos y categorías/}).click();await page.locator("#o58Workspace").waitFor({state:"visible",timeout:15000});await page.locator("#o58Search").waitFor({state:"visible",timeout:15000});
-await check("28 Lista O58 se inicializa tras el acceso",()=>page.locator("#o58Workspace").isVisible());
+await page.getByRole("button",{name:"Volver a Lista O58"}).click();
+await page.locator("#o58Workspace").waitFor({state:"visible",timeout:15000});await page.locator("#o58Search").waitFor({state:"visible",timeout:15000});
+await check("28 Lista O58 reaparece tras volver desde los módulos existentes",()=>page.locator("#o58Workspace").isVisible());
 await check("29 Lista O58 contiene producto de prueba",()=>page.locator("#o58Workspace").getByText(product.name,{exact:false}).count().then(n=>n>0));
 await page.locator("#o58Search").fill("DW-SON-001");
 await check("30 Búsqueda O58 localiza el código",()=>page.locator("#o58Workspace").getByText(product.name,{exact:false}).count().then(n=>n>0));
@@ -124,7 +128,7 @@ await page.screenshot({path:out+"/05-panel-3-vista-previa-1920x1080.png",fullPag
 await page.reload({waitUntil:"domcontentloaded",timeout:30000});await page.locator("#title").waitFor({state:"visible",timeout:15000});
 await check("44 Recarga restaura el borrador con su título",()=>page.locator("#title").inputValue().then(x=>x==="Borrador local recuperable"));
 await check("45 Aviso de recuperación requiere revisión",()=>page.locator("#message").innerText().then(x=>x.includes("Borrador local recuperado")));
-await check("46 No se ejecutó publicación ni escritura de API",()=>writes.length===0);
+await check("46 No se efectuaron escrituras de datos a las APIs simuladas",()=>writes.length===0);
 await page.setViewportSize({width:390,height:844});await page.getByRole("button",{name:"Ver vista previa"}).click();await check("47 El panel de vista previa permanece visible en móvil",()=>page.locator("#previewPanel").isVisible());await page.screenshot({path:out+"/06-panel-3-vista-previa-390x844.png",fullPage:true});
 await writeFile(out+"/resultado.txt",["O58 E2E SHA "+sha,"Preview "+previewUrl,"Checks aprobados "+ok.length,...ok.map((x,i)=>String(i+1).padStart(2,"0")+" PASS "+x),"Fallos "+bad.length,...bad.map(x=>"FAIL "+x),"Escrituras API sintética "+writes.length].join("\n")+"\n");
 await browser.close();console.log("Resumen "+ok.length+" PASS; "+bad.length+" FAIL; escrituras "+writes.length);if(bad.length)process.exitCode=1;
