@@ -2360,8 +2360,8 @@
     },
     {
       "path": "test/order58-admin-auth-redirect.test.mjs",
-      "bytes": 2348,
-      "sha256": "e3abdcc0f2cf532fff0643ca33b33452c3b880c8e5ae4a9d3f2cac0de23d4344"
+      "bytes": 3739,
+      "sha256": "f7b31b287b9490687e2db5a042a5886b3387f03541b803cea2bb4de599493ab6"
     },
     {
       "path": "test/order58-three-panels.test.mjs",

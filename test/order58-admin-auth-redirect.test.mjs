@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import vm from "node:vm";
 import {readFile} from "node:fs/promises";
 
 await import("../admin/auth-return.js");
@@ -37,4 +38,29 @@ test("el acceso principal muestra login antes de consultar estado y limita la es
  const loginShown=refresh.indexOf('showAccessMode("login")'),requestStarted=refresh.indexOf('adminJson("/api/admin/auth"');
  assert.ok(loginShown>=0&&requestStarted>loginShown);
  assert.match(refresh,/catch\(e\)\{[\s\S]*?showAccessMode\("login"\)[\s\S]*?El formulario sigue disponible/);
+});
+
+test("el formulario queda visible mientras el estado está pendiente y tras el timeout",async()=>{
+ const panel=await readFile(new URL("../admin/panel.js",import.meta.url),"utf8");
+ const refreshSource=panel.slice(panel.indexOf("async function refreshAdminAuth()"),panel.indexOf('$("login").onsubmit')).trim();
+ const ids=["accessViews","panel","status","login","setup","setupDisabled","recovery","setupComplete","recoveryComplete"];
+ const elements=Object.fromEntries(ids.map(id=>[id,{hidden:id==="accessViews"||id==="login",textContent:""}]));
+ let rejectRequest;
+ const request=new Promise((_,reject)=>{rejectRequest=reject});
+ const context={
+  $:id=>elements[id],
+  showAccessMode:mode=>{for(const id of ["login","setup","setupDisabled","recovery","setupComplete","recoveryComplete"])elements[id].hidden=id!==mode},
+  adminJson:()=>request,
+  redirectEditorAfterLogin:()=>false,
+  openAdmin:async()=>{}
+ };
+ const refresh=vm.runInNewContext(`(${refreshSource})`,context);
+ const finished=refresh();
+ assert.equal(elements.accessViews.hidden,false);
+ assert.equal(elements.login.hidden,false);
+ assert.equal(elements.panel.hidden,true);
+ rejectRequest(new Error("Tiempo de espera agotado al consultar el servidor."));
+ await finished;
+ assert.equal(elements.login.hidden,false);
+ assert.match(elements.status.textContent,/El formulario sigue disponible/);
 });
