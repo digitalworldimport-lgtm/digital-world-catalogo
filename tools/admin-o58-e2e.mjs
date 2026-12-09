@@ -114,7 +114,7 @@ await page.screenshot({path:out+"/03-panel-1-categoria-1920x1080.png",fullPage:t
 await check("36 Categoría principal queda seleccionada",()=>page.locator(".o58Category").filter({hasText:"Sonido para carros"}).first().getAttribute("aria-pressed").then(v=>v==="true"));
 await page.getByRole("button",{name:"Amplificadores",exact:true}).click();
 await check("37 Subcategoría queda seleccionada",()=>page.getByRole("button",{name:"Amplificadores",exact:true}).getAttribute("aria-pressed").then(v=>v==="true"));
-await page.getByRole("button",{name:"Continuar"}).click();await page.waitForURL(/\/admin\/carga\//,{timeout:15000});await page.locator("#title").waitFor({state:"visible",timeout:15000});
+await page.locator("#o58Workspace").getByRole("button",{name:"Continuar",exact:true}).click();await page.waitForURL(/\/admin\/carga\//,{timeout:15000});await page.locator("#title").waitFor({state:"visible",timeout:15000});
 await check("38 Flujo continúa al formulario del panel 2",()=>new URL(page.url()).pathname==="/admin/carga/");
 await check("39 Formulario conserva categoría y subcategoría",async()=>await page.locator("#category").inputValue()===root.category_id&&await page.locator("#subcategory").inputValue()===sub.category_id);
 await page.locator("#title").fill("Borrador local recuperable");await page.locator("#description").fill("Texto de prueba aislado.");
