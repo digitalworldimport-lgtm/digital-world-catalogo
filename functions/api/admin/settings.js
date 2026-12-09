@@ -1,4 +1,5 @@
 import { authorized } from "./prices.js";
+import { sameOrigin } from "./auth-core.js";
 
 const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
@@ -16,6 +17,7 @@ export async function onRequestGet({request,env}){
 
 export async function onRequestPut({request,env}){
  if(!await authorized(request,env))return reply({error:"Acceso no autorizado"},401);
+ if(!sameOrigin(request))return reply({error:"Origen no permitido"},403);
  if(!request.headers.get("Content-Type")?.startsWith("application/json"))return reply({error:"Formato inválido"},415);
  try{
   const raw=await request.text();if(raw.length>2048)return reply({error:"Solicitud demasiado grande"},413);

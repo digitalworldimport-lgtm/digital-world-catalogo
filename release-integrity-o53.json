@@ -2085,8 +2085,8 @@
     },
     {
       "path": "functions/api/admin/prices.js",
-      "bytes": 5749,
-      "sha256": "f8603b3c08f312dda748fc7fac40eedf6cd5b8d044cfd33742684c8ca0b8cff8"
+      "bytes": 5910,
+      "sha256": "bbfbbf72ca3804a59c9dabb594985d3d102a7beb78ff28df5c98e13b83b8261f"
     },
     {
       "path": "functions/api/admin/product-stats.js",
@@ -2100,8 +2100,8 @@
     },
     {
       "path": "functions/api/admin/settings.js",
-      "bytes": 2312,
-      "sha256": "8f797dd198a75c6014265b0a9d9344d190192aeb0e09e75825f04e37d54b8f81"
+      "bytes": 2431,
+      "sha256": "2b126e4207e82119b28f20eeb698c9a3329d55e3b06f49c15d35054ac9370d14"
     },
     {
       "path": "functions/api/catalog-content.js",
@@ -2372,6 +2372,11 @@
       "path": "test/order58-admin-network.test.mjs",
       "bytes": 2829,
       "sha256": "6ce73466b7d18a694017941be8d91899a2bfc2212424e088b7be202dbb2ecf3f"
+    },
+    {
+      "path": "test/order58-admin-origin.test.mjs",
+      "bytes": 1607,
+      "sha256": "f69ffcfb8057ec6ecb8d34fb93dc6e9b701aff2e7e897563c6196e51a0039acf"
     },
     {
       "path": "test/order58-three-panels.test.mjs",

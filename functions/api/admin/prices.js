@@ -1,7 +1,7 @@
 const headers={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
 const auditOk=p=>typeof p?.actor==="string"&&p.actor.trim().length>=2&&p.actor.trim().length<=80&&(p.reason===undefined||p.reason===null||(typeof p.reason==="string"&&p.reason.trim().length<=250));const autoAuditReason=p=>{const changes=[];if(Object.hasOwn(p,"active"))changes.push("disponibilidad "+(p.active===1?"Disponible":"No disponible"));if(Object.hasOwn(p,"promo_active"))changes.push("promoci\u00f3n "+(p.promo_active===1?"activada":"desactivada"));if(["regular_cents","promo_cents","wholesale_cents","wholesale_min_qty"].some(k=>Object.hasOwn(p,k)))changes.push("precios/condiciones comerciales");return("Cambio autom\u00e1tico desde administraci\u00f3n: "+(changes.join("; ")||"actualizaci\u00f3n comercial")+".").slice(0,250)};
-import { authorized } from "./auth-core.js";
+import { authorized, sameOrigin } from "./auth-core.js";
 export { authorized };
 export async function onRequestGet({request,env}){
  if(!await authorized(request,env))return reply({error:"Acceso no autorizado"},401);
@@ -10,6 +10,7 @@ export async function onRequestGet({request,env}){
 const groups={"PORT-INT":"DW-REB-","PORT-REA":"DW-REA-"};
 export async function onRequestPut({request,env}){
  if(!await authorized(request,env))return reply({error:"Acceso no autorizado"},401);
+ if(!sameOrigin(request))return reply({error:"Origen no permitido"},403);
  if(!request.headers.get("Content-Type")?.startsWith("application/json"))return reply({error:"Formato inválido"},415);
  try{
  const raw=await request.text();if(raw.length>4096)return reply({error:"Solicitud demasiado grande"},413);
@@ -36,6 +37,7 @@ export async function onRequestPut({request,env}){
 
 export async function onRequestPost({request,env}){
  if(!await authorized(request,env))return reply({error:"Acceso no autorizado"},401);
+ if(!sameOrigin(request))return reply({error:"Origen no permitido"},403);
  if(!request.headers.get("Content-Type")?.startsWith("application/json"))return reply({error:"Formato inválido"},415);
  try{
  const raw=await request.text();if(raw.length>4096)return reply({error:"Solicitud demasiado grande"},413);
