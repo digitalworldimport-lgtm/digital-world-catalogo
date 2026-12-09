@@ -42,7 +42,7 @@ jobs:
           CHROME_BIN: /usr/bin/google-chrome
           O58_EVIDENCE_DIR: o58-evidence
         run: node tools/admin-o58-e2e.mjs
-      - name: Guardar evidencia por 1 día
+      - name: Guardar evidencia por 30 días
         if: always()
         uses: actions/upload-artifact@v4
         with:

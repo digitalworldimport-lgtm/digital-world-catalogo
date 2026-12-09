@@ -5,8 +5,8 @@
   "files": [
     {
       "path": ".github/workflows/o58-admin-e2e.yml",
-      "bytes": 1732,
-      "sha256": "5572aa74f97f7cdf52de51a1256dcc88fda5512854a84ea6f60ea7cc7841760a"
+      "bytes": 1734,
+      "sha256": "d94bb71e1e213cb01f1db854c9f540e6b26ad8230324168064206ee0fc809da3"
     },
     {
       "path": "admin/auth-return.js",
