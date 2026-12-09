@@ -5,8 +5,8 @@
   "files": [
     {
       "path": ".github/workflows/o58-admin-e2e.yml",
-      "bytes": 1734,
-      "sha256": "d94bb71e1e213cb01f1db854c9f540e6b26ad8230324168064206ee0fc809da3"
+      "bytes": 1805,
+      "sha256": "f22c142b73ac54de17077fadb8894913e7d3469d314823f67a5fa8714f35885d"
     },
     {
       "path": "admin/auth-return.js",
@@ -2080,8 +2080,8 @@
     },
     {
       "path": "functions/api/admin/o58-guard.js",
-      "bytes": 294,
-      "sha256": "c35e1bff4753b787c9d2dd1f4f42d4c8e5d040493a0f9d82883c62eea4f19a85"
+      "bytes": 1139,
+      "sha256": "4abe3e8cac3ad1d2faabbd7c4f75bf6c67a8bc170d40d2dd6bbe9b5a4c7c3d4a"
     },
     {
       "path": "functions/api/admin/o58-load.js",
@@ -2110,13 +2110,13 @@
     },
     {
       "path": "functions/api/catalog-content.js",
-      "bytes": 1777,
-      "sha256": "c593d60e2e284fff83dba567e2a0c10985f7034a843af0f7e91811e1e5476520"
+      "bytes": 1795,
+      "sha256": "bb7090c304e0898266eedf9a5adbf832daec02eb9ba089d04479b0bcc68ddc94"
     },
     {
       "path": "functions/api/catalog-prices.js",
-      "bytes": 539,
-      "sha256": "e44edbd206cbd63bf6c0557cc72c54cf509a8a0ca27e7b66e436b67fe7444916"
+      "bytes": 740,
+      "sha256": "268a06d2d523aa4b8a89481a70eae9df61c643dac7b144c22abdb001bfa781d7"
     },
     {
       "path": "functions/api/health.js",
@@ -2400,8 +2400,8 @@
     },
     {
       "path": "tools/admin-o58-e2e.mjs",
-      "bytes": 17503,
-      "sha256": "7b32335436a3b84ff58b1ff2a2189c678af5ef10bbde76ed36d695251d4f4c21"
+      "bytes": 18282,
+      "sha256": "8d18e68402b518c70db895d567be5171e8a8aa14b192cbbefc60f1a1df26efdc"
     },
     {
       "path": "tools/browser-certification.mjs",
