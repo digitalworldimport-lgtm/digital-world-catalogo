@@ -23,7 +23,7 @@ for(const [route,file] of files)await check("Desplegado idéntico al SHA: "+file
 const ar=await fetch(new URL("api/admin/auth",preview),{signal:AbortSignal.timeout(20000)}),ad=await ar.json();
 await check("14 API real: cuenta configurada y sin sesión",()=>ar.status===200&&ad.configured===true&&ad.authenticated===false);
 const pr=await fetch(new URL("api/admin/prices",preview),{signal:AbortSignal.timeout(20000)});
-await check("15 API real: precios responde 401 sin cookie",()=>pr.status===401);
+await check("15 API real: precios responde 401 sin cookie",async()=>{assert(pr.status===401,"HTTP "+pr.status+" "+(await pr.text()).slice(0,300));return true});
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
 await mkdir(out,{recursive:true});
 const live=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
@@ -79,6 +79,8 @@ await check("20 Credencial inválida no oculta el login",async()=>{await page.ge
 await page.locator("#loginPassword").fill("CertificacionLaboratorio2026!");await page.locator("#login button[type=submit]").click();await page.locator("#panel").waitFor({state:"visible",timeout:15000});
 await check("21 Login sintético de prueba abre el panel",()=>page.locator("#panel").isVisible());
 await check("22 Navegación principal conserva cinco módulos",()=>page.locator("[data-admin-tab]").count().then(n=>n===5));
+await page.locator("#o58Workspace").waitFor({state:"visible",timeout:15000});
+await page.getByRole("button",{name:"Otros módulos administrativos"}).waitFor({state:"visible",timeout:15000});
 await page.getByRole("button",{name:"Otros módulos administrativos"}).click();
 await page.locator("#o58Return").waitFor({state:"visible",timeout:5000});
 await check("23 Selector O58 permite volver a los módulos existentes",()=>page.locator("#o58Workspace").isHidden()&&page.locator("#o58Return").isVisible());
