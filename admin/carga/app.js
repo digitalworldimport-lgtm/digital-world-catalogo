@@ -24,8 +24,7 @@ function subcategories(){
 }
 $('category').onchange=subcategories;
 async function request(path,options){
- const r=await fetch(path,{cache:'no-store',...options});
- const data=await r.json();
+ const{r,d:data}=await DWAdminNetwork.json(path,{cache:'no-store',...options});
  if(!r.ok)throw Object.assign(new Error(data.error||'Servicio no disponible'),{duplicate:data.duplicate,status:r.status});
  return data;
 }

@@ -5,7 +5,7 @@ let all=[],categories=[],prices=new Map(),drafts=[],view="list",status="all",que
 const pageSize=40;
 const iconsByCategory=[[/muñec/i,"🧸"],[/juguet/i,"🪀"],[/sonido|audio|carro/i,"🔊"],[/amplificador/i,"🎚️"],[/c[aá]mara|seguridad/i,"📷"],[/electr[oó]nic/i,"📱"]];
 returnBtn.onclick=()=>{suspended=false;returnBtn.hidden=true;root.hidden=false;void load()};
-async function api(path,method="GET",body){const r=await fetch(path,{method,credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json();if(!r.ok)throw Error(d.error||"No se pudo completar la operación.");return d}
+async function api(path,method="GET",body){const{r,d}=await DWAdminNetwork.json(path,{method,credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Error(d.error||"No se pudo completar la operación.");return d}
 function saveState(){try{sessionStorage.setItem("o58-list-state",JSON.stringify({status,query,view,scroll:document.querySelector(".o58Main")?.scrollTop||0}))}catch{}}
 function restoreState(){try{const s=JSON.parse(sessionStorage.getItem("o58-list-state")||"{}");status=["all","available","sold","drafts"].includes(s.status)?s.status:"all";query=typeof s.query==="string"?s.query:"";view=s.view==="grid"?"grid":"list"}catch{}}
 function button(text,cls,fn){const b=document.createElement("button");b.type="button";b.textContent=text;if(cls)b.className=cls;b.onclick=fn;return b}

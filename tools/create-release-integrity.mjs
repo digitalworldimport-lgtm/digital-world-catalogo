@@ -16,8 +16,9 @@ await writeFile(swPath,sw,"utf8");
 const files=[];
 async function walk(dir=""){
  for(const entry of await readdir(path.join(root,dir),{withFileTypes:true})){
+  if(excluded.has(entry.name))continue;
   const relative=path.posix.join(dir.replaceAll("\\","/"),entry.name);
-  if(entry.isDirectory()){if(!excluded.has(entry.name))await walk(relative);continue}
+  if(entry.isDirectory()){await walk(relative);continue}
   if(relative===manifestPath||relative.includes("/test/o47-isolated-copy.sqlite")||relative.startsWith("certificacion-"))continue;
   files.push(relative);
  }

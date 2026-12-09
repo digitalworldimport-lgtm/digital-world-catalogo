@@ -10,13 +10,13 @@
     },
     {
       "path": "admin/carga/app.js",
-      "bytes": 18101,
-      "sha256": "423322292f958cefaf55ced5ae6be76102a87c94fa036426e68ec212ec568f2a"
+      "bytes": 18095,
+      "sha256": "9a5fe292abee0d897861382bd189ff0bd6bc57e433ee27ebf1f8e10d33df6436"
     },
     {
       "path": "admin/carga/index.html",
-      "bytes": 6607,
-      "sha256": "ade6fe796105e972786aaeca324177e22d9791300cdb63b92a483b6f435a9c45"
+      "bytes": 6665,
+      "sha256": "f67310ce03d8a031d340f425a2616ee66aebc7593544e2b1e930444f2fb1e5e2"
     },
     {
       "path": "admin/carga/style.css",
@@ -25,8 +25,13 @@
     },
     {
       "path": "admin/index.html",
-      "bytes": 12520,
-      "sha256": "13d04c6a3958965cc27745f1104305f2403640f68107c1012ef78885eff15ae9"
+      "bytes": 12584,
+      "sha256": "68d9473f9a15558323d1fc3c3a23002bb31f1d508b410571e01a1b6d91095ab9"
+    },
+    {
+      "path": "admin/network.js",
+      "bytes": 963,
+      "sha256": "d307249e79df297b5e5ee085369f4262ff5702553098898df5917f2236911a09"
     },
     {
       "path": "admin/o58-workspace.css",
@@ -35,8 +40,8 @@
     },
     {
       "path": "admin/o58-workspace.js",
-      "bytes": 15714,
-      "sha256": "af63d36e95bcf83ebe29f407c9e19b2c121decd1b3ed2cd6c51c60506ecabc38"
+      "bytes": 15708,
+      "sha256": "5c1f2ac9804870af02e54704a1a3fa9743700d90adb681984752b9cf23ca0496"
     },
     {
       "path": "admin/panel.css",
@@ -45,8 +50,8 @@
     },
     {
       "path": "admin/panel.js",
-      "bytes": 27528,
-      "sha256": "a757b43f9c495ad39137a89ad127ddfc877b7d8332b5eb68e7cc2d8d0acd13ba"
+      "bytes": 27277,
+      "sha256": "7ae5d0c33443c9b5c7ed1a8200618db0bac9d250270e77c460dba3eb90935114"
     },
     {
       "path": "app.js",
@@ -2360,8 +2365,13 @@
     },
     {
       "path": "test/order58-admin-auth-redirect.test.mjs",
-      "bytes": 3739,
-      "sha256": "f7b31b287b9490687e2db5a042a5886b3387f03541b803cea2bb4de599493ab6"
+      "bytes": 3933,
+      "sha256": "7052269be9bfa6769649cc411cc4853d9a8b67900469aceda1e48111db6ec763"
+    },
+    {
+      "path": "test/order58-admin-network.test.mjs",
+      "bytes": 2829,
+      "sha256": "6ce73466b7d18a694017941be8d91899a2bfc2212424e088b7be202dbb2ecf3f"
     },
     {
       "path": "test/order58-three-panels.test.mjs",
@@ -2385,8 +2395,8 @@
     },
     {
       "path": "tools/create-release-integrity.mjs",
-      "bytes": 2067,
-      "sha256": "01a8e47932b5153f4cc611e1cf9cf22bcb41255eeda0f1d5ae761028a5f369cf"
+      "bytes": 2079,
+      "sha256": "e872d8e2fc7c8aefe8e4c9226749061d82bc253204e178a01c365a7e232de42b"
     },
     {
       "path": "tools/subir_imagenes.py",
