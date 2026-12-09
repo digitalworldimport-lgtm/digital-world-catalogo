@@ -1,15 +1,38 @@
 import {createServer} from "node:http";
 import {readFile,writeFile,mkdir,rm} from "node:fs/promises";
-import {spawn} from "node:child_process";
-import {execFileSync} from "node:child_process";
+import {spawn,spawnSync,execFileSync} from "node:child_process";
 import path from "node:path";
+import {createRequire} from "node:module";
 import {setTimeout as delay} from "node:timers/promises";
 import {once} from "node:events";
 import {createHash} from "node:crypto";
 
 const root=process.cwd(),dist=path.join(root,"dist"),evidence=path.resolve(root,"..","evidence-order53");
 const expectedAppBytes=(await readFile(path.join(dist,"app.js"))).byteLength;
-const chrome="C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+const require=createRequire(import.meta.url);
+function browserRuns(executable){
+ if(!executable)return false;
+ const result=spawnSync(executable,["--version"],{encoding:"utf8",timeout:10000,windowsHide:true,stdio:["ignore","pipe","pipe"]});
+ return result.status===0;
+}
+function chromiumFromPath(){
+ const names=process.platform==="win32"?["chrome.exe","chromium.exe","chromium-browser.exe"]:["chromium","chromium-browser","google-chrome","google-chrome-stable","chrome"];
+ const resolver=process.platform==="win32"?"where.exe":"which";
+ for(const name of names){
+  const result=spawnSync(resolver,[name],{encoding:"utf8",timeout:3000,windowsHide:true,stdio:["ignore","pipe","ignore"]});
+  const candidate=result.status===0?result.stdout.split(/\r?\n/).find(Boolean)?.trim():null;
+  if(candidate&&browserRuns(candidate))return candidate;
+ }
+ return null;
+}
+function resolveChromium(){
+ const explicit=process.env.CHROME_PATH||process.env.CHROMIUM_PATH||process.env.BROWSER_BIN;
+ if(explicit){if(browserRuns(explicit))return explicit;throw new Error(`El navegador indicado por CHROME_PATH/CHROMIUM_PATH no se puede ejecutar: ${explicit}`);}
+ const system=chromiumFromPath();if(system)return system;
+ try{const candidate=require("playwright").chromium.executablePath();if(browserRuns(candidate))return candidate;}catch{}
+ throw new Error("No hay Chromium compatible instalado. Define CHROME_PATH o instala Chromium desde una fuente oficial disponible.");
+}
+const chrome=resolveChromium();
 await mkdir(evidence,{recursive:true});
 await import("../products.js");
 const products=globalThis.DW_CATALOG_METADATA?.products;
@@ -43,7 +66,7 @@ async function waitForDevTools(port){for(let i=0;i<60;i++){try{const r=await fet
 async function runProfile(name,width,height,mobile,port,simulateOldCache=false){
  const profile=path.join(evidence,".browser-"+name);
  await rm(profile,{recursive:true,force:true});
- const proc=spawn(chrome,["--headless=new","--no-first-run","--no-default-browser-check","--disable-extensions","--disable-background-networking","--disable-component-update","--disable-sync","--disable-features=Translate,BackForwardCache","--remote-allow-origins=*","--remote-debugging-port="+port,"--user-data-dir="+profile,"about:blank"],{stdio:"ignore",windowsHide:true});
+ const proc=spawn(chrome,["--headless=new","--no-first-run","--no-default-browser-check","--disable-extensions","--disable-background-networking","--disable-component-update","--disable-sync","--disable-features=Translate,BackForwardCache","--remote-allow-origins=*","--remote-debugging-port="+port,"--user-data-dir="+profile,"about:blank"],{stdio:"ignore",windowsHide:true,detached:process.platform!=="win32"});
  let ws,seq=0,pending=new Map(),events=[];
  try{
   await waitForDevTools(port);
@@ -112,9 +135,10 @@ async function runProfile(name,width,height,mobile,port,simulateOldCache=false){
   try{await cmd("Browser.close")}catch{}
   try{ws?.close()}catch{}
   await delay(300);
-  try{proc.kill()}catch{}
-  if(proc.exitCode===null){try{execFileSync("taskkill",["/PID",String(proc.pid),"/T","/F"],{stdio:"ignore"})}catch{}}
+  try{if(process.platform==="win32"){if(proc.exitCode===null)execFileSync("taskkill",["/PID",String(proc.pid),"/T","/F"],{stdio:"ignore"});}else process.kill(-proc.pid,"SIGTERM");}catch{try{proc.kill("SIGTERM")}catch{}}
   await Promise.race([once(proc,"exit").catch(()=>{}),delay(2500)]);
+  try{if(process.platform==="win32"){if(proc.exitCode===null)execFileSync("taskkill",["/PID",String(proc.pid),"/T","/F"],{stdio:"ignore"});}else process.kill(-proc.pid,"SIGKILL");}catch{if(proc.exitCode===null)try{proc.kill("SIGKILL")}catch{}}
+  await Promise.race([once(proc,"exit").catch(()=>{}),delay(1000)]);
   try{await rm(profile,{recursive:true,force:true})}catch{}
  }
 }

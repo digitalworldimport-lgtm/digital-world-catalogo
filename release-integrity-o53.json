@@ -2365,8 +2365,8 @@
     },
     {
       "path": "tools/browser-certification.mjs",
-      "bytes": 18639,
-      "sha256": "f7652ffb1b91cdb66f51e3201a75318bcea03a2b62008bcfcf0606e8b9092860"
+      "bytes": 20494,
+      "sha256": "93c3fd4663340b095e1ff9b6867a5ef149ede9644a196e44a3da033c912b2785"
     },
     {
       "path": "tools/build-release.mjs",
@@ -2405,3 +2405,4 @@
     }
   ]
 }
+
