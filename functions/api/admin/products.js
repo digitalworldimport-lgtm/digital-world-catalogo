@@ -18,7 +18,7 @@ export async function onRequestGet({request,env}){
  if(!await authorized(request,env))return json({error:"Acceso no autorizado"},401);
  try{
   const cats=await categories(env),{results}=await env.CATALOG_DB.prepare("SELECT product_id,record_type,name,category_id,subcategory_id,description,image_path,gallery_json,specifications_json,specification_source,delivery_text,variant_group_id,variant_order FROM catalog_products").all();
-  const [history,deleted]=await Promise.all([env.CATALOG_DB.prepare("SELECT entity_id,MIN(created_at) AS published_at FROM catalog_content_history WHERE module='Productos' AND entity_type='product' GROUP BY entity_id").all(),env.CATALOG_DB.prepare("SELECT DISTINCT entity_id FROM catalog_content_history WHERE module='Productos' AND entity_type='product_deleted'").all()]);
+  const [history,deleted]=await Promise.all([env.CATALOG_DB.prepare("SELECT entity_id,MIN(changed_at) AS published_at FROM catalog_content_history WHERE module='Productos' AND entity_type='product' AND after_json NOT LIKE '%\"deleted\":true%' GROUP BY entity_id").all(),env.CATALOG_DB.prepare("SELECT DISTINCT entity_id FROM catalog_content_history WHERE module='Productos' AND entity_type='product' AND after_json LIKE '%\"deleted\":true%'").all()]);
   const dates=new Map(history.results.map(x=>[x.entity_id,x.published_at])),deletedIds=new Set(deleted.results.map(x=>x.entity_id));
   const byId=new Map(results.map(r=>[r.product_id,r]));
   const out=(globalThis.DW_CATALOG_METADATA?.products||[]).filter(p=>!deletedIds.has(p.id)).map(p=>{const base=shapeStatic(p,cats),r=byId.get(p.id);return {...(r?applyRow(base,r,cats):base),published_at:dates.get(p.id)||null}});
@@ -77,7 +77,7 @@ export async function onRequestDelete({request,env}){
  try{
   const [row,deleted]=await Promise.all([
    env.CATALOG_DB.prepare("SELECT * FROM catalog_products WHERE product_id=? AND record_type='product'").bind(id).first(),
-   env.CATALOG_DB.prepare("SELECT 1 FROM catalog_content_history WHERE module='Productos' AND entity_type='product_deleted' AND entity_id=? LIMIT 1").bind(id).first()
+   env.CATALOG_DB.prepare("SELECT 1 FROM catalog_content_history WHERE module='Productos' AND entity_type='product' AND after_json LIKE '%\"deleted\":true%' AND entity_id=? LIMIT 1").bind(id).first()
   ]);
   const base=(globalThis.DW_CATALOG_METADATA?.products||[]).find(x=>x.id===id&&!x.collection);
   if(deleted)return json({error:"La ficha ya fue eliminada."},410);
@@ -85,7 +85,7 @@ export async function onRequestDelete({request,env}){
   const before=row?{product_id:id,name:row.name,category_id:row.category_id,subcategory_id:row.subcategory_id,description:row.description,image_path:row.image_path,gallery_json:row.gallery_json}:shapeStatic(base,await categories(env));
   await env.CATALOG_DB.batch([
    env.CATALOG_DB.prepare("INSERT INTO catalog_prices(product_id,active,promo_active,last_changed_by,last_change_reason) VALUES(?,0,0,?,'Eliminación confirmada desde O58') ON CONFLICT(product_id) DO UPDATE SET active=0,promo_active=0,last_changed_by=excluded.last_changed_by,last_change_reason=excluded.last_change_reason,updated_at=CURRENT_TIMESTAMP").bind(id,actor),
-   env.CATALOG_DB.prepare("INSERT INTO catalog_content_history(module,entity_type,entity_id,before_json,after_json,changed_by,change_reason) VALUES('Productos','product_deleted',?,?,?,?,'Eliminación confirmada desde O58')").bind(id,JSON.stringify(before),JSON.stringify({deleted:true}),actor)
+   env.CATALOG_DB.prepare("INSERT INTO catalog_content_history(module,entity_type,entity_id,before_json,after_json,changed_by,change_reason) VALUES('Productos','product',?,?,?,?,'Eliminación confirmada desde O58')").bind(id,JSON.stringify(before),JSON.stringify({deleted:true}),actor)
   ]);
   return json({ok:true,product_id:id,deleted:true});
  }catch{return json({error:"No se pudo retirar la ficha del catálogo."},400)}
