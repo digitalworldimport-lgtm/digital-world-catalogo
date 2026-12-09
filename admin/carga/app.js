@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const fields=['title','code','category','subcategory','regular','promo','available','delivery','description'];
 const urls=new Map();
-let photos=[],index=0,id=null,saved=[],currentDescription='',busy=false,editing=false,categories=[];
+let photos=[],index=0,id=null,saved=[],currentDescription='',busy=false,editing=false,categories=[],dirty=false;
 function photoUrl(photo){
  if(photo.path)return photo.path.startsWith('api/o58-media/')?'/api/admin/o58-load?media='+photo.path.split('/').at(-1):'/'+photo.path;
  if(!urls.has(photo.key))urls.set(photo.key,URL.createObjectURL(photo.blob));
@@ -54,7 +54,7 @@ async function upload(files,position){
   try{
     for(const file of files){
       try{
-        if(position===undefined&&photos.length>=12)throw Error('Ya alcanzaste el máximo de 12 fotos.');
+        if(position===undefined&&photos.length>=10)throw Error('Ya alcanzaste el máximo de 10 fotos.');
         const p=await convert(file);
         const duplicate=photos.findIndex(x=>x.key===p.key);
         if(position===undefined){if(duplicate<0)photos.push(p);}
@@ -192,12 +192,13 @@ async function save(action){
   try{result=await send();}catch(e){if(!e.duplicate||!confirm(e.message))throw e;payload.confirmDuplicate=true;result=await send();}
   id=action==='draft'?draftId:result.product_id;
   await refresh();
-  busy=false;open(id);
+  dirty=false;busy=false;open(id);
   message(action==='draft'?'Borrador guardado.':'Ficha publicada en laboratorio.');
+  if(new URLSearchParams(location.search).has('return'))location.href='/admin/';
  }catch(e){message(e.message,true);}
  finally{busy=false;render();}
 }
-$('form').oninput=render;$('form').onchange=render;$('form').onsubmit=e=>e.preventDefault();
+$('form').oninput=()=>{dirty=true;render()};$('form').onchange=()=>{dirty=true;render()};$('form').onsubmit=e=>e.preventDefault();
 $('records').onchange=()=>open($('records').value);$('new').onclick=()=>open(null);
 $('previewToggle').onclick=()=>{
  const openPreview=!$('workspace').classList.contains('preview-open');
@@ -217,4 +218,4 @@ $('deliveryGlobal').onchange=async()=>{
  catch(e){f.checked=!value;message(e.message,true);}
  finally{f.disabled=false;render();}
 };
-try{await refresh();render();}catch(e){message(e.message,true);$('form').querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=true);}
+try{await refresh();render();const params=new URLSearchParams(location.search),target=params.get('id');if(target)open(target);else{const cat=params.get('category'),sub=params.get('subcategory');if(cat){$('category').value=cat;subcategories();if(sub)$('subcategory').value=sub;render();}}}catch(e){message(e.message,true);$('form').querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=true);}const exitDialog=$('exitDialog');$('closeEditor').onclick=()=>{if(!dirty){location.href='/admin/';return}exitDialog.showModal()};$('exitContinue').onclick=()=>exitDialog.close();$('exitDiscard').onclick=()=>{dirty=false;location.href='/admin/'};$('exitSave').onclick=()=>{exitDialog.close();$('draft').click()};
