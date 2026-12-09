@@ -5,18 +5,18 @@
   "files": [
     {
       "path": "admin/carga/app.js",
-      "bytes": 10717,
-      "sha256": "0cdf895099a25fe290c523babe789d163b8590bfb2d05863fdf0b9146095366a"
+      "bytes": 13632,
+      "sha256": "6a7eaadfd3ce70b85759581a045ceb732d02fd99fcb0f244e1daf21f61d7fffc"
     },
     {
       "path": "admin/carga/index.html",
-      "bytes": 2520,
-      "sha256": "fd0d3ecb074a99ee4b35410b8ede6ccc62400c6b18f5cc91544a317e3796997f"
+      "bytes": 5902,
+      "sha256": "a72abd63583f50731c06f823cdc991766b32d3e31a4f11dc1ad2963b00836bee"
     },
     {
       "path": "admin/carga/style.css",
-      "bytes": 1664,
-      "sha256": "cc85a91dd011092a486e9853958387a6d8181fbbd689331f353820c40f0d0619"
+      "bytes": 12618,
+      "sha256": "0f7bd384206f0a80104b274aae0a6db4722853c46b11a734c17c308cd57aa5e3"
     },
     {
       "path": "admin/index.html",

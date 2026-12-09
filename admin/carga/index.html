@@ -1,16 +1,88 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carga de productos · Digital World</title><link rel="stylesheet" href="style.css">
-<header><strong>Digital World Import</strong><small>Laboratorio · módulo de carga</small></header>
-<main><section><h1>Cargar producto</h1><button id="new" type="button">Nueva ficha</button><label>Reabrir ficha <select id="records"><option value="">Selecciona una ficha</option></select></label>
-<label class="check"><input id="deliveryGlobal" type="checkbox"> Mostrar Delivery en fichas del módulo O58</label><form id="form">
-<label>Título <input id="title"></label><label>Código permanente <input id="code" placeholder="DW-SON-090"></label>
-<label>Categoría <select id="category"><option value="">Sin categoría</option></select></label><label>Subcategoría <select id="subcategory"></select></label>
-<div class="row"><label>Precio regular <input id="regular" type="number" min="0.01" step="0.01" inputmode="decimal"></label><label>Precio promocional <input id="promo" type="number" min="0.01" step="0.01" inputmode="decimal"></label></div>
-<label>Disponibilidad <select id="available"><option value="true">Disponible</option><option value="false">Agotado</option></select></label>
-<label class="check"><input id="delivery" type="checkbox"> Delivery en esta ficha</label>
-<label>Descripción <textarea id="description" rows="5" aria-describedby="count"></textarea></label><output id="count"></output>
-<label>Fotos <input id="upload" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
-<ol id="photos"></ol><p id="message" role="status" aria-live="polite"></p>
-<div class="buttons"><button id="draft" type="button">Guardar borrador</button><button id="publish" type="button">Publicar en laboratorio</button></div></form></section>
-<section class="preview"><h2>Vista previa</h2><article aria-label="Ficha pública de prueba"><div class="body"><div id="viewer"></div><h3 id="pvTitle"></h3><p id="pvMeta"></p><p id="pvPrice"></p><p id="pvDelivery"></p><details id="details"><summary>Ver más</summary><p id="pvDesc"></p></details></div><footer><div aria-label="Acciones de muestra">♡ Favoritos · WhatsApp · Compartir · Carrito</div><button type="button" aria-disabled="true">Comprar</button><small>Producto 1 de 1 · vista previa</small></footer></article>
-<h2>Fichas del laboratorio</h2><ul id="published"></ul></section></main>
-<script type="module" src="app.js"></script></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111318">
+<title>Módulo de carga · Digital World Import</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/admin/" aria-label="Volver al administrador"><span class="brand-mark">DW</span><span>Digital World Import<small>Administrador del catálogo</small></span></a>
+  <span class="environment">Laboratorio</span>
+</header>
+<main id="workspace" class="workspace">
+  <aside class="editor" aria-label="Editor de producto">
+    <div class="editor-scroll">
+      <div class="editor-heading">
+        <div><p class="eyebrow">CATÁLOGO</p><h1 id="editorTitle">Crear producto</h1></div>
+        <button id="draft" class="quiet-button" type="button">Guardar borrador</button>
+      </div>
+      <label class="record-picker">Abrir una ficha
+        <select id="records"><option value="">Selecciona una ficha</option></select>
+      </label>
+      <button id="previewToggle" class="preview-toggle" type="button" aria-expanded="false" aria-controls="previewPanel">Ver vista previa</button>
+      <form id="form">
+        <fieldset class="photo-fieldset">
+          <legend>Fotografías <span id="photoCount">0 / 12</span></legend>
+          <label class="upload-zone" for="upload"><span class="upload-icon" aria-hidden="true">＋</span><strong>Agregar fotos</strong><span>PNG, JPG o WebP · hasta 12 imágenes</span></label>
+          <input id="upload" class="file-input" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+          <ol id="photos" aria-label="Fotos del producto en orden"></ol>
+          <p class="field-hint">La primera foto será la portada. Arrastra las miniaturas para cambiar el orden.</p>
+        </fieldset>
+        <label>Título <input id="title" autocomplete="off" maxlength="180" placeholder="Nombre del producto"></label>
+        <label>Código permanente <input id="code" autocomplete="off" placeholder="DW-SON-090"></label>
+        <div class="field-row">
+          <label>Precio regular <input id="regular" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="A consultar"></label>
+          <label>Precio promocional <input id="promo" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Opcional"></label>
+        </div>
+        <label>Categoría <select id="category"><option value="">Sin categoría</option></select></label>
+        <label>Subcategoría <select id="subcategory"><option value="">Sin subcategoría</option></select></label>
+        <label>Disponibilidad <select id="available"><option value="true">Disponible</option><option value="false">Agotado</option></select></label>
+        <label class="switch-row"><input id="delivery" type="checkbox"><span>Mostrar Delivery en esta ficha</span></label>
+        <label class="description-label" for="description">Descripción <output id="count">0 / 4000 caracteres</output></label>
+        <textarea id="description" rows="7" aria-describedby="count" placeholder="Escribe la información del producto"></textarea>
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="editor-footer">
+      <label class="global-delivery"><input id="deliveryGlobal" type="checkbox"><span>Delivery general</span></label>
+      <button id="publish" class="primary-button" type="button">Publicar en laboratorio</button>
+    </div>
+  </aside>
+
+  <section id="previewPanel" class="preview-panel" aria-label="Vista previa de la ficha">
+    <div class="preview-heading"><div><p class="eyebrow">VISTA PREVIA</p><h2>Así verá el cliente el producto</h2></div><button id="backToEditor" class="back-button" type="button">Volver al editor</button><span class="live-indicator"><i></i>Actualizada al instante</span></div>
+    <article class="product-preview">
+      <div class="preview-gallery">
+        <div id="viewer" class="viewer" aria-label="Visor de fotografías">
+          <div class="empty-photo"><span aria-hidden="true">▧</span><strong>Vista previa de fotografías</strong><small>Agrega una imagen para ver cómo se verá la portada.</small></div>
+        </div>
+        <ol id="previewThumbnails" class="preview-thumbnails" aria-label="Fotografías del carrusel"></ol>
+      </div>
+      <div class="preview-info">
+        <div class="seller-line"><span class="brand-mark small-mark">DW</span><strong>Digital World Import</strong></div>
+        <p id="pvCategory" class="preview-category">Categoría</p>
+        <h3 id="pvTitle">Título del producto</h3>
+        <p id="pvCode" class="preview-code">Código permanente</p>
+        <div id="pvPrice" class="preview-price">A consultar</div>
+        <p id="pvMeta" class="preview-meta">Disponible</p>
+        <p id="pvDelivery" class="preview-delivery" hidden>🚚 Delivery · A consultar</p>
+        <section class="preview-description"><h4>Descripción</h4><p id="pvDesc" class="description-placeholder">La descripción aparecerá aquí.</p></section>
+        <div class="preview-actions" aria-label="Acciones de muestra">
+          <button type="button" aria-disabled="true" title="Favoritos">♡</button>
+          <button type="button" aria-disabled="true" title="WhatsApp">◉</button>
+          <button type="button" aria-disabled="true" title="Compartir">➤</button>
+          <button type="button" aria-disabled="true" title="Carrito">🛒</button>
+          <button class="preview-buy" type="button" aria-disabled="true">Comprar</button>
+        </div>
+        <small id="previewPosition" class="preview-position">Nuevo producto</small>
+      </div>
+    </article>
+    <section class="pending-products"><h2>Fichas sin descripción</h2><ul id="published"></ul></section>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
