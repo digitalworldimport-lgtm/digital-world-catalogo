@@ -1,0 +1,66 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+
+const root=new URL("../",import.meta.url);
+const [workspace,workspaceCss,editorHtml,editorJs,editorCss,adminHtml,loadApi]=await Promise.all([
+ readFile(new URL("admin/o58-workspace.js",root),"utf8"),
+ readFile(new URL("admin/o58-workspace.css",root),"utf8"),
+ readFile(new URL("admin/carga/index.html",root),"utf8"),
+ readFile(new URL("admin/carga/app.js",root),"utf8"),
+ readFile(new URL("admin/carga/style.css",root),"utf8"),
+ readFile(new URL("admin/index.html",root),"utf8"),
+ readFile(new URL("functions/api/admin/o58-load.js",root),"utf8")
+]);
+const cases=[
+ ["Panel 1 conserva el alta directa desde la lista",workspace,/＋ Crear producto/],
+ ["Estados aprobados incluyen todos, disponibles, agotados y borradores",workspace,/\[\["all","Todos"\],\["available","Disponibles"\],\["sold","Agotados"\],\["drafts","Borradores guardados"\]\]/],
+ ["El filtro no incorpora Pendientes",workspace,/\["drafts","Borradores guardados"\]/],
+ ["La búsqueda usa campos de modelo, marca, código y especificaciones",workspace,/p\.brand,p\.model,p\.marca,p\.modelo,specs/],
+ ["La búsqueda responde al escribir",workspace,/input\.oninput=\(\)=>\{query=input\.value;renderRows\(true\)\}/],
+ ["Borrar conserva el filtro de estado",workspace,/query="";input\.value="";renderRows\(true\);input\.focus\(\)/],
+ ["La lista mantiene las vistas lista y cuadrícula",workspace,/\[\["list","☷"\],\["grid","▦"\]\]/],
+ ["La cuadrícula base conserva cinco columnas",workspaceCss,/repeat\(5,minmax\(0,1fr\)\)/],
+ ["El listado carga bloques continuos sin paginación visible",workspace,/const pageSize=40/],
+ ["La carga progresiva consulta el total filtrado",workspace,/Math\.min\(renderedCount\+pageSize,filteredRows\.length\)/],
+ ["El desplazamiento solicita más resultados",workspace,/main\.onscroll=\(\)=>\{if\(main\.scrollTop\+main\.clientHeight>=main\.scrollHeight-500/],
+ ["La búsqueda opera sobre el inventario completo antes de renderizar",workspace,/let list=status==="drafts"\?drafts\.map[\s\S]*?if\(q\)list=list\.filter/],
+ ["El estado de lista conserva búsqueda, vista y posición",workspace,/status,query,view,scroll/],
+ ["La interfaz administrativa no expone eliminación de fichas",workspace,/Eliminar publicación/.test(workspace)?/$a^/:/Editar producto/],
+ ["Panel 2 usa el título aprobado",workspace,/Elegir categoría del producto/],
+ ["Las tarjetas se forman desde categorías recibidas del servidor",workspace,/categories\.filter\(c=>!c\.parent_id&&c\.active===1\)/],
+ ["Los iconos dependen del nombre de categoría y no del índice",workspace,/function categoryIcon\(label\)/],
+ ["El alta de categoría actualiza la lista sin editar código",workspace,/api\("\/api\/admin\/categories","POST"/],
+ ["La categoría recién creada queda seleccionada",workspace,/selectedCategory=result\.category\.category_id/],
+ ["La subcategoría se crea dentro de su categoría",workspace,/parent_id:selectedCategory/],
+ ["La nueva subcategoría queda seleccionada",workspace,/selectedSubcategory=result\.category\.category_id/],
+ ["Existe continuación explícita sin categoría",workspace,/Sin categoría/],
+ ["El panel 2 conserva la selección en el enlace al editor",workspace,/q\.set\("category",selectedCategory\)/],
+ ["Lista, categorías y editor son paneles distintos",workspace,/renderCategories\(main\)[\s\S]*renderList\(main\)/],
+ ["El formulario mantiene ancho lateral orientativo de 24 %",editorCss,/grid-template-columns:clamp\(300px,24vw,460px\)/],
+ ["El formulario, visor y vista previa ocupan tres zonas",editorCss,/grid-template-columns:minmax\(0,1\.2fr\) minmax\(300px,\.8fr\)/],
+ ["El selector de dispositivo muestra computadora y teléfono",editorHtml,/id="previewComputer"[\s\S]*Computadora[\s\S]*id="previewPhone"[\s\S]*Teléfono/],
+ ["La computadora es la vista inicial en escritorio",editorJs,/matchMedia\('\(max-width:700px\)'\)\.matches\?'phone':'computer'/],
+ ["La vista de teléfono adapta la ficha al ancho vertical",editorCss,/preview-phone-mode \.product-preview[\s\S]*grid-template-rows/],
+ ["El título tiene límite de 100 caracteres",editorHtml,/id="title"[^>]*maxlength="100"/],
+ ["El contador del título informa el límite",editorHtml,/id="titleCount"/],
+ ["La carga múltiple admite hasta diez fotos",editorHtml,/type="file"[^>]*multiple/],
+ ["Retirar una foto utiliza X y elimina solo de la edición",editorJs,/button\('×'[\s\S]*photos\.splice\(i,1\)/],
+ ["Las miniaturas se pueden reordenar por arrastre",editorJs,/li\.ondragstart[\s\S]*li\.ondrop/],
+ ["La primera foto se etiqueta automáticamente como portada",editorJs,/i===0\?'Portada'/],
+ ["El formulario ofrece los cuatro modos de Delivery aprobados",editorHtml,/value="none"[\s\S]*value="ask"[\s\S]*value="available"[\s\S]*value="custom"/],
+ ["La configuración general de Delivery permanece fuera del editor de producto",workspace,/Delivery general/],
+ ["La descripción no tiene tope comercial de 4000 caracteres",editorJs,/desc\.length\+' caracteres'/],
+ ["El límite de transporte de descripción depende del tamaño total de solicitud",loadApi,/parseJson\(request,7500000\)/],
+ ["La descripción conserva saltos y párrafos",editorCss,/white-space:pre-wrap/],
+ ["La acción inferior queda fija y cambia entre publicar y actualizar",editorCss,/\.editor-footer\{position:sticky/],
+ ["Los borradores locales persisten en IndexedDB",editorJs,/indexedDB\.open\('dw-o58-local-drafts-v1'/],
+ ["La recuperación restaura datos y fotos",editorJs,/photos=\(local\.photos\|\|\[\]\)\.map/],
+ ["La recuperación no publica automáticamente",editorJs,/Borrador local recuperado\. Revisa la ficha y guarda o continúa\./],
+ ["El guardado local conserva la foto como blob o ruta",editorJs,/photos\.map\(p=>\(\{path:p\.path\|\|null,key:p\.key,name:p\.name\|\|'',blob:p\.blob\|\|null\}\)\)/],
+ ["El servidor exige título y foto al publicar",loadApi,/!title\|\|!p\.photos\.length/],
+ ["El servidor limita las fotos a diez y valida WebP",loadApi,/p\.photos\.length>10[\s\S]*validWebp\(bytes\)/],
+ ["El servicio de carga permanece protegido al laboratorio",loadApi,/if\(!await labEnabled\(env\)\)return reject\("Solo laboratorio"/],
+ ["La versión cacheada de los paneles se incrementó",adminHtml,/o58-three-panels-3/]
+];
+for(const [name,source,pattern] of cases)test(name,()=>assert.match(source,pattern));

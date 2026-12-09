@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const fields=['title','code','category','subcategory','regular','promo','available','delivery','deliveryCustom','description'];
 const urls=new Map();
-let photos=[],index=0,id=null,saved=[],currentDescription='',busy=false,editing=false,categories=[],dirty=false,deliveryGlobal=true;
+let photos=[],index=0,id=null,saved=[],currentDescription='',busy=false,editing=false,categories=[],dirty=false,deliveryGlobal=true,previewDevice=matchMedia('(max-width:700px)').matches?'phone':'computer';
 let localSaveTimer=null,localDbPromise=null;
 function localDb(){if(!localDbPromise)localDbPromise=new Promise((resolve,reject)=>{const request=indexedDB.open('dw-o58-local-drafts-v1',1);request.onupgradeneeded=()=>request.result.createObjectStore('drafts',{keyPath:'key'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});return localDbPromise;}
 async function localDraftPut(key,value){const db=await localDb();return new Promise((resolve,reject)=>{const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').put({key,...value});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});}
@@ -77,6 +77,7 @@ async function upload(files,position){
 $('upload').onchange=()=>{const files=[...$('upload').files];$('upload').value='';void upload(files);};
 function render(){
   const desc=$('description').value;
+  $('previewPanel').classList.toggle('preview-phone-mode',previewDevice==='phone');$('previewComputer').setAttribute('aria-pressed',String(previewDevice==='computer'));$('previewPhone').setAttribute('aria-pressed',String(previewDevice==='phone'));
   $('count').textContent=desc.length+' caracteres';$('titleCount').textContent=$('title').value.length+' / 100 caracteres';$('titleCount').className=$('title').value.length>100?'error':'';
   $('draft').disabled=$('publish').disabled=$('upload').disabled=busy;
   $('editorTitle').textContent=editing?'Editar producto':'Crear producto';
@@ -212,6 +213,7 @@ $('previewToggle').onclick=()=>{
  $('previewToggle').setAttribute('aria-expanded',String(openPreview));
  $('previewToggle').textContent=openPreview?'Vista previa abierta':'Ver vista previa';
 };
+$('previewComputer').onclick=()=>{previewDevice='computer';render()};$('previewPhone').onclick=()=>{previewDevice='phone';render()};
 $('backToEditor').onclick=()=>{
  $('workspace').classList.remove('preview-open');
  $('previewToggle').setAttribute('aria-expanded','false');
