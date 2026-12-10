@@ -134,6 +134,13 @@ await page.locator("#o58Workspace").getByRole("button",{name:"Continuar",exact:t
 await check("48 Flujo continúa al formulario del panel 2",()=>new URL(page.url()).pathname==="/admin/carga/");
 await check("49 Formulario conserva categoría y subcategoría",async()=>await page.locator("#category").inputValue()===root.category_id&&await page.locator("#subcategory").inputValue()===sub.category_id);
 await page.locator("#title").fill("Borrador local recuperable");await page.locator("#description").fill("Texto de prueba aislado.");
+await page.locator("#upload").setInputFiles("assets/Carpa_Infantil_Rosada_Para_Ninas_1080x1440.webp");
+await page.getByText(/Fotos verificadas\./).waitFor({timeout:15000});
+await page.locator("#viewer img").waitFor({state:"visible",timeout:10000});
+await check("45 La foto real del catálogo conserva proporción 3:4 en el visor",async()=>{
+ const v=await page.locator("#viewer").evaluate(el=>{const r=el.getBoundingClientRect();const i=el.querySelector("img");return {ratio:r.width/r.height,naturalRatio:i.naturalWidth/i.naturalHeight,naturalWidth:i.naturalWidth,naturalHeight:i.naturalHeight}});
+ assert(Math.abs(v.ratio-.75)<.01,"visor "+v.ratio);assert(Math.abs(v.naturalRatio-.75)<.01,"foto "+v.naturalWidth+"×"+v.naturalHeight);return true
+});
 await page.getByText("Borrador local guardado.").waitFor({timeout:10000});
 await check("48 Editor guarda el borrador local en IndexedDB",()=>page.locator("#message").innerText().then(x=>x.includes("Borrador local guardado")));
 await check("49 Vista previa actualiza el título",()=>page.locator("#pvTitle").innerText().then(x=>x==="Borrador local recuperable"));
@@ -149,5 +156,9 @@ await check("49 Aviso de recuperación requiere revisión",()=>page.locator("#me
 await check("48 No se efectuaron escrituras de datos a las APIs simuladas",()=>writes.length===0);
 await page.setViewportSize({width:1440,height:900});await page.screenshot({path:out+"/06-panel-3-vista-previa-1440x900.png",fullPage:true});
 await page.setViewportSize({width:390,height:844});await page.getByRole("button",{name:"Ver vista previa"}).click();await check("49 El panel de vista previa permanece visible en móvil",()=>page.locator("#previewPanel").isVisible());await page.screenshot({path:out+"/07-panel-3-vista-previa-390x844.png",fullPage:true});
+await page.locator(".preview-actions").scrollIntoViewIfNeeded();await check("50 Los cuatro iconos y Comprar se conservan en el panel móvil",async()=>{
+ const labels=await page.locator(".preview-actions button:not(.preview-buy)").evaluateAll(xs=>xs.map(x=>x.getAttribute("aria-label")));
+ assert(JSON.stringify(labels)==JSON.stringify(["Favoritos","WhatsApp","Compartir","Carrito"]),"orden "+JSON.stringify(labels));return await page.locator(".preview-buy").isVisible()
+});await page.screenshot({path:out+"/08-panel-3-acciones-390x844.png",fullPage:false});
 await writeFile(out+"/resultado.txt",["O58 E2E SHA "+sha,"Preview "+previewUrl,"Checks aprobados "+ok.length,...ok.map((x,i)=>String(i+1).padStart(2,"0")+" PASS "+x),"Fallos "+bad.length,...bad.map(x=>"FAIL "+x),"Escrituras API sintética "+writes.length].join("\n")+"\n");
 await browser.close();console.log("Resumen "+ok.length+" PASS; "+bad.length+" FAIL; escrituras "+writes.length);if(bad.length)process.exitCode=1;

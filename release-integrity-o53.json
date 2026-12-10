@@ -15,8 +15,8 @@
     },
     {
       "path": "admin/carga/app.js",
-      "bytes": 18639,
-      "sha256": "de3ac8f8e02ae8ce9ee69e58883a2a40b74f58e86ad09b459e99ee118f1cb317"
+      "bytes": 18763,
+      "sha256": "9159d3bbb5f4a11ca8b0645e5a9b4a279f252142ab1560dafa6052538ad6cc90"
     },
     {
       "path": "admin/carga/index.html",
@@ -25,8 +25,8 @@
     },
     {
       "path": "admin/carga/style.css",
-      "bytes": 19925,
-      "sha256": "98d4ea36492e0396c5eae11f4ffc542158fc3b567b9be9b8f1b5de9aed619e1a"
+      "bytes": 20072,
+      "sha256": "14760716b83a62d23e0d89045c9365414643a498ebb695547bb81f824d3ac6a0"
     },
     {
       "path": "admin/index.html",
@@ -2391,7 +2391,7 @@
     {
       "path": "test/order58-three-panels.test.mjs",
       "bytes": 6968,
-      "sha256": "73d9fd7d07a3b9e619ce68d1f3028fa45413f5039f8ccdf1040a01c7d5b08471"
+      "sha256": "0d7173f0516a982af0c1a02b34cd53b4ed29313df87d341df09df20879cc53c6"
     },
     {
       "path": "test/order9-mobile.test.mjs",
@@ -2400,8 +2400,8 @@
     },
     {
       "path": "tools/admin-o58-e2e.mjs",
-      "bytes": 18381,
-      "sha256": "a0ab86e674fc5d95f342f372bbdcee855871e3097125c883421ce6ddd0c36413"
+      "bytes": 19690,
+      "sha256": "071142050bda32dc1f27a7f60e8cb4aaaf16330d28dd5faf0f23dec63965525a"
     },
     {
       "path": "tools/browser-certification.mjs",

@@ -107,6 +107,7 @@ function render(){
   $('pvDesc').textContent=desc||'La descripción aparecerá aquí.';
   $('pvDesc').classList.toggle('description-placeholder',!desc);
   $('photoCount').textContent=photos.length+' / 10';
+  $('previewPanel').querySelector('.preview-gallery').classList.toggle('has-gallery',photos.length>1);
   $('photos').replaceChildren();$('viewer').replaceChildren();
   if(photos.length){
     const photo=photos[index]??photos[0],img=document.createElement('img');img.src=photoUrl(photo);img.alt=photo.name||'Foto del producto';
@@ -116,7 +117,7 @@ function render(){
     next.setAttribute('aria-label','Fotografía siguiente');
     const count=document.createElement('span');count.className='photo-count';count.textContent='Foto '+(index+1)+' de '+photos.length;
     $('viewer').append(img,previous,next,count);
-    $('previewThumbnails').replaceChildren(...photos.map((item,i)=>{
+    $('previewThumbnails').replaceChildren(...(photos.length>1?photos:[]).map((item,i)=>{
       const li=document.createElement('li'),select=button('',()=>{index=i;render();}),thumb=document.createElement('img');
       select.className='preview-thumb';select.setAttribute('aria-label',(i===0?'Portada':'Fotografía '+(i+1))+(i===index?', seleccionada':', mostrar'));
       select.setAttribute('aria-pressed',String(i===index));thumb.src=photoUrl(item);thumb.alt='';select.append(thumb);li.append(select);return li;

@@ -39,7 +39,7 @@ const cases=[
  ["El panel 2 conserva la selección en el enlace al editor",workspace,/q\.set\("category",selectedCategory\)/],
  ["Lista, categorías y editor son paneles distintos",workspace,/renderCategories\(main\)[\s\S]*renderList\(main\)/],
  ["El formulario usa el ancho lateral V13 de 22 %",editorCss,/--panel-width:clamp\(280px,22vw,430px\)/],
- ["El panel V13 conserva columnas de visor y ficha",editorCss,/grid-template-columns:minmax\(0,1\.49fr\) minmax\(300px,1fr\)/],
+ ["El panel V13 conserva columnas de visor y ficha",editorCss,/grid-template-columns:minmax\(0,1\.86fr\) minmax\(300px,1fr\)/],
  ["El visor de producto conserva proporción fotográfica 3:4",editorCss,/\.preview-gallery \.viewer\{[^}]*aspect-ratio:3\/4/],
  ["Las fotos del editor se presentan en cuadrícula sin cinta de desplazamiento",editorCss,/#photos\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(68px,1fr\)\);gap:8px;overflow:visible/],
  ["La fila comercial mantiene SVG, orden y etiquetas accesibles",editorHtml,/aria-label="Favoritos"[\s\S]*aria-label="WhatsApp"[\s\S]*aria-label="Compartir"[\s\S]*aria-label="Carrito"/],
