@@ -45,6 +45,7 @@ const cases=[
  ["El marco exterior mantiene las dimensiones V13 de escritorio",editorCss,/\.preview-shell\{[^}]*width:min\(1089px,[^}]*height:min\(802px/],
  ["El visor usa el alto completo 3:4 de V13 y supera la regla de 62dvh",editorCss,/\.preview-panel \.preview-gallery \.viewer\{[^}]*height:100%[^}]*aspect-ratio:3\/4/],
  ["El panel V13 conserva la proporción del grid visor/ficha",editorCss,/\.preview-shell>\.product-preview\{[^}]*grid-template-columns:minmax\(0,1\.85fr\) minmax\(300px,1fr\)/],
+ ["La vista previa móvil permanece cerrada y solo se muestra con preview-open",editorCss,/\.preview-panel\{display:none;padding:12px\}[\s\S]*?\.workspace\.preview-open \.preview-panel\{display:flex\}/],
  ["El visor de producto conserva proporción fotográfica 3:4",editorCss,/\.preview-gallery \.viewer\{[^}]*aspect-ratio:3\/4/],
  ["Las fotos del editor se presentan en cuadrícula sin cinta de desplazamiento",editorCss,/#photos\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(68px,1fr\)\);gap:8px;overflow:visible/],
  ["La fila comercial mantiene SVG, orden y etiquetas accesibles",editorHtml,/aria-label="Favoritos"[\s\S]*aria-label="WhatsApp"[\s\S]*aria-label="Compartir"[\s\S]*aria-label="Carrito"/],

@@ -122,7 +122,8 @@
  :root{--v13-header-height:56px}
  .v13-topbar{padding:0 12px}
  .workspace{height:calc(100dvh - var(--v13-header-height))}
- .preview-panel{padding:12px}
+ .preview-panel{display:none;padding:12px}
+ .workspace.preview-open .preview-panel{display:flex}
  .preview-shell{width:100%;height:auto;max-height:none;min-height:0;padding:0;background:transparent;border-radius:0}
  .preview-heading{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);height:auto;min-height:36px;margin:0 0 8px}
  .preview-label{grid-column:1;grid-row:1;align-self:center}
