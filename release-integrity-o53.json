@@ -2395,8 +2395,8 @@
     },
     {
       "path": "test/order58-remember-session-ui.test.mjs",
-      "bytes": 797,
-      "sha256": "00b5b2512895f1fc300a071781a46624fb71474e8614cf2445413239326d1c78"
+      "bytes": 800,
+      "sha256": "ac5b45bf2ee27609ba7b330905630c699e3f384fc7e6dd3d8b47a0954d7d5cc1"
     },
     {
       "path": "test/order58-three-panels.test.mjs",
