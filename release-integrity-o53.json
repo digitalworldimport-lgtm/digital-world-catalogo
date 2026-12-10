@@ -5,8 +5,8 @@
   "files": [
     {
       "path": ".github/workflows/o58-admin-e2e.yml",
-      "bytes": 1805,
-      "sha256": "f22c142b73ac54de17077fadb8894913e7d3469d314823f67a5fa8714f35885d"
+      "bytes": 1816,
+      "sha256": "d799273ef40bf8c7d58b1c5789b483e083f9a3a3d801cbd646cb74e8c1263c45"
     },
     {
       "path": "admin/auth-return.js",
@@ -15,8 +15,8 @@
     },
     {
       "path": "admin/carga/app.js",
-      "bytes": 19489,
-      "sha256": "a26cf2835aa516feed9742184773dc3781363105e41bfd417315833a915f2371"
+      "bytes": 20215,
+      "sha256": "1928d11e5674dd49145fee61eccc9a3eaa61fa22a2f9043e594b4e037c24899c"
     },
     {
       "path": "admin/carga/index.html",
@@ -2395,8 +2395,8 @@
     },
     {
       "path": "test/order58-photo-drop.test.mjs",
-      "bytes": 1031,
-      "sha256": "9b747ba4f8a0ce1efa951dd7256527206d2b2f1f18d409493f3ca1bd61c4000e"
+      "bytes": 1757,
+      "sha256": "6cf91940c9a43c5b0a85dde03502464fbcc21d0b467ad5dc472ebcaf8c361cfa"
     },
     {
       "path": "test/order58-remember-session-ui.test.mjs",
@@ -2405,8 +2405,8 @@
     },
     {
       "path": "test/order58-three-panels.test.mjs",
-      "bytes": 7963,
-      "sha256": "9327959249f4ded66bf5af76311c9f2ec121ab5575462ceddeef4468663ed5ca"
+      "bytes": 7909,
+      "sha256": "a8c9c67b5cbdea5429841f8ec1ffbc5199a9df8e543f8d48f545ad76ade81df9"
     },
     {
       "path": "test/order9-mobile.test.mjs",
