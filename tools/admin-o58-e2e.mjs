@@ -167,6 +167,7 @@ await check("48 Recarga restaura el borrador con su título",()=>page.locator("#
 await check("49 Aviso de recuperación requiere revisión",()=>page.locator("#message").innerText().then(x=>x.includes("Borrador local recuperado")));
 await check("48 No se efectuaron escrituras de datos a las APIs simuladas",()=>writes.length===0);
 await page.setViewportSize({width:1440,height:900});await page.screenshot({path:out+"/06-panel-3-vista-previa-1440x900.png",fullPage:true});
+// Tras la recarga, abrir la vista previa móvil con el control explícito.
 await page.setViewportSize({width:390,height:844});await check("49 Tras recargar, la vista previa móvil queda cerrada",async()=>!(await page.locator("#previewPanel").isVisible())&&await page.locator("#previewToggle").innerText()==="Ver vista previa");await page.locator("#previewToggle").click();await check("49 El panel de vista previa abre con el control móvil",()=>page.locator("#previewPanel").isVisible());await page.screenshot({path:out+"/07-panel-3-vista-previa-390x844.png",fullPage:true});
 await page.locator(".preview-actions").scrollIntoViewIfNeeded();await check("50 Los cuatro iconos y Comprar se conservan en el panel móvil",async()=>{
  const labels=await page.locator(".preview-actions button:not(.preview-buy)").evaluateAll(xs=>xs.map(x=>x.getAttribute("aria-label")));
