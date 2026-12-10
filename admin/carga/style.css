@@ -134,4 +134,12 @@
  .preview-shell .preview-gallery{height:auto;min-height:0;padding:8px}
  .preview-panel .preview-gallery .viewer{flex:0 0 auto;width:min(100%,340px);height:auto;max-height:none;min-height:0;aspect-ratio:3/4;margin:auto}
  .preview-shell .preview-info{height:auto;min-height:0;max-height:none;overflow:visible}
+ #form > label,#form .field-row > label,#form .detail-fields > label{margin-block:8px}
+ #form .field-row{gap:6px}
 }
+
+.exit-dialog button{flex:1 1 130px;min-height:42px;padding:8px 12px;border:1px solid #59616c;border-radius:8px;background:#343941;color:#f4f5f7;font-weight:650}
+.exit-dialog button:hover{filter:brightness(1.12)}
+.exit-dialog button:focus-visible{outline:2px solid #9bcfff;outline-offset:2px}
+.exit-dialog #exitSave{border-color:#0799f5;background:#0799f5;color:#fff}
+.exit-dialog #exitDiscard{border-color:#76464b;background:#45282b;color:#ffe2e5}
