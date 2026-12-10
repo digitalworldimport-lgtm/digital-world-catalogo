@@ -2,7 +2,7 @@ name: O58 Admin E2E Lab
 on:
   push:
     branches: [catalogo-v2-laboratorio]
-    paths: [".github/workflows/o58-admin-e2e.yml", "tools/admin-o58-e2e.mjs", "release-integrity-o53.json", "admin/**", "functions/api/admin/**", "functions/api/catalog-content.js", "functions/api/catalog-prices.js", "products.js"]
+    paths: [".github/workflows/o58-admin-e2e.yml", "tools/admin-o58-e2e.mjs", "release-integrity-o53.json", "admin/**", "functions/api/admin/**", "functions/api/catalog-content.js", "functions/api/catalog-prices.js", "products.js", "test/**"]
   workflow_dispatch:
 permissions:
   contents: read
