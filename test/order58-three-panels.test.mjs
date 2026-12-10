@@ -67,7 +67,7 @@ const cases=[
  ["Los borradores locales persisten en IndexedDB",editorJs,/indexedDB\.open\('dw-o58-local-drafts-v1'/],
  ["La recuperación restaura datos y fotos",editorJs,/photos=\(local\.photos\|\|\[\]\)\.map/],
  ["La recuperación no publica automáticamente",editorJs,/Borrador local recuperado\. Revisa la ficha y guarda o continúa\./],
- ["El guardado local conserva la foto como blob o ruta",editorJs,/photos\.map\(p=>\(\{path:p\.path\|\|null,key:p\.key,name:p\.name\|\|'',blob:p\.blob\|\|null\}\)\)/],
+ ["El guardado local conserva la foto como blob o ruta",editorJs,/photos\.map\(p=>\(\{path:p\.path\|\|null,key:p\.key,name:p\.name\|\|'',blob:p\.blob\|\|null,originalName:p\.originalName\|\|'',originalBlob:p\.originalBlob\|\|null\}\)\)/],
  ["El servidor exige título y foto al publicar",loadApi,/!title\|\|!p\.photos\.length/],
  ["El servidor limita las fotos a diez y valida WebP",loadApi,/p\.photos\.length>10[\s\S]*validWebp\(bytes\)/],
  ["El servicio de carga permanece protegido al laboratorio",loadApi,/if\(!await labEnabled\(env\)\)return reject\("Solo laboratorio"/],
