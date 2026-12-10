@@ -62,6 +62,15 @@ const price={product_id:product.product_id,regular_cents:12000,promo_cents:10000
 const draft={draftId:"00000000-0000-4000-8000-000000000058",title:"Borrador sintético O58",code:"DW-SON-058",category:root.category_id,subcategory:sub.category_id,description:"Borrador",regular:11000,promo:null,available:true,deliveryMode:"ask",photos:[]};
 const reply=(route,status,obj)=>route.fulfill({status,contentType:"application/json",body:JSON.stringify(obj)});
 const ctx=await browser.newContext({viewport:{width:1859,height:905},deviceScaleFactor:1}),page=await ctx.newPage();
+await page.addInitScript(()=>{
+ window.__o58ImageDebug=[];
+ const bitmap=window.createImageBitmap.bind(window);
+ window.createImageBitmap=async(...args)=>{try{const value=await bitmap(...args);window.__o58ImageDebug.push({stage:"bitmap",width:value.width,height:value.height});return value}catch(error){window.__o58ImageDebug.push({stage:"bitmap-error",name:error.name,message:error.message});throw error}};
+ const digest=crypto.subtle.digest.bind(crypto.subtle);
+ crypto.subtle.digest=async(...args)=>{try{return await digest(...args)}catch(error){window.__o58ImageDebug.push({stage:"digest-error",name:error.name,message:error.message});throw error}};
+ const toBlob=HTMLCanvasElement.prototype.toBlob;
+ HTMLCanvasElement.prototype.toBlob=function(callback,type,quality){return toBlob.call(this,blob=>{window.__o58ImageDebug.push({stage:"canvas-blob",type:blob?.type,size:blob?.size||0});callback(blob)},type,quality)};
+});
 await page.route("**/api/admin/**",async route=>{
  const q=route.request(),path=new URL(q.url()).pathname,m=q.method();if(m!=="GET"&&path!=="/api/admin/auth")writes.push(m+" "+path);
  if(path==="/api/admin/auth"&&m==="GET")return mode==="fault"?reply(route,503,{error:"Temporal"}):reply(route,200,{configured:true,authenticated:false,setup_available:false});
@@ -135,8 +144,11 @@ await check("48 Flujo continúa al formulario del panel 2",()=>new URL(page.url(
 await check("49 Formulario conserva categoría y subcategoría",async()=>await page.locator("#category").inputValue()===root.category_id&&await page.locator("#subcategory").inputValue()===sub.category_id);
 await page.locator("#title").fill("Borrador local recuperable");await page.locator("#description").fill("Texto de prueba aislado.");
 await page.locator("#upload").setInputFiles("assets/Carpa_Infantil_Rosada_Para_Ninas_1080x1440.webp");
-await page.getByText(/Fotos verificadas\./).waitFor({timeout:15000});
-await page.locator("#viewer img").waitFor({state:"visible",timeout:10000});
+await page.waitForFunction(()=>/^Fotos (verificadas|conservadas\.)/.test(document.querySelector("#message")?.textContent||""),{timeout:20000});
+const uploadMessage=await page.locator("#message").innerText(),imageDebug=await page.evaluate(()=>window.__o58ImageDebug||[]);
+console.log("O58_UPLOAD_DIAGNOSTIC "+JSON.stringify({uploadMessage,imageDebug}));
+await check("44 La carga convierte y conserva la fotografía real",()=>{assert(uploadMessage.startsWith("Fotos verificadas."),uploadMessage+" "+JSON.stringify(imageDebug));return true});
+if(uploadMessage.startsWith("Fotos verificadas."))await page.locator("#viewer img").waitFor({state:"visible",timeout:10000});
 await check("45 La foto real del catálogo conserva proporción 3:4 en el visor",async()=>{
  const v=await page.locator("#viewer").evaluate(el=>{const r=el.getBoundingClientRect();const i=el.querySelector("img");return {ratio:r.width/r.height,naturalRatio:i.naturalWidth/i.naturalHeight,naturalWidth:i.naturalWidth,naturalHeight:i.naturalHeight}});
  assert(Math.abs(v.ratio-.75)<.01,"visor "+v.ratio);assert(Math.abs(v.naturalRatio-.75)<.01,"foto "+v.naturalWidth+"×"+v.naturalHeight);return true
