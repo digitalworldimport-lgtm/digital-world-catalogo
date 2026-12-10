@@ -8,7 +8,7 @@ async function localDraftPut(key,value){const db=await localDb();return new Prom
 async function localDraftGet(key){const db=await localDb();return new Promise((resolve,reject)=>{const req=db.transaction('drafts').objectStore('drafts').get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});}
 async function localDraftDelete(key){const db=await localDb();return new Promise((resolve,reject)=>{const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});}
 function localDraftKey(){return editing?'edit:'+id:id?'draft:'+id:'new';}
-function scheduleLocalDraft(){if(!dirty)return;clearTimeout(localSaveTimer);localSaveTimer=setTimeout(()=>{const values=Object.fromEntries(fields.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));void localDraftPut(localDraftKey(),{values,photos:photos.map(p=>({path:p.path||null,key:p.key,name:p.name||'',blob:p.blob||null})),savedAt:new Date().toISOString()}).then(()=>message('Borrador local guardado.')).catch(()=>message('No se pudo guardar el borrador local.',true));},350);}
+function scheduleLocalDraft(){if(!dirty)return;clearTimeout(localSaveTimer);localSaveTimer=setTimeout(()=>{const values=Object.fromEntries(fields.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));void localDraftPut(localDraftKey(),{values,photos:photos.map(p=>({path:p.path||null,key:p.key,name:p.name||'',blob:p.blob||null,originalName:p.originalName||'',originalBlob:p.originalBlob||null})),savedAt:new Date().toISOString()}).then(()=>message('Borrador local guardado.')).catch(()=>message('No se pudo guardar el borrador local.',true));},350);}
 async function restoreLocalDraft(key){try{const local=await localDraftGet(key);if(!local)return false;for(const k of fields){if($(k).type==='checkbox')$(k).checked=!!local.values?.[k];else if(local.values?.[k]!==undefined)$(k).value=local.values[k]}subcategories();photos=(local.photos||[]).map(p=>({...p}));index=0;dirty=true;render();message('Borrador local recuperado. Revisa la ficha y guarda o continúa.');return true}catch{return false}}
 function photoUrl(photo){
  if(photo.path)return photo.path.startsWith('api/o58-media/')?'/api/admin/o58-load?media='+photo.path.split('/').at(-1):'/'+photo.path;
@@ -37,6 +37,15 @@ function rotate(from,to){
 async function convert(file){
   const bmp = await createImageBitmap(file);
   try{
+    const isWebp=file.type==='image/webp'&&file.size<=460800&&bmp.width<=1600&&bmp.height<=1600;
+    if(isWebp){
+      const header=new Uint8Array(await file.slice(0,12).arrayBuffer());
+      const validHeader=header.length===12&&String.fromCharCode(...header.slice(0,4))==='RIFF'&&String.fromCharCode(...header.slice(8,12))==='WEBP';
+      if(validHeader){
+        const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+        return {key:hash,blob:file,name:file.name,originalBlob:file,originalName:file.name};
+      }
+    }
     const ratio = Math.min(1,1600/Math.max(bmp.width,bmp.height));
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1,Math.round(bmp.width*ratio));
@@ -51,7 +60,7 @@ async function convert(file){
     if(blob?.type!=='image/webp')throw Error('No se pudo convertir a WebP.');
     const verify = await createImageBitmap(blob);verify.close();
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
-    return {key:hash,blob,name:file.name};
+    return {key:hash,blob,name:file.name,originalBlob:file,originalName:file.name};
   }finally{bmp.close();}
 }
 async function upload(files,position){
