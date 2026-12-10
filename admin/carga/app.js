@@ -74,6 +74,12 @@ async function upload(files,position){
   }finally{busy=false;render();scheduleLocalDraft();}
 }
 $('upload').onchange=()=>{const files=[...$('upload').files];$('upload').value='';void upload(files);};
+const uploadZone=$('upload').labels[0];
+function hasDraggedFiles(event){return Array.from(event.dataTransfer?.types||[]).includes('Files');}
+uploadZone.ondragenter=event=>{if(hasDraggedFiles(event)){event.preventDefault();uploadZone.classList.add('drag-over');}};
+uploadZone.ondragover=event=>{if(hasDraggedFiles(event)){event.preventDefault();event.dataTransfer.dropEffect='copy';uploadZone.classList.add('drag-over');}};
+uploadZone.ondragleave=event=>{if(!uploadZone.contains(event.relatedTarget))uploadZone.classList.remove('drag-over');};
+uploadZone.ondrop=event=>{event.preventDefault();uploadZone.classList.remove('drag-over');if(hasDraggedFiles(event))void upload(Array.from(event.dataTransfer.files||[]));};
 function render(){
   const desc=$('description').value;
   $('previewPanel').classList.toggle('preview-phone-mode',previewDevice==='phone');$('previewComputer').setAttribute('aria-pressed',String(previewDevice==='computer'));$('previewPhone').setAttribute('aria-pressed',String(previewDevice==='phone'));
