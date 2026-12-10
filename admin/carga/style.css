@@ -93,3 +93,44 @@
  .preview-gallery .viewer{width:min(100%,340px);height:auto;max-height:none;aspect-ratio:3/4;margin:auto}
  .preview-info{padding:12px 14px}
 }
+
+/* O58 V13: restituye el encabezado de marca y la etiqueta de vista previa.
+   La regla de escritorio también corrige la cascada que limitaba el visor a 62dvh. */
+:root{--v13-header-height:64px}
+.v13-topbar{height:var(--v13-header-height);display:flex;align-items:center;padding:0 16px;background:#17191d;border-bottom:1px solid var(--line)}
+.v13-brand{display:flex;align-items:center;gap:16px}
+.v13-close{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#303031;color:#f4f5f7;font-size:28px;line-height:1}
+.v13-logo{display:block;width:88px;height:44px;object-fit:contain}
+.workspace{height:calc(100dvh - var(--v13-header-height))}
+.preview-panel{display:flex;flex-direction:column;align-items:center;padding:4px clamp(16px,3vw,48px) 35px;scrollbar-gutter:auto}
+.preview-shell{display:flex;flex:0 0 auto;flex-direction:column;width:min(1089px,calc(100% - 20px));height:min(802px,calc(100dvh - 98px));max-height:802px;min-height:460px;margin:0 auto;padding:16px;background:#181b20;border-radius:10px}
+.preview-heading{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;flex:0 0 36px;height:36px;min-height:36px;margin:0}
+.preview-label{grid-column:1;margin:0;color:#f4f5f7;font-size:14px;line-height:18px;font-weight:600}
+.preview-device{grid-column:2;justify-self:center;height:36px;gap:4px;padding:1px}
+.preview-device button{width:38px;min-width:38px;height:32px;min-height:32px;padding:4px}
+.live-indicator{grid-column:3;justify-self:end;margin:0}
+.back-button{display:none}
+.preview-shell>.product-preview{flex:1 1 auto;width:100%;height:auto;max-height:none;min-height:0;margin:0;grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr)}
+.preview-shell .preview-gallery{height:100%;min-height:0;padding:0;gap:0}
+.preview-shell .preview-info{height:100%;min-height:0;max-height:100%;overflow-y:auto}
+.preview-panel .preview-gallery .viewer{flex:0 0 auto;width:auto;height:100%;max-width:100%;max-height:none;min-height:0;aspect-ratio:3/4;align-self:center;margin:auto}
+@media(min-width:701px){
+ .preview-panel.preview-phone-mode .preview-shell>.product-preview{width:min(390px,100%);height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,72%) minmax(0,28%);margin:0 auto}
+ .preview-panel.preview-phone-mode .preview-shell .preview-gallery .viewer{width:auto;height:100%;max-height:none}
+}
+@media(max-width:700px){
+ :root{--v13-header-height:56px}
+ .v13-topbar{padding:0 12px}
+ .workspace{height:calc(100dvh - var(--v13-header-height))}
+ .preview-panel{padding:12px}
+ .preview-shell{width:100%;height:auto;max-height:none;min-height:0;padding:0;background:transparent;border-radius:0}
+ .preview-heading{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);height:auto;min-height:36px;margin:0 0 8px}
+ .preview-label{grid-column:1;grid-row:1;align-self:center}
+ .preview-device{grid-column:2;grid-row:1;justify-self:center}
+ .back-button{display:block;grid-column:3;grid-row:1;justify-self:end;padding:6px 8px;font-size:12px}
+ .live-indicator{grid-column:1/-1;grid-row:2;justify-self:end;font-size:10px}
+ .preview-shell>.product-preview{width:100%;height:auto;max-height:none;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+ .preview-shell .preview-gallery{height:auto;min-height:0;padding:8px}
+ .preview-panel .preview-gallery .viewer{flex:0 0 auto;width:min(100%,340px);height:auto;max-height:none;min-height:0;aspect-ratio:3/4;margin:auto}
+ .preview-shell .preview-info{height:auto;min-height:0;max-height:none;overflow:visible}
+}

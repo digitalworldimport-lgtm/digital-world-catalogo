@@ -20,13 +20,18 @@
     },
     {
       "path": "admin/carga/index.html",
-      "bytes": 7504,
-      "sha256": "336903f07f5133f6b3c019e0ffac94c38972e0587fd1a8253d91aa6f1a1d6fd1"
+      "bytes": 7817,
+      "sha256": "dcad400a08456a56c3530c3e96deb3d56014b3d0266c5688a31c61001153533f"
     },
     {
       "path": "admin/carga/style.css",
-      "bytes": 20072,
-      "sha256": "14760716b83a62d23e0d89045c9365414643a498ebb695547bb81f824d3ac6a0"
+      "bytes": 23664,
+      "sha256": "b43ca42c72e2f2539e88a956f0f56d3be827878ee84853253ba1c79b50513eba"
+    },
+    {
+      "path": "admin/carga/v13-logo.png",
+      "bytes": 60412,
+      "sha256": "f0a5a99ed8a0362420ef892e939ae820e393d2b73ac7b298010538e8cabbc260"
     },
     {
       "path": "admin/index.html",
@@ -2390,8 +2395,8 @@
     },
     {
       "path": "test/order58-three-panels.test.mjs",
-      "bytes": 6968,
-      "sha256": "0d7173f0516a982af0c1a02b34cd53b4ed29313df87d341df09df20879cc53c6"
+      "bytes": 7759,
+      "sha256": "9182daa765df2de55ca5ebe5561e7e2c0ae9a2a67934b81c42f37feeec549c29"
     },
     {
       "path": "test/order9-mobile.test.mjs",

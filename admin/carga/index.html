@@ -5,16 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111318">
 <title>Módulo de carga · Digital World Import</title>
-<link rel="stylesheet" href="style.css?v=o58-v13-1">
+<link rel="stylesheet" href="style.css?v=o58-v13-2">
 <script src="/admin/network.js?v=o58-network-1"></script>
 </head>
 <body>
+<header class="v13-topbar" aria-label="Digital World Import">
+  <div class="v13-brand">
+    <button id="closeEditor" class="v13-close" type="button" aria-label="Cerrar editor" title="Cerrar editor">×</button>
+    <img class="v13-logo" src="v13-logo.png" alt="Digital World Import" width="88" height="44">
+  </div>
+</header>
 <main id="workspace" class="workspace">
   <aside class="editor" aria-label="Editor de producto">
     <div class="editor-scroll">
       <div class="editor-heading">
         <div><p class="eyebrow">CATÁLOGO</p><h1 id="editorTitle">Crear producto</h1></div>
-        <button id="draft" class="quiet-button" type="button">Guardar borrador</button><button id="closeEditor" class="quiet-button" type="button" aria-label="Cerrar editor">×</button>
+        <button id="draft" class="quiet-button" type="button">Guardar borrador</button>
       </div>
       <button id="previewToggle" class="preview-toggle" type="button" aria-expanded="false" aria-controls="previewPanel">Ver vista previa</button>
       <form id="form">
@@ -47,7 +53,8 @@
   </aside>
 
   <section id="previewPanel" class="preview-panel" aria-label="Vista previa de la ficha">
-    <div class="preview-heading"><div class="preview-device" role="group" aria-label="Dispositivo de vista previa"><button id="previewComputer" type="button" aria-label="Vista de computadora" title="Computadora" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8M12 17v4"></path></svg></button><button id="previewPhone" type="button" aria-label="Vista de teléfono" title="Teléfono" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2"></rect><path d="M10 5h4M11 18.5h2"></path></svg></button></div><button id="backToEditor" class="back-button" type="button">Volver al editor</button><span class="live-indicator"><i></i>Actualizada al instante</span></div>
+    <div class="preview-shell">
+    <div class="preview-heading"><h2 class="preview-label">Vista previa</h2><div class="preview-device" role="group" aria-label="Dispositivo de vista previa"><button id="previewComputer" type="button" aria-label="Vista de computadora" title="Computadora" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"></rect><path d="M8 21h8M12 17v4"></path></svg></button><button id="previewPhone" type="button" aria-label="Vista de teléfono" title="Teléfono" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2"></rect><path d="M10 5h4M11 18.5h2"></path></svg></button></div><button id="backToEditor" class="back-button" type="button">Volver al editor</button><span class="live-indicator"><i></i>Actualizada al instante</span></div>
     <article class="product-preview">
       <div class="preview-gallery">
         <div id="viewer" class="viewer" aria-label="Visor de fotografías">
@@ -74,6 +81,7 @@
         <small id="previewPosition" class="preview-position">Nuevo producto</small>
       </div>
     </article>
+    </div>
   </section>
 </main>
 <dialog id="exitDialog" class="exit-dialog"><p>Hay cambios sin guardar.</p><div><button id="exitSave" type="button">Guardar borrador</button><button id="exitDiscard" type="button">Descartar cambios</button><button id="exitContinue" type="button">Seguir editando</button></div></dialog>
