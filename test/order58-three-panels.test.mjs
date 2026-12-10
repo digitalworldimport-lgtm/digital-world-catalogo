@@ -38,8 +38,11 @@ const cases=[
  ["Existe continuación explícita sin categoría",workspace,/Sin categoría/],
  ["El panel 2 conserva la selección en el enlace al editor",workspace,/q\.set\("category",selectedCategory\)/],
  ["Lista, categorías y editor son paneles distintos",workspace,/renderCategories\(main\)[\s\S]*renderList\(main\)/],
- ["El formulario mantiene ancho lateral orientativo de 24 %",editorCss,/grid-template-columns:clamp\(300px,24vw,460px\)/],
- ["El formulario, visor y vista previa ocupan tres zonas",editorCss,/grid-template-columns:minmax\(0,1\.2fr\) minmax\(300px,\.8fr\)/],
+ ["El formulario usa el ancho lateral V13 de 22 %",editorCss,/--panel-width:clamp\(280px,22vw,430px\)/],
+ ["El panel V13 conserva columnas de visor y ficha",editorCss,/grid-template-columns:minmax\(0,1\.49fr\) minmax\(300px,1fr\)/],
+ ["El visor de producto conserva proporción fotográfica 3:4",editorCss,/\.preview-gallery \.viewer\{[^}]*aspect-ratio:3\/4/],
+ ["Las fotos del editor se presentan en cuadrícula sin cinta de desplazamiento",editorCss,/#photos\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(68px,1fr\)\);gap:8px;overflow:visible/],
+ ["La fila comercial mantiene SVG, orden y etiquetas accesibles",editorHtml,/aria-label="Favoritos"[\s\S]*aria-label="WhatsApp"[\s\S]*aria-label="Compartir"[\s\S]*aria-label="Carrito"/],
  ["El selector de dispositivo muestra computadora y teléfono",editorHtml,/id="previewComputer"[\s\S]*Computadora[\s\S]*id="previewPhone"[\s\S]*Teléfono/],
  ["La computadora es la vista inicial en escritorio",editorJs,/matchMedia\('\(max-width:700px\)'\)\.matches\?'phone':'computer'/],
  ["La vista de teléfono adapta la ficha al ancho vertical",editorCss,/preview-phone-mode \.product-preview[\s\S]*grid-template-rows/],
@@ -62,6 +65,6 @@ const cases=[
  ["El servidor exige título y foto al publicar",loadApi,/!title\|\|!p\.photos\.length/],
  ["El servidor limita las fotos a diez y valida WebP",loadApi,/p\.photos\.length>10[\s\S]*validWebp\(bytes\)/],
  ["El servicio de carga permanece protegido al laboratorio",loadApi,/if\(!await labEnabled\(env\)\)return reject\("Solo laboratorio"/],
- ["La versión cacheada de los paneles se incrementó",adminHtml,/o58-three-panels-3/]
+ ["La versión cacheada V13 se incrementó",adminHtml,/o58-v13-1/]
 ];
 for(const [name,source,pattern] of cases)test(name,()=>assert.match(source,pattern));

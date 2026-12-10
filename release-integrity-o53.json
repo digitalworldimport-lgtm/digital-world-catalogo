@@ -15,23 +15,23 @@
     },
     {
       "path": "admin/carga/app.js",
-      "bytes": 18095,
-      "sha256": "9a5fe292abee0d897861382bd189ff0bd6bc57e433ee27ebf1f8e10d33df6436"
+      "bytes": 18639,
+      "sha256": "de3ac8f8e02ae8ce9ee69e58883a2a40b74f58e86ad09b459e99ee118f1cb317"
     },
     {
       "path": "admin/carga/index.html",
-      "bytes": 6679,
-      "sha256": "f025275231de375ef79478224bca8adee8b10f6ca06b1a0dd341faf25b0f42dc"
+      "bytes": 7504,
+      "sha256": "336903f07f5133f6b3c019e0ffac94c38972e0587fd1a8253d91aa6f1a1d6fd1"
     },
     {
       "path": "admin/carga/style.css",
-      "bytes": 16960,
-      "sha256": "c9dfac15f9df1383380c2120753e88c01c32a5d65ecb2be5a042e5e3b22d2e21"
+      "bytes": 19925,
+      "sha256": "98d4ea36492e0396c5eae11f4ffc542158fc3b567b9be9b8f1b5de9aed619e1a"
     },
     {
       "path": "admin/index.html",
-      "bytes": 12584,
-      "sha256": "68d9473f9a15558323d1fc3c3a23002bb31f1d508b410571e01a1b6d91095ab9"
+      "bytes": 12566,
+      "sha256": "9ca4abb1feacacf17d6daf151e2322a7c6cc56130e52a91dc35f50268c6b1f43"
     },
     {
       "path": "admin/network.js",
@@ -2390,8 +2390,8 @@
     },
     {
       "path": "test/order58-three-panels.test.mjs",
-      "bytes": 6495,
-      "sha256": "5626e0fc4521cc39cbbd562fbf391d4d6f09a8c4237193a555d8a255b30acc1e"
+      "bytes": 6968,
+      "sha256": "73d9fd7d07a3b9e619ce68d1f3028fa45413f5039f8ccdf1040a01c7d5b08471"
     },
     {
       "path": "test/order9-mobile.test.mjs",

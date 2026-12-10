@@ -16,7 +16,7 @@ assert(previewUrl,"Cloudflare no confirmó el despliegue del SHA candidato");con
 console.log("SHA "+sha+" desplegado en "+previewUrl);
 await check("01 El despliegue Cloudflare corresponde al SHA del workflow",()=>checkRun.head_sha===sha&&checkRun.conclusion==="success");
 await check("02 El host es el preview del laboratorio",()=>preview.hostname.endsWith(".digital-world-catalogo-v2-lab.pages.dev"));
-const files=[["admin/","admin/index.html"],["admin/network.js?v=o58-network-1","admin/network.js"],["admin/auth-return.js?v=o58-auth-return-1","admin/auth-return.js"],["admin/panel.js?v=o58-auth-return-3","admin/panel.js"],["admin/o58-workspace.js?v=o58-three-panels-3","admin/o58-workspace.js"],["admin/o58-workspace.css?v=o58-three-panels-3","admin/o58-workspace.css"],["admin/carga/","admin/carga/index.html"],["admin/carga/app.js?v=o58-three-panels-4","admin/carga/app.js"],["admin/carga/style.css?v=o58-three-panels-3","admin/carga/style.css"],["products.js","products.js"]];
+const files=[["admin/","admin/index.html"],["admin/network.js?v=o58-network-1","admin/network.js"],["admin/auth-return.js?v=o58-auth-return-1","admin/auth-return.js"],["admin/panel.js?v=o58-auth-return-3","admin/panel.js"],["admin/o58-workspace.js?v=o58-v13-1","admin/o58-workspace.js"],["admin/o58-workspace.css?v=o58-v13-1","admin/o58-workspace.css"],["admin/carga/","admin/carga/index.html"],["admin/carga/app.js?v=o58-v13-1","admin/carga/app.js"],["admin/carga/style.css?v=o58-v13-1","admin/carga/style.css"],["products.js","products.js"]];
 const html=await fetch(new URL("admin/",preview),{signal:AbortSignal.timeout(20000)});
 await check("03 /admin/ devuelve HTTP 200",()=>html.status===200);
 for(const [route,file] of files)await check("Desplegado idéntico al SHA: "+file,async()=>{const r=route==="admin/"?html:await fetch(new URL(route,preview),{signal:AbortSignal.timeout(20000)});assert(r.ok,route+" HTTP "+r.status);assert(sum(Buffer.from(await r.arrayBuffer()))===sum(await readFile(file)),"SHA-256 distinto del checkout "+sha)});
@@ -37,7 +37,7 @@ await check("16 API públicas omiten el registro O58 sintético inactivo",()=>{
 });
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
 await mkdir(out,{recursive:true});
-const live=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
+const live=await browser.newPage({viewport:{width:1859,height:905},deviceScaleFactor:1});
 const browserErrors=[],resourceLog=[];
 live.on("pageerror",error=>browserErrors.push("pageerror: "+error.message));
 live.on("console",message=>{if(message.type()==="error")browserErrors.push("console: "+message.text())});
@@ -61,7 +61,7 @@ const product={product_id:"DW-SON-001",record_type:"product",name:"Amplificador 
 const price={product_id:product.product_id,regular_cents:12000,promo_cents:10000,wholesale_cents:null,wholesale_min_qty:null,promo_active:1,active:1};
 const draft={draftId:"00000000-0000-4000-8000-000000000058",title:"Borrador sintético O58",code:"DW-SON-058",category:root.category_id,subcategory:sub.category_id,description:"Borrador",regular:11000,promo:null,available:true,deliveryMode:"ask",photos:[]};
 const reply=(route,status,obj)=>route.fulfill({status,contentType:"application/json",body:JSON.stringify(obj)});
-const ctx=await browser.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:1}),page=await ctx.newPage();
+const ctx=await browser.newContext({viewport:{width:1859,height:905},deviceScaleFactor:1}),page=await ctx.newPage();
 await page.route("**/api/admin/**",async route=>{
  const q=route.request(),path=new URL(q.url()).pathname,m=q.method();if(m!=="GET"&&path!=="/api/admin/auth")writes.push(m+" "+path);
  if(path==="/api/admin/auth"&&m==="GET")return mode==="fault"?reply(route,503,{error:"Temporal"}):reply(route,200,{configured:true,authenticated:false,setup_available:false});
@@ -122,11 +122,11 @@ await page.locator("#o58Status").selectOption("all");await page.getByRole("butto
 await check("49 Vista cuadrícula queda activa",()=>page.getByRole("button",{name:"Vista de cuadrícula"}).getAttribute("aria-pressed").then(v=>v==="true"));
 await page.getByRole("button",{name:"Vista de lista"}).click();
 await check("48 Vista lista queda activa",()=>page.getByRole("button",{name:"Vista de lista"}).getAttribute("aria-pressed").then(v=>v==="true"));
-await page.screenshot({path:out+"/02-panel-1-lista-1920x1080.png",fullPage:true});
+await page.screenshot({path:out+"/02-panel-1-lista-1859x905.png",fullPage:true});
 await page.getByRole("button",{name:/Crear producto/}).click();
 await check("49 Crear producto abre selector de categoría",()=>page.getByRole("heading",{name:/Elegir categoría del producto/}).isVisible());
 await page.locator(".o58Category").filter({hasText:"Sonido para carros"}).first().click();
-await page.screenshot({path:out+"/03-panel-1-categoria-1920x1080.png",fullPage:true});
+await page.screenshot({path:out+"/03-panel-1-categoria-1859x905.png",fullPage:true});
 await check("48 Categoría principal queda seleccionada",()=>page.locator(".o58Category").filter({hasText:"Sonido para carros"}).first().getAttribute("aria-pressed").then(v=>v==="true"));
 await page.getByRole("button",{name:"Amplificadores",exact:true}).click();
 await check("49 Subcategoría queda seleccionada",()=>page.getByRole("button",{name:"Amplificadores",exact:true}).getAttribute("aria-pressed").then(v=>v==="true"));
@@ -137,16 +137,17 @@ await page.locator("#title").fill("Borrador local recuperable");await page.locat
 await page.getByText("Borrador local guardado.").waitFor({timeout:10000});
 await check("48 Editor guarda el borrador local en IndexedDB",()=>page.locator("#message").innerText().then(x=>x.includes("Borrador local guardado")));
 await check("49 Vista previa actualiza el título",()=>page.locator("#pvTitle").innerText().then(x=>x==="Borrador local recuperable"));
-await page.screenshot({path:out+"/04-panel-2-formulario-1920x1080.png",fullPage:true});
+await page.screenshot({path:out+"/04-panel-2-formulario-1859x905.png",fullPage:true});
 await page.getByRole("button",{name:"Teléfono"}).click();
 await check("48 Selector de dispositivo activa teléfono",()=>page.getByRole("button",{name:"Teléfono"}).getAttribute("aria-pressed").then(x=>x==="true"));
 await page.getByRole("button",{name:"Computadora"}).click();
 await check("49 Panel 3 abre sin pulsar Publicar",async()=>await page.locator("#previewPanel").isVisible()&&await page.locator("#publish").innerText()==="Publicar");
-await page.screenshot({path:out+"/05-panel-3-vista-previa-1920x1080.png",fullPage:true});
+await page.screenshot({path:out+"/05-panel-3-vista-previa-1859x905.png",fullPage:true});
 await page.reload({waitUntil:"domcontentloaded",timeout:30000});await page.locator("#title").waitFor({state:"visible",timeout:15000});
 await check("48 Recarga restaura el borrador con su título",()=>page.locator("#title").inputValue().then(x=>x==="Borrador local recuperable"));
 await check("49 Aviso de recuperación requiere revisión",()=>page.locator("#message").innerText().then(x=>x.includes("Borrador local recuperado")));
 await check("48 No se efectuaron escrituras de datos a las APIs simuladas",()=>writes.length===0);
-await page.setViewportSize({width:390,height:844});await page.getByRole("button",{name:"Ver vista previa"}).click();await check("49 El panel de vista previa permanece visible en móvil",()=>page.locator("#previewPanel").isVisible());await page.screenshot({path:out+"/06-panel-3-vista-previa-390x844.png",fullPage:true});
+await page.setViewportSize({width:1440,height:900});await page.screenshot({path:out+"/06-panel-3-vista-previa-1440x900.png",fullPage:true});
+await page.setViewportSize({width:390,height:844});await page.getByRole("button",{name:"Ver vista previa"}).click();await check("49 El panel de vista previa permanece visible en móvil",()=>page.locator("#previewPanel").isVisible());await page.screenshot({path:out+"/07-panel-3-vista-previa-390x844.png",fullPage:true});
 await writeFile(out+"/resultado.txt",["O58 E2E SHA "+sha,"Preview "+previewUrl,"Checks aprobados "+ok.length,...ok.map((x,i)=>String(i+1).padStart(2,"0")+" PASS "+x),"Fallos "+bad.length,...bad.map(x=>"FAIL "+x),"Escrituras API sintética "+writes.length].join("\n")+"\n");
 await browser.close();console.log("Resumen "+ok.length+" PASS; "+bad.length+" FAIL; escrituras "+writes.length);if(bad.length)process.exitCode=1;

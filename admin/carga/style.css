@@ -58,3 +58,37 @@
 .preview-device svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .live-indicator{grid-column:3;justify-self:end;margin-left:0}
 @media(max-width:700px){.preview-heading{display:grid;grid-template-columns:1fr auto;gap:8px}.preview-device{grid-column:1;grid-row:1;justify-self:start;order:initial}.back-button{grid-column:2;grid-row:1;justify-self:end}.live-indicator{grid-column:1/-1;grid-row:2;justify-self:end}}
+
+/* O58 · integración visual Panel 3 V13 sobre la estructura funcional certificada. */
+:root{font-family:Arial,Helvetica,sans-serif;--panel-width:clamp(280px,22vw,430px)}
+.editor-scroll{padding-left:16px;padding-right:16px}
+#photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;overflow:visible;margin:10px 0;padding:0;scrollbar-width:none}
+#photos li{min-width:0;width:100%;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;flex:none}
+#photos img{grid-column:1/-1;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+#photos li button{min-width:0;padding:2px;font-size:11px}
+.preview-panel{padding:12px clamp(16px,3vw,48px)}
+.preview-heading{min-height:40px;margin:0 auto 10px;max-width:1089px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.product-preview{width:100%;max-width:1089px;height:min(802px,calc(100dvh - 100px));max-height:802px;min-height:460px;grid-template-columns:minmax(0,1.49fr) minmax(300px,1fr)}
+.preview-gallery{padding:12px;gap:8px;align-items:center}
+.preview-gallery .viewer{flex:0 1 auto;width:auto;height:min(81dvh,calc(100% - 70px));max-height:calc(100% - 70px);min-height:0;aspect-ratio:3/4;align-self:center;margin:auto;object-fit:contain}
+.preview-info{padding:16px 18px 12px}
+.preview-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.preview-actions button{display:grid;place-items:center}
+.preview-actions button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.preview-actions button[aria-label="WhatsApp"]{color:inherit}
+.preview-thumbnails .preview-thumb{display:block;width:50px;height:55px;padding:2px;border:1px solid #373c44;border-radius:6px;background:#1b1e23}
+.preview-thumbnails .preview-thumb[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.preview-thumbnails .preview-thumb img{display:block;width:100%;height:100%;object-fit:contain;border:0}
+#photos li:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+@media(min-width:701px){.workspace{grid-template-columns:var(--panel-width) minmax(0,1fr)}.preview-panel.preview-phone-mode .product-preview{width:min(390px,100%);height:min(802px,calc(100dvh - 100px));max-height:802px}.preview-panel.preview-phone-mode .preview-gallery .viewer{width:auto;height:min(81dvh,calc(100% - 70px));max-height:calc(100% - 70px)}}
+@media(max-width:700px){
+ .editor-scroll{padding-left:15px;padding-right:15px}
+ #photos{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}
+ #photos li{width:100%}
+ .preview-panel{padding:12px}
+ .preview-heading{margin-bottom:8px}
+ .product-preview{width:100%;height:auto;max-height:none;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+ .preview-gallery{padding:8px}
+ .preview-gallery .viewer{width:min(100%,340px);height:auto;max-height:none;aspect-ratio:3/4;margin:auto}
+ .preview-info{padding:12px 14px}
+}
