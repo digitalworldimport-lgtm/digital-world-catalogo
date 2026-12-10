@@ -51,7 +51,7 @@ test("O44 usa navegación lateral aprobada en computadora y fija la navegación 
  assert.match(panel,/admin-authenticated/);
  assert.match(panel,/if\(name==="history"\)/);
  assert.match(panel,/renderCategoryItems\(\);render\(\)\}/);
- assert.match(html,/panel\.js\?v=o58-auth-return-3/);
+ assert.match(html,/panel\.js\?v=o58-remember-session-1/);
 });
 
 

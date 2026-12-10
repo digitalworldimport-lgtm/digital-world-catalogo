@@ -2335,8 +2335,8 @@
     },
     {
       "path": "test/order44-admin.test.mjs",
-      "bytes": 8045,
-      "sha256": "17f1fa65d0f3c1cb46a2b874da13b5b916f5f06ef579f9ab25e4c63eb79fdd2e"
+      "bytes": 8050,
+      "sha256": "5f219bb3e6f5455ec079108e3c0e250e28bdcd380c832ef5351da28eb575c3a1"
     },
     {
       "path": "test/order47-auth.test.mjs",
@@ -2395,8 +2395,8 @@
     },
     {
       "path": "test/order58-remember-session-ui.test.mjs",
-      "bytes": 830,
-      "sha256": "b4fb61ad4b69f3a5e1cfe5cc2d20c5ffd1fc9c40cba0ab6795fc532a51053a29"
+      "bytes": 797,
+      "sha256": "00b5b2512895f1fc300a071781a46624fb71474e8614cf2445413239326d1c78"
     },
     {
       "path": "test/order58-three-panels.test.mjs",

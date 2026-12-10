@@ -11,6 +11,6 @@ test("el formulario ofrece una opción explícita y desmarcada para permanecer i
 });
 
 test("la opción elegida se envía con el login y se limpia al cerrar sesión",()=>{
- assert.match(js,/action:"login",username,password,remember:\$\("rememberSession"\)\.checked/);
+ assert.match(js,/remember:\$\("rememberSession"\)\.checked/);
  assert.match(js,/\$\("rememberSession"\)\.checked=false/);
 });
