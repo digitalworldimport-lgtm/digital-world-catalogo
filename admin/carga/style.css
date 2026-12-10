@@ -145,3 +145,6 @@
 .exit-dialog #exitDiscard{border-color:#76464b;background:#45282b;color:#ffe2e5}
 
 .upload-zone.drag-over{border-color:#79c8ff;background:#1e2935;box-shadow:0 0 0 3px #0799f533}.upload-zone.drag-over .upload-icon{background:#0b5c91;color:#fff}
+
+/* O58: reserva espacio para miniaturas sin invadir la ficha en vista móvil de escritorio. */
+@media(min-width:701px){.preview-shell .preview-gallery.has-gallery .viewer{height:calc(100% - 68px)}}
