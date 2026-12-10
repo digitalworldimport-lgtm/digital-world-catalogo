@@ -90,8 +90,9 @@ function render(){
   $('pvTitle').textContent=$('title').value||'Título del producto';
   $('pvCode').textContent=$('code').value?'Código: '+$('code').value:'Código permanente';
   $('pvCategory').textContent=$('category').selectedOptions[0]?.textContent||'Categoría';
-  const position=saved.findIndex(item=>item.id===id);
-  $('previewPosition').textContent=position>=0?'Producto '+(position+1)+' de '+saved.length:'Nuevo producto';
+  const catalogProducts=saved.filter(item=>item.state==='Existente');
+  const position=catalogProducts.findIndex(item=>item.id===id);
+  $('previewPosition').textContent=position>=0?'Producto '+(position+1)+' de '+catalogProducts.length:'Nuevo producto';
   const regular=$('regular').value,promo=$('promo').value;
   const price=$('pvPrice');
   price.replaceChildren();
