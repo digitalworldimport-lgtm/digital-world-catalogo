@@ -29,7 +29,7 @@ export async function onRequestPost({request,env}){
   stage="failure_cleanup";
   await clearFailures(env,key);
   stage="session_create";
-  const session=await newSession(env,user.id);
+  const session=await newSession(env,user.id,p.remember===true);
   return json({ok:true,username:user.username},200,{"Set-Cookie":session.cookie});
  }catch(error){
   console.error("admin_auth_login_failure",{stage,name:error?.name||"Error",message:String(error?.message||"unknown").slice(0,240)});

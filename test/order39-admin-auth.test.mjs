@@ -22,7 +22,7 @@ function mockEnv(){
    },
    async run(){
     if(sql.includes("INSERT INTO catalog_admin_users")){if(state.user)return{meta:{changes:0}};state.user={id:1,username:values[0],password_salt:values[1],password_hash:values[2],password_iterations:values[3],recovery_salt:values[4],recovery_hash:values[5],recovery_iterations:values[6]};return{meta:{changes:1}}}
-    if(sql.includes("INSERT INTO catalog_admin_sessions")){state.sessions.set(values[0],{user_id:values[1]});return{meta:{changes:1}}}
+    if(sql.includes("INSERT INTO catalog_admin_sessions")){state.sessions.set(values[0],{user_id:values[1],sql});return{meta:{changes:1}}}
     if(sql.includes("DELETE FROM catalog_admin_sessions WHERE session_hash")){state.sessions.delete(values[0]);return{meta:{changes:1}}}
     if(sql.includes("DELETE FROM catalog_admin_sessions WHERE user_id")){const n=state.sessions.size;state.sessions.clear();return{meta:{changes:n}}}
     if(sql.includes("DELETE FROM catalog_admin_login_attempts WHERE attempt_key")){state.attempts.delete(values[0]);return{meta:{changes:1}}}
@@ -63,10 +63,20 @@ test("login con cookie segura, estado autenticado y rechazo de Bearer",async()=>
  const env=mockEnv(),{password}=await seedOwner(env);
  const login=await authPost({request:request("/api/admin/auth",{action:"login",username:"ownerDW",password}),env});
  assert.equal(login.status,200);const cookie=readCookie(login);
- assert.match(cookie,/^dw_admin_session=[a-f0-9]{64}$/);assert.match(login.headers.get("Set-Cookie"),/HttpOnly; Secure; SameSite=Strict/);
+ assert.match(cookie,/^dw_admin_session=[a-f0-9]{64}$/);assert.match(login.headers.get("Set-Cookie"),/Max-Age=28800/);assert.match(login.headers.get("Set-Cookie"),/HttpOnly; Secure; SameSite=Strict/);assert.match([...env.__state.sessions.values()][0].sql,/datetime\('now','\+8 hours'\)/);
  const status=await authGet({request:new Request("https://lab.example/api/admin/auth",{headers:{Cookie:cookie}}),env});
  assert.equal((await status.json()).authenticated,true);
  assert.equal(await authorized(new Request("https://lab.example/api/admin/prices",{headers:{Authorization:"Bearer any-old-token"}}),env),false);
+});
+
+test("permanecer iniciado extiende solo la sesión seleccionada a 30 días",async()=>{
+ const env=mockEnv(),{password}=await seedOwner(env);
+ const response=await authPost({request:request("/api/admin/auth",{action:"login",username:"ownerDW",password,remember:true}),env});
+ assert.equal(response.status,200);
+ assert.match(response.headers.get("Set-Cookie"),/Max-Age=2592000/);
+ assert.match(response.headers.get("Set-Cookie"),/HttpOnly; Secure; SameSite=Strict/);
+ const session=[...env.__state.sessions.values()][0];
+ assert.match(session.sql,/datetime\('now','\+30 days'\)/);
 });
 
 test("bloquea intentos repetidos y recuperación de un solo uso",async()=>{

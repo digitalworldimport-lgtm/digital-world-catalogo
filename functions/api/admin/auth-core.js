@@ -1,5 +1,6 @@
 const ITERATIONS=100000; // Cloudflare Workers WebCrypto rejects PBKDF2 counts above 100000.
 const SESSION_SECONDS=28800;
+const REMEMBERED_SESSION_SECONDS=2592000;
 const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
 const randomHex=size=>{const bytes=new Uint8Array(size);crypto.getRandomValues(bytes);return hex(bytes)};
 const sha256=async value=>hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value)));
@@ -38,10 +39,12 @@ export function sameOrigin(request){
  const origin=request.headers.get("Origin");
  return !!origin&&origin===new URL(request.url).origin&&request.headers.get("Sec-Fetch-Site")!=="cross-site";
 }
-export async function newSession(env,userId){
+export async function newSession(env,userId,remember=false){
+ const maxAge=remember?REMEMBERED_SESSION_SECONDS:SESSION_SECONDS;
+ const expiry=remember?"+30 days":"+8 hours";
  const token=randomHex(32),sessionHash=await sha256(token);
- await env.CATALOG_DB.prepare("INSERT INTO catalog_admin_sessions(session_hash,user_id,expires_at) VALUES(?,?,datetime('now','+8 hours'))").bind(sessionHash,userId).run();
- return{token,cookie:"dw_admin_session="+token+"; Path=/api/admin; Max-Age="+SESSION_SECONDS+"; HttpOnly; Secure; SameSite=Strict"};
+ await env.CATALOG_DB.prepare("INSERT INTO catalog_admin_sessions(session_hash,user_id,expires_at) VALUES(?,?,datetime('now','"+expiry+"'))").bind(sessionHash,userId).run();
+ return{token,cookie:"dw_admin_session="+token+"; Path=/api/admin; Max-Age="+maxAge+"; HttpOnly; Secure; SameSite=Strict"};
 }
 export function clearCookie(){return"dw_admin_session=; Path=/api/admin; Max-Age=0; HttpOnly; Secure; SameSite=Strict"}
 export async function rateKey(request,purpose="login"){
