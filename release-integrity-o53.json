@@ -60,8 +60,8 @@
     },
     {
       "path": "admin/panel.js",
-      "bytes": 27351,
-      "sha256": "dfc3ae6d3f75cf4050788f39029d9f588c5ab5081d0b09c04ef41a64034db0ef"
+      "bytes": 27350,
+      "sha256": "b873c7438c2541c4d3d775016c2fc1f68192a9001cac463e47363bd6b187000d"
     },
     {
       "path": "app.js",

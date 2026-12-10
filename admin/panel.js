@@ -55,7 +55,7 @@ async function refreshAdminAuth(){
 }
 $("login").onsubmit=async e=>{
  e.preventDefault();const username=$("loginUsername").value.trim(),password=$("loginPassword").value;$("loginPassword").value="";$("status").textContent="Verificando acceso…";
-  try{const d=await api("POST",{action:"login",username,password,remember:$("#rememberSession").checked},"/api/admin/auth");if(redirectEditorAfterLogin())return;await openAdmin(d.username)}catch(error){$("status").textContent=error.message}
+  try{const d=await api("POST",{action:"login",username,password,remember:$("rememberSession").checked},"/api/admin/auth");if(redirectEditorAfterLogin())return;await openAdmin(d.username)}catch(error){$("status").textContent=error.message}
 };
 $("setup").onsubmit=async e=>{
  e.preventDefault();const setup_token=$("setupSecret").value,username=$("setupUsername").value.trim(),password=$("setupPassword").value;$("setupSecret").value="";$("setupPassword").value="";$("status").textContent="Creando acceso…";
