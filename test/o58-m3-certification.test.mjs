@@ -111,4 +111,5 @@ test("failed D1 batch returns a recoverable error without issuing partial writes
 test("continuar un borrador conserva su identificador de D1",()=>{
  assert.match(workspace,/drafts\.map\(d=>\(\{draft:true,draftId:d\.draftId,/);
  assert.match(workspace,/encodeURIComponent\(p\.draftId\|\|p\.product_id\)/);
+ assert.match(workspace,/if\(p\.draft\).*Continuar borrador.*encodeURIComponent\(p\.draftId\|\|p\.product_id\)/);
 });
