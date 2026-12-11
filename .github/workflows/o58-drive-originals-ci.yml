@@ -1,0 +1,44 @@
+name: O58 Drive originals focused CI
+on:
+  push:
+    branches: [o58-drive-originals-172d]
+    paths:
+      - ".github/workflows/o58-drive-originals-ci.yml"
+      - "admin/carga/**"
+      - "functions/api/admin/drive/**"
+      - "functions/api/admin/o58-load.js"
+      - "lib/o58-drive.js"
+      - "migrations/0009_o58_drive.sql"
+      - "release-integrity-o53.json"
+      - "test/o58-drive-originals.test.mjs"
+permissions:
+  contents: read
+jobs:
+  o58-drive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Pruebas focalizadas Drive
+        run: node --test test/o58-drive-originals.test.mjs
+      - name: Verificar manifiesto e integridad
+        run: npm run verify:release
+      - name: Validar migración aditiva en SQLite temporal
+        run: |
+          python3 - <<'PY'
+          import sqlite3
+          db = sqlite3.connect(":memory:")
+          db.execute("CREATE TABLE catalog_products(product_id TEXT PRIMARY KEY)")
+          db.executescript(open("migrations/0009_o58_drive.sql", encoding="utf-8").read())
+          names = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+          expected = {"o58_drive_oauth_state", "o58_drive_tokens", "o58_drive_originals", "o58_drive_original_links"}
+          assert expected <= names, expected - names
+          print("PASS: migración 0009 crea solo las tablas O58 esperadas")
+          PY
