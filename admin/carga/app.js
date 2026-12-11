@@ -9,7 +9,7 @@ async function localDraftGet(key){const db=await localDb();return new Promise((r
 async function localDraftDelete(key){const db=await localDb();return new Promise((resolve,reject)=>{const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});}
 function localDraftKey(){return editing?'edit:'+id:id?'draft:'+id:'new';}
 function scheduleLocalDraft(){if(!dirty)return;clearTimeout(localSaveTimer);localSaveTimer=setTimeout(()=>{const values=Object.fromEntries(fields.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));void localDraftPut(localDraftKey(),{values,photos:photos.map(p=>({path:p.path||null,key:p.key,name:p.name||'',blob:p.blob||null,originalName:p.originalName||'',originalBlob:p.originalBlob||null})),savedAt:new Date().toISOString()}).then(()=>message('Borrador local guardado.')).catch(()=>message('No se pudo guardar el borrador local.',true));},350);}
-async function restoreLocalDraft(key){try{const local=await localDraftGet(key);if(!local)return false;for(const k of fields){if($(k).type==='checkbox')$(k).checked=!!local.values?.[k];else if(local.values?.[k]!==undefined)$(k).value=local.values[k]}subcategories();photos=(local.photos||[]).map(p=>({...p}));index=0;dirty=true;render();message('Borrador local recuperado. Revisa la ficha y guarda o continúa.');return true}catch{return false}}
+async function restoreLocalDraft(key){try{const local=await localDraftGet(key);if(!local)return false;for(const k of fields){if($(k).type==='checkbox')$(k).checked=!!local.values?.[k];else if(local.values?.[k]!==undefined){const value=k==='delivery'&&!['none','ask','available','custom'].includes(local.values[k])?'none':local.values[k];$(k).value=value}}subcategories();photos=(local.photos||[]).map(p=>({...p}));index=0;dirty=true;render();message('Borrador local recuperado. Revisa la ficha y guarda o continúa.');return true}catch{return false}}
 function photoUrl(photo){
  if(photo.path)return photo.path.startsWith('api/o58-media/')?'/api/admin/o58-load?media='+photo.path.split('/').at(-1):'/'+photo.path;
  if(!urls.has(photo.key))urls.set(photo.key,URL.createObjectURL(photo.blob));
@@ -181,10 +181,14 @@ function open(recordId){
  const p=saved.find(r=>r.id===recordId);
  id=p?.id??null;editing=!!p?.edit;clearUrls();photos=p?.photos?.map(x=>({...x,key:x.path??x.key}))??[];index=0;
  $('form').reset();$('available').value='true';$('delivery').value='none';$('code').readOnly=editing;
- if(p)for(const k of fields){
-  if($(k).type==='checkbox')$(k).checked=!!p[k];
-  else $(k).value=p[k]??'';
+ if(p){
+  const delivery=p.deliveryMode??p.delivery??'none';
+  const values={...p,delivery:['none','ask','available','custom'].includes(delivery)?delivery:'none',deliveryCustom:p.deliveryCustom??p.deliveryText??''};
+  for(const k of fields){
+  if($(k).type==='checkbox')$(k).checked=!!values[k];
+  else $(k).value=values[k]??'';
   if(k==='category')subcategories();
+  }
  }
  if(!p)subcategories();
  currentDescription=p?.description??'';dirty=false;message('');render();
