@@ -23,6 +23,7 @@ test("el flujo acepta creación preparada con ChatGPT y conversión WebP",()=>{
 test("la foto repetida se avisa sin bloquear el guardado",()=>{
  assert.match(editor,/foto\(s\) repetida\(s\)\. Puedes guardar o publicar igualmente/);
  assert.match(api,/duplicatePhotos:duplicatePhotoCount>0/);
+ assert.match(editor,/known===p.key\|\|known===p\.fingerprint/);
 });
 test("el clonado recibe identificador independiente y limita fotos al origen",()=>{
  assert.match(workspace,/Duplicar ficha/);

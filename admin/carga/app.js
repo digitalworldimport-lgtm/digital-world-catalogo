@@ -66,7 +66,7 @@ async function convert(file){
     return {key:hash,blob,name:file.name,originalBlob:file,originalName:file.name,fingerprint};
   }finally{bmp.close();}
 }
-async function fingerprint(photo){if(!photo)return null;if(photo.fingerprint)return photo.fingerprint;let bmp;try{if(photo.blob)bmp=await createImageBitmap(photo.blob);else{const image=new Image();image.decoding='async';image.src=photoUrl(photo);await image.decode();bmp=await createImageBitmap(image)}photo.fingerprint=await pixelFingerprint(bmp);return photo.fingerprint}catch{return null}finally{bmp?.close()}}
+async function fingerprint(photo){if(!photo)return null;if(photo.path){const storedId=photo.path.split('/').at(-1);if(/^[a-f0-9]{64}$/.test(storedId))return storedId;}if(photo.fingerprint)return photo.fingerprint;let bmp;try{if(photo.blob)bmp=await createImageBitmap(photo.blob);else{const image=new Image();image.decoding='async';image.src=photoUrl(photo);await image.decode();bmp=await createImageBitmap(image)}photo.fingerprint=await pixelFingerprint(bmp);return photo.fingerprint}catch{return null}finally{bmp?.close()}}
 async function upload(files,position){
   if(!files.length||busy)return;
   const before=photos.map(p=>p.key||p.path).join('|');busy=true;render();
@@ -76,7 +76,7 @@ async function upload(files,position){
       try{
         if(position===undefined&&photos.length>=10)throw Error('Ya alcanzaste el máximo de 10 fotos.');
         const p=await convert(file);
-        let duplicate=-1;for(let i=0;i<photos.length;i++){if(i===position)continue;if(await fingerprint(photos[i])===p.fingerprint){duplicate=i;break;}}
+        let duplicate=-1;for(let i=0;i<photos.length;i++){if(i===position)continue;const known=await fingerprint(photos[i]);if(known===p.key||known===p.fingerprint){duplicate=i;break;}}
         if(duplicate>=0){duplicates.push(file.name);continue;}
         if(position===undefined)photos.push(p);else photos[position]=p;
       }catch{failures.push(file.name);}
