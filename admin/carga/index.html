@@ -32,8 +32,9 @@
           <legend>Fotografías <span id="photoCount">0 / 10</span></legend>
           <label class="upload-zone" for="upload"><span class="upload-icon" aria-hidden="true">＋</span><strong>Arrastra fotos o haz clic para agregarlas</strong><span>PNG, JPG o WebP · hasta 10 imágenes</span></label>
           <input id="upload" class="file-input" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+          <p id="driveStatus" role="status" aria-live="polite">Comprobando almacenamiento privado…</p><button id="driveConnect" class="quiet-button" type="button" hidden>Conectar Drive privado</button>
           <ol id="photos" aria-label="Fotos del producto en orden"></ol>
-          <p class="field-hint">La primera foto será la portada. Arrastra las miniaturas para cambiar el orden.</p>
+          <p class="field-hint">La primera foto será la portada. Arrastra las miniaturas para cambiar el orden.</p><div id="driveOriginals" aria-live="polite"></div>
         </fieldset>
         <label>Título <input id="title" autocomplete="off" maxlength="100" placeholder="Nombre del producto"><output id="titleCount">0 / 100 caracteres</output></label>
         <div class="field-row">
@@ -88,6 +89,6 @@
   </section>
 </main>
 <dialog id="exitDialog" class="exit-dialog"><p>Hay cambios sin guardar.</p><div><button id="exitSave" type="button">Guardar borrador</button><button id="exitDiscard" type="button">Descartar cambios</button><button id="exitContinue" type="button">Seguir editando</button></div></dialog>
-<script type="module" src="app.js?v=o58-v13-3"></script>
+<script type="module" src="app.js?v=o58-v13-drive-1"></script>
 </body>
 </html>

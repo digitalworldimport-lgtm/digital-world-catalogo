@@ -68,8 +68,14 @@ export async function onRequestPost({request,env}){
  if(p.action==="publish"&&!p.edit&&!p.confirmDuplicate&&((await db.prepare("SELECT product_id FROM catalog_products WHERE lower(name)=lower(?) LIMIT 1").bind(title).first())||globalThis.DW_CATALOG_METADATA.products.some(x=>x.name?.toLowerCase()===title.toLowerCase())))return json({error:"Posible duplicado. Confirma para continuar.",duplicate:true},409);
  if(p.category&&!await db.prepare("SELECT category_id FROM catalog_categories WHERE category_id=? AND parent_id IS NULL AND active=1").bind(p.category).first()&&p.category!==existing?.category_id)return reject("Categoría inválida.");
  if(p.subcategory&&(!p.category||(!await db.prepare("SELECT category_id FROM catalog_categories WHERE category_id=? AND parent_id=? AND active=1").bind(p.subcategory,p.category).first()&&p.subcategory!==existing?.subcategory_id)))return reject("Subcategoría inválida.");
- const media=[],gallery=[];
+ const media=[],gallery=[],originalLinks=[];
  for(const photo of p.photos){
+  if(photo?.originalSha256!==undefined&&photo.originalSha256!==null){
+   if(typeof photo.originalSha256!=="string"||!/^[a-f0-9]{64}$/.test(photo.originalSha256))return reject("Original archivado inválido.");
+   const archived=await db.prepare("SELECT sha256 FROM o58_drive_originals WHERE sha256=? AND status='ready'").bind(photo.originalSha256).first();
+   if(!archived)return reject("El original aún no está archivado en Drive.",409);
+   if(p.action==="publish")originalLinks.push(db.prepare("INSERT OR IGNORE INTO o58_drive_original_links(product_id,sha256) VALUES(?,?)").bind(p.code,photo.originalSha256));
+  }
   if(typeof photo?.data==="string"&&photo.data.length<=614400){
    let bytes;
    try{bytes=Uint8Array.from(atob(photo.data),c=>c.charCodeAt(0));}catch{return reject("Foto inválida.");}
@@ -86,7 +92,7 @@ export async function onRequestPost({request,env}){
  const unique=[...new Set(gallery)];
  try{
   if(p.action==="draft"){
-   await db.batch([...media,db.prepare("INSERT INTO o58_drafts(id,payload) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,updated_at=CURRENT_TIMESTAMP").bind(p.draftId,JSON.stringify({...p,photos:unique.map(path=>({path}))}))]);
+   await db.batch([...media,db.prepare("INSERT INTO o58_drafts(id,payload) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,updated_at=CURRENT_TIMESTAMP").bind(p.draftId,JSON.stringify({...p,photos:gallery.map((path,i)=>({path,...(p.photos[i]?.originalSha256?{originalSha256:p.photos[i].originalSha256}:{})}))}))]);
    return json({ok:true,state:"draft"});
   }
   const before=existing??base??null;
@@ -99,7 +105,7 @@ export async function onRequestPost({request,env}){
   const price=db.prepare(`INSERT INTO catalog_prices(product_id,regular_cents,promo_cents,promo_active,active,last_changed_by,last_change_reason)
    VALUES(?,?,?,?,?,?,'Carga O58') ${p.edit?`ON CONFLICT(product_id) DO UPDATE SET regular_cents=excluded.regular_cents,promo_cents=excluded.promo_cents,promo_active=excluded.promo_active,active=excluded.active,updated_at=CURRENT_TIMESTAMP,last_changed_by=excluded.last_changed_by,last_change_reason=excluded.last_change_reason`:""}`).bind(p.code,p.regular,p.promo,Number(p.promo!==null),Number(p.available===true),actor.username);
   const audit=db.prepare("INSERT INTO catalog_content_history(module,entity_type,entity_id,before_json,after_json,changed_by,change_reason) VALUES('Productos','product',?,?,?,?, 'Carga O58')").bind(p.code,before?JSON.stringify(before):null,JSON.stringify(after),actor.username);
-  await db.batch([...media,product,price,audit,db.prepare("INSERT OR IGNORE INTO o58_published VALUES(?)").bind(p.code),db.prepare("DELETE FROM o58_drafts WHERE id=?").bind(p.draftId)]);
+  await db.batch([...media,product,price,audit,...originalLinks,db.prepare("INSERT OR IGNORE INTO o58_published VALUES(?)").bind(p.code),db.prepare("DELETE FROM o58_drafts WHERE id=?").bind(p.draftId)]);
   return json({ok:true,product_id:p.code});
  }catch{return reject("No se completó el guardado. Revisa la ficha y vuelve a intentar.",409);}
 }
