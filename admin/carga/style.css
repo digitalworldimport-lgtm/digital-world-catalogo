@@ -148,3 +148,8 @@
 
 /* O58: reserva espacio para miniaturas sin invadir la ficha en vista móvil de escritorio. */
 @media(min-width:701px){.preview-shell .preview-gallery.has-gallery .viewer{height:calc(100% - 68px)}}
+
+
+/* O58 V5: evita el recorte del control Reemplazar en miniaturas estrechas. */
+#photos{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+#photos li button:nth-of-type(3){grid-column:1/-1;white-space:nowrap;padding-inline:5px}
