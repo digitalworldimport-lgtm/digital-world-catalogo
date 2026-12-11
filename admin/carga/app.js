@@ -8,7 +8,7 @@ async function localDraftPut(key,value){const db=await localDb();return new Prom
 async function localDraftGet(key){const db=await localDb();return new Promise((resolve,reject)=>{const req=db.transaction('drafts').objectStore('drafts').get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});}
 async function localDraftDelete(key){const db=await localDb();return new Promise((resolve,reject)=>{const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});}
 function localDraftKey(){return editing?'edit:'+id:cloneFrom?'clone:'+cloneFrom:id?'draft:'+id:'new';}
-function scheduleLocalDraft(){if(!dirty)return;clearTimeout(localSaveTimer);localSaveTimer=setTimeout(()=>{const values=Object.fromEntries(fields.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));void localDraftPut(localDraftKey(),{values,photos:photos.map(p=>({path:p.path||null,key:p.key,name:p.name||'',blob:p.blob||null,originalName:p.originalName||'',originalBlob:p.originalBlob||null,driveFileId:p.driveFileId||'',originalSha256:p.originalSha256||''})),savedAt:new Date().toISOString()}).then(()=>message('Borrador local guardado.')).catch(()=>message('No se pudo guardar el borrador local.',true));},350);}
+function scheduleLocalDraft(){if(!dirty)return;clearTimeout(localSaveTimer);localSaveTimer=setTimeout(()=>{const values=Object.fromEntries(fields.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));void localDraftPut(localDraftKey(),{values,photos:photos.map(p=>({path:p.path||null,key:p.key,fingerprint:p.fingerprint||'',name:p.name||'',blob:p.blob||null,originalName:p.originalName||'',originalBlob:p.originalBlob||null,driveFileId:p.driveFileId||'',originalSha256:p.originalSha256||''})),savedAt:new Date().toISOString()}).then(()=>message('Borrador local guardado.')).catch(()=>message('No se pudo guardar el borrador local.',true));},350);}
 async function restoreLocalDraft(key){try{const local=await localDraftGet(key);if(!local)return false;for(const k of fields){if($(k).type==='checkbox')$(k).checked=!!local.values?.[k];else if(local.values?.[k]!==undefined){const value=k==='delivery'&&!['none','ask','available','custom'].includes(local.values[k])?'none':local.values[k];$(k).value=value}}subcategories();photos=(local.photos||[]).map(p=>({...p}));index=0;dirty=true;render();message('Borrador local recuperado. Revisa la ficha y guarda o continúa.');return true}catch{return false}}
 function photoUrl(photo){
  if(photo.path)return photo.path.startsWith('api/o58-media/')?'/api/admin/o58-load?media='+photo.path.split('/').at(-1):'/'+photo.path;
@@ -35,16 +35,18 @@ function rotate(from,to){
   if(from===to||!photos[from]||to<0||to>=photos.length)return;
   photos.splice(to,0,photos.splice(from,1)[0]);index=0;dirty=true;render();scheduleLocalDraft();
 }
+async function pixelFingerprint(bmp){const ratio=Math.min(1,1600/Math.max(bmp.width,bmp.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bmp.width*ratio));canvas.height=Math.max(1,Math.round(bmp.height*ratio));const context=canvas.getContext('2d',{willReadFrequently:true});context.drawImage(bmp,0,0,canvas.width,canvas.height);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',context.getImageData(0,0,canvas.width,canvas.height).data)),b=>b.toString(16).padStart(2,'0')).join('');}
 async function convert(file){
   const bmp = await createImageBitmap(file);
   try{
+    const fingerprint=await pixelFingerprint(bmp);
     const isWebp=file.type==='image/webp'&&file.size<=460800&&bmp.width<=1600&&bmp.height<=1600;
     if(isWebp){
       const header=new Uint8Array(await file.slice(0,12).arrayBuffer());
       const validHeader=header.length===12&&String.fromCharCode(...header.slice(0,4))==='RIFF'&&String.fromCharCode(...header.slice(8,12))==='WEBP';
       if(validHeader){
         const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
-        return {key:hash,blob:file,name:file.name,originalBlob:file,originalName:file.name};
+        return Object.assign({key:hash,blob:file,name:file.name,originalBlob:file,originalName:file.name},{fingerprint});
       }
     }
     const ratio = Math.min(1,1600/Math.max(bmp.width,bmp.height));
@@ -61,11 +63,10 @@ async function convert(file){
     if(blob?.type!=='image/webp')throw Error('No se pudo convertir a WebP.');
     const verify = await createImageBitmap(blob);verify.close();
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
-    return {key:hash,blob,name:file.name,originalBlob:file,originalName:file.name};
+    return {key:hash,blob,name:file.name,originalBlob:file,originalName:file.name,fingerprint};
   }finally{bmp.close();}
 }
-const fingerprintCache=new WeakMap();
-async function fingerprint(photo){if(!photo)return null;if(/^[a-f0-9]{64}$/.test(photo.key||''))return photo.key;if(photo.path){const id=photo.path.split('/').at(-1);if(/^[a-f0-9]{64}$/.test(id))return id;}if(fingerprintCache.has(photo))return fingerprintCache.get(photo);try{const blob=photo.blob||await fetch(photoUrl(photo),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.blob()});const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');fingerprintCache.set(photo,hash);return hash}catch{return null}}
+async function fingerprint(photo){if(!photo)return null;if(photo.fingerprint)return photo.fingerprint;let bmp;try{if(photo.blob)bmp=await createImageBitmap(photo.blob);else{const image=new Image();image.decoding='async';image.src=photoUrl(photo);await image.decode();bmp=await createImageBitmap(image)}photo.fingerprint=await pixelFingerprint(bmp);return photo.fingerprint}catch{return null}finally{bmp?.close()}}
 async function upload(files,position){
   if(!files.length||busy)return;
   const before=photos.map(p=>p.key||p.path).join('|');busy=true;render();
@@ -75,7 +76,7 @@ async function upload(files,position){
       try{
         if(position===undefined&&photos.length>=10)throw Error('Ya alcanzaste el máximo de 10 fotos.');
         const p=await convert(file);
-        let duplicate=-1;for(let i=0;i<photos.length;i++){if(i===position)continue;if(await fingerprint(photos[i])===p.key){duplicate=i;break;}}
+        let duplicate=-1;for(let i=0;i<photos.length;i++){if(i===position)continue;if(await fingerprint(photos[i])===p.fingerprint){duplicate=i;break;}}
         if(duplicate>=0){duplicates.push(file.name);continue;}
         if(position===undefined)photos.push(p);else photos[position]=p;
       }catch{failures.push(file.name);}

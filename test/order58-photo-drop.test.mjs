@@ -15,6 +15,8 @@ test("el panel de carga acepta archivos por selector y arrastre sin alterar los 
  assert.match(app,/uploadZone\.ondrop=/);
  assert.match(app,/void upload\(Array\.from\(event\.dataTransfer\.files\|\|\[\]\)\)/);
  assert.match(app,/photos\.length>=10/);
+ assert.match(app,/pixelFingerprint/);
+ assert.doesNotMatch(app,/\bfetch\s*\(/);
  assert.match(app,/li\.ondrop=e=>/);
  assert.match(css,/\.upload-zone\.drag-over/);
 });
@@ -23,7 +25,7 @@ test("los WebP válidos dentro de límites conservan bytes y evitan recompresió
  assert.ok(app.includes("file.type==='image/webp'&&file.size<=460800&&bmp.width<=1600&&bmp.height<=1600"));
  assert.ok(app.includes("String.fromCharCode(...header.slice(0,4))==='RIFF'"));
  assert.ok(app.includes("String.fromCharCode(...header.slice(8,12))==='WEBP'"));
- assert.ok(app.includes("return {key:hash,blob:file,name:file.name,originalBlob:file,originalName:file.name}"));
+ assert.ok(app.includes("Object.assign({key:hash,blob:file,name:file.name,originalBlob:file,originalName:file.name},{fingerprint}"));
 });
 
 test("los borradores locales conservan la foto original y la recuperan",()=>{
