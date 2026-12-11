@@ -145,7 +145,7 @@ await page.getByRole("button",{name:"Administrar publicaciones"}).click();
 await check("50 Panel 1 activa administración controlada",()=>page.getByRole("button",{name:"Terminar administración"}).getAttribute("aria-pressed").then(v=>v==="true"));
 await page.locator("#o58Rows .o58Item").first().click();
 await check("51 Ficha abre el modal aprobado",()=>page.getByRole("dialog",{name:"Tu publicación"}).isVisible());
-await check("52 Modal permite cambiar disponibilidad y editar",async()=>await page.getByRole("button",{name:/Marcar como agotado|Marcar como disponible/}).isVisible()&&await page.getByRole("button",{name:"Editar publicación"}).isVisible());
+await check("52 Modal permite cambiar disponibilidad y editar",async()=>await page.getByRole("button",{name:/Marcar como agotado|Marcar como disponible/}).isVisible()&&await page.getByRole("button",{name:"Editar producto"}).isVisible());
 await check("53 Modal ofrece compartir enlace",()=>page.getByRole("button",{name:/Compartir enlace/}).isVisible());
 await check("54 No se ofrece eliminación irreversible",()=>page.getByRole("button",{name:/Eliminar publicación/}).count().then(n=>n===0));
 await page.screenshot({path:out+"/03-panel-1-administracion-1859x905.png",fullPage:true});

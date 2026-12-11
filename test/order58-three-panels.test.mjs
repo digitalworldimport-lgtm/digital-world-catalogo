@@ -20,6 +20,9 @@ const cases=[
  ["La búsqueda responde al escribir",workspace,/input\.oninput=\(\)=>\{query=input\.value;renderRows\(true\)\}/],
  ["Borrar conserva el filtro de estado",workspace,/query="";input\.value="";renderRows\(true\);input\.focus\(\)/],
  ["La lista mantiene las vistas lista y cuadrícula",workspace,/\[\["list","☷"\],\["grid","▦"\]\]/],
+ ["La vista inicial conserva la cuadrícula aprobada en Boceto 06",workspace,/drafts=\[\],view="grid"/],
+ ["Panel 1 abre administración controlada desde la lista",workspace,/Administrar publicaciones/],
+ ["El modal de administración es accesible y permite editar",workspace,/setAttribute\("role","dialog"\)[\s\S]*Editar producto/],
  ["La cuadrícula base conserva cinco columnas",workspaceCss,/repeat\(5,minmax\(0,1fr\)\)/],
  ["El listado carga bloques continuos sin paginación visible",workspace,/const pageSize=40/],
  ["El contador de carga progresiva existe y consulta el total filtrado",workspace,/visibleRows=0/],
@@ -71,6 +74,6 @@ const cases=[
  ["El servidor exige título y foto al publicar",loadApi,/!title\|\|!p\.photos\.length/],
  ["El servidor limita las fotos a diez y valida WebP",loadApi,/p\.photos\.length>10[\s\S]*validWebp\(bytes\)/],
  ["El servicio de carga permanece protegido al laboratorio",loadApi,/if\(!await labEnabled\(env\)\)return reject\("Solo laboratorio"/],
- ["La versión cacheada V13 se incrementó",adminHtml,/o58-v13-1/]
+ ["La versión cacheada V13 se incrementó",adminHtml,/o58-v13-2/]
 ];
 for(const [name,source,pattern] of cases)test(name,()=>assert.match(source,pattern));
