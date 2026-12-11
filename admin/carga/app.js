@@ -1,13 +1,13 @@
 const $ = id => document.getElementById(id);
 const fields=['title','code','category','subcategory','regular','promo','available','delivery','deliveryCustom','description'];
 const urls=new Map();
-let photos=[],index=0,id=null,saved=[],currentDescription='',busy=false,editing=false,categories=[],dirty=false,deliveryGlobal=true,previewDevice=matchMedia('(max-width:700px)').matches?'phone':'computer';
+let photos=[],index=0,id=null,saved=[],currentDescription='',busy=false,editing=false,cloneFrom=null,categories=[],dirty=false,deliveryGlobal=true,previewDevice=matchMedia('(max-width:700px)').matches?'phone':'computer';
 let localSaveTimer=null,localDbPromise=null;
 function localDb(){if(!localDbPromise)localDbPromise=new Promise((resolve,reject)=>{const request=indexedDB.open('dw-o58-local-drafts-v1',1);request.onupgradeneeded=()=>request.result.createObjectStore('drafts',{keyPath:'key'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});return localDbPromise;}
 async function localDraftPut(key,value){const db=await localDb();return new Promise((resolve,reject)=>{const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').put({key,...value});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});}
 async function localDraftGet(key){const db=await localDb();return new Promise((resolve,reject)=>{const req=db.transaction('drafts').objectStore('drafts').get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});}
 async function localDraftDelete(key){const db=await localDb();return new Promise((resolve,reject)=>{const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});}
-function localDraftKey(){return editing?'edit:'+id:id?'draft:'+id:'new';}
+function localDraftKey(){return editing?'edit:'+id:cloneFrom?'clone:'+cloneFrom:id?'draft:'+id:'new';}
 function scheduleLocalDraft(){if(!dirty)return;clearTimeout(localSaveTimer);localSaveTimer=setTimeout(()=>{const values=Object.fromEntries(fields.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));void localDraftPut(localDraftKey(),{values,photos:photos.map(p=>({path:p.path||null,key:p.key,name:p.name||'',blob:p.blob||null,originalName:p.originalName||'',originalBlob:p.originalBlob||null,driveFileId:p.driveFileId||'',originalSha256:p.originalSha256||''})),savedAt:new Date().toISOString()}).then(()=>message('Borrador local guardado.')).catch(()=>message('No se pudo guardar el borrador local.',true));},350);}
 async function restoreLocalDraft(key){try{const local=await localDraftGet(key);if(!local)return false;for(const k of fields){if($(k).type==='checkbox')$(k).checked=!!local.values?.[k];else if(local.values?.[k]!==undefined){const value=k==='delivery'&&!['none','ask','available','custom'].includes(local.values[k])?'none':local.values[k];$(k).value=value}}subcategories();photos=(local.photos||[]).map(p=>({...p}));index=0;dirty=true;render();message('Borrador local recuperado. Revisa la ficha y guarda o continúa.');return true}catch{return false}}
 function photoUrl(photo){
@@ -29,45 +29,7 @@ async function request(path,options){
  return data;
 }
 function message(text,error=false){$('message').textContent=text;$('message').className=error?'error':'';}
-let driveConnected=false,driveCanConnect=false;
-function formatBytes(n){if(!Number.isFinite(n))return 'sin dato';const units=['B','KB','MB','GB'];let v=n,i=0;while(v>=1024&&i<units.length-1){v/=1024;i++}return v.toFixed(i?1:0)+' '+units[i]}
-async function loadDriveStatus(){
- try{
-  const s=await request('/api/admin/drive/status');
-  driveConnected=!!s.connected;driveCanConnect=!!s.canConnect;
-  $('driveConnect').hidden=!driveCanConnect;
-  $('driveStatus').textContent=driveConnected?(s.quota?.availableBytes===null?'Drive privado conectado · cuota libre no informada':'Drive privado conectado · '+formatBytes(s.quota?.availableBytes)+' libres'):'Originales pendientes de archivado permanente en Drive.';
- }catch{
-  driveConnected=false;driveCanConnect=false;$('driveConnect').hidden=true;
-  $('driveStatus').textContent='Drive se conecta desde el hostname fijo del laboratorio; el original queda en este dispositivo mientras tanto.';
- }
-}
-async function archiveOriginal(photo){
- if(!photo.originalBlob||photo.originalSha256)return;
- const form=new FormData();form.set('file',photo.originalBlob,photo.originalName||photo.name||'original');
- const {r,d:data}=await DWAdminNetwork.json('/api/admin/drive/originals',{method:'POST',body:form,cache:'no-store',credentials:'same-origin'});
- if(!r.ok)throw new Error(data.error||'No se pudo archivar el original.');
- photo.driveFileId=data.fileId;photo.originalSha256=data.sha256;
-}
-async function syncPendingOriginals(){
- if(!driveConnected)return;
- let changed=false,failed=false;
- for(const photo of photos){
-  if(photo.originalBlob&&!photo.originalSha256){
-   try{await archiveOriginal(photo);changed=true}catch{failed=true}
-  }
- }
- if(changed){dirty=true;scheduleLocalDraft()}
- $('driveStatus').textContent=failed?'Hay originales pendientes; se conservan en este dispositivo.':'Originales archivados en Drive privado.';
-}
-async function connectDrive(){
- if(busy)return;
- const values=Object.fromEntries(fields.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));
- await localDraftPut(localDraftKey(),{values,photos:photos.map(p=>({path:p.path||null,key:p.key,name:p.name||'',blob:p.blob||null,originalName:p.originalName||'',originalBlob:p.originalBlob||null,driveFileId:p.driveFileId||'',originalSha256:p.originalSha256||''})),savedAt:new Date().toISOString()});
- const response=await request('/api/admin/drive/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnTo:location.pathname+location.search})});
- location.assign(response.authorizationUrl);
-}
-$('driveConnect').onclick=()=>void connectDrive().catch(e=>message(e.message,true));
+function loadDriveStatus(){$('driveStatus').textContent='Las fotografías se guardan como WebP en el catálogo. Google Drive no es necesario; los originales existentes no se modifican.';}
 function button(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;return b;}
 function rotate(from,to){
   if(from===to||!photos[from]||to<0||to>=photos.length)return;
@@ -102,24 +64,24 @@ async function convert(file){
     return {key:hash,blob,name:file.name,originalBlob:file,originalName:file.name};
   }finally{bmp.close();}
 }
+const fingerprintCache=new WeakMap();
+async function fingerprint(photo){if(!photo)return null;if(/^[a-f0-9]{64}$/.test(photo.key||''))return photo.key;if(photo.path){const id=photo.path.split('/').at(-1);if(/^[a-f0-9]{64}$/.test(id))return id;}if(fingerprintCache.has(photo))return fingerprintCache.get(photo);try{const blob=photo.blob||await fetch(photoUrl(photo),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.blob()});const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');fingerprintCache.set(photo,hash);return hash}catch{return null}}
 async function upload(files,position){
   if(!files.length||busy)return;
   const before=photos.map(p=>p.key||p.path).join('|');busy=true;render();
-  const failures=[],pendingArchive=[];
+  const failures=[],duplicates=[];
   try{
     for(const file of files){
       try{
         if(position===undefined&&photos.length>=10)throw Error('Ya alcanzaste el máximo de 10 fotos.');
         const p=await convert(file);
-        if(driveConnected)try{await archiveOriginal(p)}catch{pendingArchive.push(file.name)}
-        const duplicate=photos.findIndex(x=>x.key===p.key);
-        if(position===undefined){if(duplicate<0)photos.push(p);}
-        else if(duplicate<0||duplicate===position)photos[position]=p;
-        else throw Error('La foto ya está en otra posición.');
+        let duplicate=-1;for(let i=0;i<photos.length;i++){if(i===position)continue;if(await fingerprint(photos[i])===p.key){duplicate=i;break;}}
+        if(duplicate>=0){duplicates.push(file.name);continue;}
+        if(position===undefined)photos.push(p);else photos[position]=p;
       }catch{failures.push(file.name);}
     }
     index=0;
-    message(failures.length?'Fotos conservadas. No se pudo incorporar: '+failures.join(', '):pendingArchive.length?'Fotos incorporadas; originales pendientes: '+pendingArchive.join(', '):'Fotos verificadas. Guarda para conservar los cambios.',!!failures.length);if(before!==photos.map(p=>p.key||p.path).join('|'))dirty=true;
+    message(failures.length?'Fotos conservadas. No se pudo incorporar: '+failures.join(', '):duplicates.length?'Se omitieron '+duplicates.length+' foto(s) repetida(s). Puedes guardar o publicar igualmente.':'Fotos verificadas. Guarda para conservar los cambios.',!!failures.length);if(before!==photos.map(p=>p.key||p.path).join('|'))dirty=true;
   }finally{busy=false;render();scheduleLocalDraft();}
 }
 $('upload').onchange=()=>{const files=[...$('upload').files];$('upload').value='';void upload(files);};
@@ -196,7 +158,7 @@ function render(){
     up.setAttribute('aria-label','Subir foto '+(i+1));down.setAttribute('aria-label','Bajar foto '+(i+1));
     up.disabled=busy||i===0;down.disabled=busy||i===photos.length-1;replace.disabled=busy;
     const remove=button('×',()=>{photos.splice(i,1);index=0;dirty=true;render();scheduleLocalDraft();});remove.setAttribute('aria-label','Retirar foto '+(i+1));remove.disabled=busy;
-    if(p.originalSha256){const original=button('Descargar original',()=>{location.href='/api/admin/drive/originals?sha='+encodeURIComponent(p.originalSha256)});li.append(img,name,up,down,replace,original,remove)}else li.append(img,name,up,down,replace,remove);$('photos').append(li);
+    li.append(img,name,up,down,replace,remove);$('photos').append(li);
   });
 }
 async function refresh(){
@@ -208,7 +170,7 @@ async function refresh(){
  $('category').value=currentCategory;subcategories();
  const priceById=new Map(prices.products.map(p=>[p.product_id,p]));
  const cents=v=>v===null||v===undefined?'':String(v/100);
- saved=data.drafts.map(p=>({...p,id:p.draftId,state:'Borrador',regular:cents(p.regular),promo:cents(p.promo),available:String(p.available),deliveryMode:p.deliveryMode||(p.delivery?'ask':'none'),deliveryCustom:p.deliveryText||''}));
+ saved=data.drafts.map(p=>({...p,cloneFrom:p.cloneFrom||null,id:p.draftId,state:'Borrador',regular:cents(p.regular),promo:cents(p.promo),available:String(p.available),deliveryMode:p.deliveryMode||(p.delivery?'ask':'none'),deliveryCustom:p.deliveryText||''}));
  for(const p of legacy.products.filter(p=>p.record_type==='product')){
   const price=priceById.get(p.product_id);
   const paths=[...new Set([p.image_path,...(p.images||[])].filter(Boolean))];
@@ -216,20 +178,10 @@ async function refresh(){
   saved.push({id:p.product_id,edit:true,state:'Existente',code:p.product_id,title:p.name,description:p.description||'',category:p.category_id||'',subcategory:p.subcategory_id||'',photos:paths.map(path=>({path})),regular:cents(price?.regular_cents),promo:price?.promo_active===1?cents(price.promo_cents):'',available:String(price ? price.active===1 : p.active!==false),deliveryMode:deliveryText==='A consultar'?'ask':deliveryText==='Disponible'?'available':deliveryText?'custom':'none',deliveryCustom:deliveryText&&!['A consultar','Disponible'].includes(deliveryText)?deliveryText:''});
  }
 }
-async function showProductOriginals(productId){
- const box=$('driveOriginals');box.replaceChildren();
- if(!productId||!driveConnected)return;
- try{
-  const data=await request('/api/admin/drive/originals?product='+encodeURIComponent(productId));
-  for(const item of data.originals||[]){
-   const link=document.createElement('a');link.href='/api/admin/drive/originals?sha='+encodeURIComponent(item.sha256);link.textContent='Descargar original · '+item.fileName;link.setAttribute('download','');box.append(link);
-  }
- }catch{}
-}
 function open(recordId){
  if(busy)return;
  const p=saved.find(r=>r.id===recordId);
- id=p?.id??null;editing=!!p?.edit;clearUrls();photos=p?.photos?.map(x=>({...x,key:x.path??x.key}))??[];index=0;
+ id=p?.id??null;editing=!!p?.edit;cloneFrom=p?.cloneFrom??null;clearUrls();photos=p?.photos?.map(x=>({...x,key:x.path??x.key}))??[];index=0;
  $('form').reset();$('available').value='true';$('delivery').value='none';$('code').readOnly=editing;
  if(p){
   const delivery=p.deliveryMode??p.delivery??'none';
@@ -241,14 +193,14 @@ function open(recordId){
   }
  }
  if(!p)subcategories();
- currentDescription=p?.description??'';dirty=false;message('');render();void showProductOriginals(id);
+ currentDescription=p?.description??'';dirty=false;message('');render();
 }
 async function toPhoto(photo){
- if(photo.path)return {path:photo.path,...(photo.originalSha256?{originalSha256:photo.originalSha256}:{})};
+ if(photo.path)return {path:photo.path};
  const bytes=new Uint8Array(await photo.blob.arrayBuffer());
  let raw='';
  for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));
- return {data:btoa(raw),...(photo.originalSha256?{originalSha256:photo.originalSha256}:{})};
+ return {data:btoa(raw)};
 }
 async function save(action){
  if(busy)return;
@@ -258,13 +210,13 @@ async function save(action){
  if(p.delivery==='custom'&&!p.deliveryCustom.trim())return message('Indica las condiciones de delivery personalizado.',true);
  if(p.promo&&(!p.regular||Number(p.promo)>=Number(p.regular)))return message('El precio promocional debe ser menor que el regular.',true);
  if(action==='publish'&&(!p.title||!photos.length))return message('Para publicar necesitas título y foto.',true);
- if(action==='publish'&&photos.some(photo=>photo.originalBlob&&!photo.originalSha256))return message('Conecta Drive y archiva todos los originales antes de publicar.',true);
  if(!$('regular').checkValidity()||!$('promo').checkValidity())return message('Revisa los precios.',true);
  const previous=saved.find(r=>r.id===id),wasEditing=editing,localKeyBefore=localDraftKey();
  const draftId=previous?.draftId??(id&&!editing?id:crypto.randomUUID());
  busy=true;render();
  try{
-  const payload={...p,action,draftId,edit:editing,available:p.available==='true',deliveryMode:p.delivery,deliveryText:p.delivery==='custom'?p.deliveryCustom.trim():'',regular:p.regular?Math.round(Number(p.regular)*100):null,promo:p.promo?Math.round(Number(p.promo)*100):null,photos:await Promise.all(photos.map(toPhoto))};
+  const changedFields=[];if(wasEditing&&previous){const deliveryText=p.delivery==='custom'?p.deliveryCustom.trim():p.delivery==='ask'?'A consultar':p.delivery==='available'?'Disponible':'';const oldDelivery=previous.deliveryCustom||(['ask','available'].includes(previous.deliveryMode)?previous.deliveryMode==='ask'?'A consultar':'Disponible':'');if(p.title!==previous.title)changedFields.push('name');if(p.category!==(previous.category||''))changedFields.push('category_id');if(p.subcategory!==(previous.subcategory||''))changedFields.push('subcategory_id');if(p.description!==(previous.description||''))changedFields.push('description');if(deliveryText!==oldDelivery)changedFields.push('delivery_text');if(Math.round(Number(p.regular||0)*100)!==Math.round(Number(previous.regular||0)*100))changedFields.push('regular_cents');if(Math.round(Number(p.promo||0)*100)!==Math.round(Number(previous.promo||0)*100))changedFields.push('promo_cents','promo_active');if((p.available==='true')!==(String(previous.available)==='true'))changedFields.push('active');const oldPhotos=(previous.photos||[]).map(x=>x.path||x.key).join('|'),newPhotos=photos.map(x=>x.path||x.key).join('|');if(oldPhotos!==newPhotos)changedFields.push('photos');}
+   const payload={...p,action,draftId,edit:editing,cloneFrom,changedFields,available:p.available==='true',deliveryMode:p.delivery,deliveryText:p.delivery==='custom'?p.deliveryCustom.trim():'',regular:p.regular?Math.round(Number(p.regular)*100):null,promo:p.promo?Math.round(Number(p.promo)*100):null,photos:await Promise.all(photos.map(toPhoto))};
   const send=()=>request('/api/admin/o58-load',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   let result;
   try{result=await send();}catch(e){if(!e.duplicate||!confirm(e.message))throw e;payload.confirmDuplicate=true;result=await send();}
@@ -272,7 +224,7 @@ async function save(action){
   await refresh();
   dirty=false;busy=false;clearTimeout(localSaveTimer);await localDraftDelete(localKeyBefore).catch(()=>{});
   if(action==='publish'&&!wasEditing)open(null);else open(id);
-  message(action==='draft'?'Borrador guardado.':wasEditing?'Ficha actualizada en laboratorio.':'Ficha publicada en laboratorio.');
+  message(result.duplicatePhotos?'Ficha guardada. Se omitieron fotos repetidas; la publicación no se bloqueó.':action==='draft'?'Borrador guardado.':wasEditing?'Ficha actualizada en laboratorio.':'Ficha publicada en laboratorio.');
   if(new URLSearchParams(location.search).has('return'))location.href='/admin/';
  }catch(e){message(e.message,true);}
  finally{busy=false;render();}
@@ -291,5 +243,6 @@ $('backToEditor').onclick=()=>{
  $('previewToggle').setAttribute('aria-expanded','false');
  $('previewToggle').textContent='Ver vista previa';
 };
+function startClone(sourceId){const source=saved.find(item=>item.id===sourceId&&item.edit);if(!source)return message('No se encontró la ficha que deseas duplicar.',true);open(sourceId);const title=$('title').value;id=null;editing=false;cloneFrom=sourceId;$('code').value='';$('code').readOnly=false;$('title').value=(title.slice(0,94)+' (copia)').slice(0,100);dirty=true;render();scheduleLocalDraft();message('Copia lista. Se asignará un código y enlace independientes al publicar.');}
 $('draft').onclick=()=>void save('draft');$('publish').onclick=()=>void save('publish');
-try{await refresh();render();await loadDriveStatus();const params=new URLSearchParams(location.search),target=params.get('id');if(target){open(target);await restoreLocalDraft(localDraftKey())}else{const cat=params.get('category'),sub=params.get('subcategory');if(cat){$('category').value=cat;subcategories();if(sub)$('subcategory').value=sub;render();}await restoreLocalDraft('new')}if(driveConnected)await syncPendingOriginals()}catch(e){if(e.status===401){const login=new URL('/admin/',location.origin);login.searchParams.set('auth_return',location.pathname+location.search+location.hash);location.replace(login.href);}else{message(e.message,true);$('form').querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=true);}}const exitDialog=$('exitDialog');const returnToCatalog=()=>{if(!dirty){location.href='/admin/';return}exitDialog.showModal()};$('closeEditor').onclick=returnToCatalog;$('backToCatalog').onclick=returnToCatalog;$('exitContinue').onclick=()=>exitDialog.close();$('exitDiscard').onclick=()=>{dirty=false;void localDraftDelete(localDraftKey());location.href='/admin/'};$('exitSave').onclick=()=>{exitDialog.close();$('draft').click()};
+try{await refresh();render();loadDriveStatus();const params=new URLSearchParams(location.search),target=params.get('id'),cloneTarget=params.get('cloneFrom');if(cloneTarget){startClone(cloneTarget)}else if(target){open(target);await restoreLocalDraft(localDraftKey())}else{const cat=params.get('category'),sub=params.get('subcategory');if(cat){$('category').value=cat;subcategories();if(sub)$('subcategory').value=sub;render();}await restoreLocalDraft('new')}}catch(e){if(e.status===401){const login=new URL('/admin/',location.origin);login.searchParams.set('auth_return',location.pathname+location.search+location.hash);location.replace(login.href);}else{message(e.message,true);$('form').querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=true);}}const exitDialog=$('exitDialog');const returnToCatalog=()=>{if(!dirty){location.href='/admin/';return}exitDialog.showModal()};$('closeEditor').onclick=returnToCatalog;$('backToCatalog').onclick=returnToCatalog;$('exitContinue').onclick=()=>exitDialog.close();$('exitDiscard').onclick=()=>{dirty=false;void localDraftDelete(localDraftKey());location.href='/admin/'};$('exitSave').onclick=()=>{exitDialog.close();$('draft').click()};
