@@ -153,3 +153,7 @@
 /* O58 V5: evita el recorte del control Reemplazar en miniaturas estrechas. */
 #photos{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
 #photos li button:nth-of-type(3){grid-column:1/-1;white-space:nowrap;padding-inline:5px}
+
+/* O58 V13: controles de dispositivo y acceso al catálogo en la barra global. */
+.v13-actions{margin-left:auto;display:flex;align-items:center;gap:8px}.v13-actions .preview-device{height:40px}.catalog-button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#30343a;color:#e4e6eb}.catalog-button svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.preview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 36px;height:36px;min-height:36px;margin:0}.preview-heading .live-indicator{margin-left:auto}
+@media(max-width:700px){.v13-actions{gap:5px}.v13-actions .preview-device{height:36px}.v13-actions .preview-device button{width:34px;min-width:34px;height:32px;min-height:32px;padding:4px}.catalog-button{width:36px;height:36px}.preview-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;height:auto;min-height:36px;margin:0 0 8px}.preview-heading .back-button{grid-column:2;grid-row:1;justify-self:end}.preview-heading .live-indicator{grid-column:1/-1;grid-row:2;justify-self:end}}
