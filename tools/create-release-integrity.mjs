@@ -23,7 +23,7 @@ async function walk(dir=""){
   files.push(relative);
  }
 }
-await walk();files.sort();
+await walk();files.sort((a,b)=>a.localeCompare(b,"es"));
 const entries=[];
 for(const file of files){const bytes=await readFile(path.join(root,file));entries.push({path:file,bytes:bytes.byteLength,sha256:digest(bytes)})}
 const out={format:"dw-release-integrity-v1",order:54,algorithm:"SHA-256",files:entries};
