@@ -149,7 +149,7 @@ await check("52 Modal permite cambiar disponibilidad y editar",async()=>await pa
 await check("53 Modal ofrece compartir enlace",()=>page.getByRole("button",{name:/Compartir enlace/}).isVisible());
 await check("54 No se ofrece eliminación irreversible",()=>page.getByRole("button",{name:/Eliminar publicación/}).count().then(n=>n===0));
 await page.screenshot({path:out+"/03-panel-1-administracion-1859x905.png",fullPage:true});
-await page.getByRole("button",{name:"Cerrar"}).click();
+await page.getByRole("button",{name:"Cerrar",exact:true}).click();
 await page.getByRole("button",{name:"Terminar administración"}).click();
 await page.getByRole("button",{name:"Vista de lista"}).click();
 await check("48 Vista lista queda activa",()=>page.getByRole("button",{name:"Vista de lista"}).getAttribute("aria-pressed").then(v=>v==="true"));
