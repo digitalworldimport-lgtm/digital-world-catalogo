@@ -45,8 +45,7 @@ async function loadDriveStatus(){
 async function archiveOriginal(photo){
  if(!photo.originalBlob||photo.originalSha256)return;
  const form=new FormData();form.set('file',photo.originalBlob,photo.originalName||photo.name||'original');
- const r=await fetch('/api/admin/drive/originals',{method:'POST',body:form,cache:'no-store',credentials:'same-origin'});
- let data={};try{data=await r.json()}catch{}
+ const {r,d:data}=await DWAdminNetwork.json('/api/admin/drive/originals',{method:'POST',body:form,cache:'no-store',credentials:'same-origin'});
  if(!r.ok)throw new Error(data.error||'No se pudo archivar el original.');
  photo.driveFileId=data.fileId;photo.originalSha256=data.sha256;
 }
