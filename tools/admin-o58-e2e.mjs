@@ -20,15 +20,26 @@ const files=[["admin/","admin/index.html"],["admin/network.js?v=o58-network-1","
 const html=await fetch(new URL("admin/",preview),{signal:AbortSignal.timeout(20000)});
 await check("03 /admin/ devuelve HTTP 200",()=>html.status===200);
 for(const [route,file] of files)await check("Desplegado idéntico al SHA: "+file,async()=>{const r=route==="admin/"?html:await fetch(new URL(route,preview),{signal:AbortSignal.timeout(20000)});assert(r.ok,route+" HTTP "+r.status);assert(sum(Buffer.from(await r.arrayBuffer()))===sum(await readFile(file)),"SHA-256 distinto del checkout "+sha)});
-const ar=await fetch(new URL("api/admin/auth",preview),{signal:AbortSignal.timeout(20000)}),ad=await ar.json();
+async function fetchJsonWithRetry(path){
+ let last="sin respuesta";
+ for(let attempt=0;attempt<4;attempt++){
+  try{
+   const response=await fetch(new URL(path,preview),{signal:AbortSignal.timeout(20000)});
+   const text=await response.text();
+   try{return {response,data:JSON.parse(text)}}catch{last="HTTP "+response.status+" "+(response.headers.get("content-type")||"sin Content-Type")+" "+text.slice(0,180)}
+  }catch(error){last=error.message}
+  if(attempt<3)await sleep(1500*(attempt+1))
+ }
+ throw Error(path+" no devolvió JSON válido tras 4 intentos: "+last)
+}
+const {response:ar,data:ad}=await fetchJsonWithRetry("api/admin/auth");
 await check("14 API real: cuenta configurada y sin sesión",()=>ar.status===200&&ad.configured===true&&ad.authenticated===false);
 const pr=await fetch(new URL("api/admin/prices",preview),{signal:AbortSignal.timeout(20000)});
 await check("15 API real: precios responde 401 sin cookie",async()=>{assert(pr.status===401,"HTTP "+pr.status+" "+(await pr.text()).slice(0,300));return true});
-const [publicContentResponse,publicPricesResponse]=await Promise.all([
- fetch(new URL("api/catalog-content",preview),{signal:AbortSignal.timeout(20000)}),
- fetch(new URL("api/catalog-prices",preview),{signal:AbortSignal.timeout(20000)})
+const [{response:publicContentResponse,data:publicContent},{response:publicPricesResponse,data:publicPrices}]=await Promise.all([
+ fetchJsonWithRetry("api/catalog-content"),
+ fetchJsonWithRetry("api/catalog-prices")
 ]);
-const [publicContent,publicPrices]=await Promise.all([publicContentResponse.json(),publicPricesResponse.json()]);
 await check("16 API públicas omiten el registro O58 sintético inactivo",()=>{
  assert(publicContentResponse.ok&&publicPricesResponse.ok,"API pública no disponible");
  assert(!publicContent.products.some(row=>row.id==="DW-SON-320404"),"El contenido público expone DW-SON-320404");
