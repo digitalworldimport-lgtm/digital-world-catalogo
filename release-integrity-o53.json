@@ -2310,8 +2310,8 @@
     },
     {
       "path": "test/o58-m3-certification.test.mjs",
-      "bytes": 2472,
-      "sha256": "d8bd9aac9438714ce3c89eff5d384450fafd601d9b1a8f3ab1bdb165c42176b5"
+      "bytes": 8208,
+      "sha256": "b7c1e4a64bc66c909a29cb5f30e6c8994d4b5e7ae3cdb1a376c15e44e4c2f9d5"
     },
     {
       "path": "test/order11-optimizations.test.mjs",
