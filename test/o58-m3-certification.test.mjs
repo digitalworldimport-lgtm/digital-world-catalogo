@@ -107,3 +107,8 @@ test("failed D1 batch returns a recoverable error without issuing partial writes
  const mock=labMock({failBatch:true}),response=await onRequestPost({request:postPayload(payload()),env:mock.env});
  assert.equal(response.status,409);assert.equal(mock.batches.length,1);assert.ok(Array.isArray(mock.batches[0]));
 });
+
+test("continuar un borrador conserva su identificador de D1",()=>{
+ assert.match(workspace,/drafts\.map\(d=>\(\{draft:true,draftId:d\.draftId,/);
+ assert.match(workspace,/encodeURIComponent\(p\.draftId\|\|p\.product_id\)/);
+});
