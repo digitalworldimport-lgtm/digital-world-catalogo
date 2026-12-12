@@ -112,7 +112,7 @@ function addCard(p){
 }
 async function updateAvailability(product,nextActive,trigger){
  trigger.disabled=true;
- try{const current=prices.get(product.product_id)||{};await api("/api/admin/prices","PUT",{product_id:product.product_id,...current,active:nextActive,actor:"Administrador"});prices.set(product.product_id,{...current,active:nextActive});all=all.map(item=>item.product_id===product.product_id?{...item,active:nextActive}:item);renderRows(true)}catch(e){alert(e.message);trigger.disabled=false}
+ try{const current=prices.get(product.product_id)||{};await api("/api/admin/prices","PUT",{product_id:product.product_id,active:nextActive,actor:"Administrador"});prices.set(product.product_id,{...current,active:nextActive});all=all.map(item=>item.product_id===product.product_id?{...item,active:nextActive}:item);renderRows(true)}catch(e){alert(e.message);trigger.disabled=false}
 }
 function updateBulkCount(){const count=root.querySelector(".o58BulkCount"),del=root.querySelector(".o58BulkDelete");if(count)count.textContent=selectedProductIds.size+" "+(selectedProductIds.size===1?"publicación seleccionada":"publicaciones seleccionadas");if(del){del.disabled=!selectedProductIds.size;del.textContent="♧ Eliminar publicaciones ("+selectedProductIds.size+")"}}
 function showConfirmation(title,actionLabel,action){
