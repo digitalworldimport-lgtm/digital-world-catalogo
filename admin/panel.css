@@ -254,3 +254,45 @@
  #o58Workspace:not(.grid) .o58Row{grid-template-columns:92px minmax(0,1fr);gap:10px}
  #o58Workspace:not(.grid) .o58Photo{width:92px;height:92px}
 }
+/* O58: estilo del acceso y alineación del enlace de catálogo. */
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0d0f12;color:#f4f5f7;font:16px Arial,Helvetica,sans-serif}
+body>header{height:76px;display:flex;align-items:center;gap:16px;padding:0 24px;background:#17191d;border-bottom:1px solid #343941;position:relative}
+body>header img{width:112px;height:48px;object-fit:contain;flex:none}
+body>header h1{position:absolute;left:50%;transform:translateX(-50%);margin:0;font-size:20px;white-space:nowrap}
+body>header>a{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:22px;background:#303741;color:#f4f5f7;text-decoration:none;font-weight:600;white-space:nowrap}
+body>header>a:hover{background:#454b53}
+body>header .themeControl{display:flex;align-items:center;gap:8px;color:#a7adb7;white-space:nowrap}
+body>header select{height:38px;padding:0 10px;border:1px solid #454b53;border-radius:8px;background:#303741;color:#f4f5f7;font:inherit}
+body>main{max-width:780px;margin:0 auto;padding:42px 20px}
+#accessViews{width:min(100%,560px);margin:0 auto}
+#accessViews>form,#accessViews>section{padding:28px;border:1px solid #343941;border-radius:16px;background:#17191d}
+#accessViews [hidden],body [hidden]{display:none!important}
+#accessViews h2{margin:0 0 22px;font-size:22px}
+#accessViews form>label:not(.settingToggle){display:grid;gap:8px;margin:16px 0;color:#c9cdd3}
+#accessViews input:not([type=checkbox]){width:100%;height:42px;padding:0 12px;border:1px solid #454b53;border-radius:8px;background:#303741;color:#f4f5f7;font:inherit}
+.passwordField{position:relative;display:flex}
+.passwordField input{padding-right:48px!important}
+.eyeToggle{position:absolute;right:4px;top:4px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:#c9cdd3}
+.eyeToggle:hover{background:#454b53}
+.rememberSetting{display:flex;align-items:center;gap:9px;color:#a7adb7;font-size:14px}
+.rememberSetting input{accent-color:#0799f5}
+.authActions{display:flex;gap:10px;margin-top:22px}
+.authActions button,#accessViews>section button,#accessViews form button[type=submit]{min-height:40px;padding:0 16px;border:0;border-radius:8px;background:#303741;color:#f4f5f7;font:600 15px Arial,Helvetica,sans-serif;cursor:pointer}
+.authActions button[type=submit],#accessViews form button[type=submit]{background:#0799f5;color:#fff}
+.authActions button:hover,#accessViews>section button:hover{filter:brightness(1.1)}
+#accessViews code{display:block;overflow-wrap:anywhere;margin:12px 0;padding:12px;border-radius:8px;background:#0d0f12}
+#status{max-width:560px;margin:12px auto;color:#a7adb7;line-height:1.45}
+#status:empty{display:none}
+@media(max-width:700px){
+ body>header{height:auto;min-height:64px;gap:8px;padding:8px 12px}
+ body>header img{width:64px;height:40px}
+ body>header h1{position:static;transform:none;margin-right:auto;font-size:14px}
+ body>header>a{min-height:36px;padding:0 10px;font-size:13px}
+ body>header .themeControl{gap:4px;font-size:12px}
+ body>header select{height:34px;max-width:84px;padding:0 5px;font-size:13px}
+ body>main{padding:24px 14px}
+ #accessViews>form,#accessViews>section{padding:22px 18px}
+ #accessViews h2{font-size:20px}
+ .authActions{flex-wrap:wrap}
+}
