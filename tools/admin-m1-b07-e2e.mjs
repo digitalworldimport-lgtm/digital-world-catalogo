@@ -40,7 +40,7 @@ const product2={...product,product_id:"DW-SON-002",name:"Amplificador de prueba 
 const price={product_id:product.product_id,regular_cents:12000,promo_cents:10000,promo_active:1,active:1};
 const price2={product_id:product2.product_id,regular_cents:9000,promo_cents:null,promo_active:0,active:0};
 const draft={draftId:"00000000-0000-4000-8000-000000000058",title:"Borrador sintético O58",code:"DW-SON-058",category:rootCategory.category_id,subcategory:subCategory.category_id,description:"Borrador",regular:11000,promo:null,available:true,deliveryMode:"ask",photos:[]};
-let drafts=[draft],availabilityWrites=0,draftDeletes=0,settingsWrites=0;
+let drafts=[draft],availabilityWrites=0,draftDeletes=0,settingsWrites=0,mockAuthenticated=false;
 const reply=(route,status,data)=>route.fulfill({status,contentType:"application/json",body:JSON.stringify(data)});
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
 const context=await browser.newContext({viewport:{width:1852,height:895},deviceScaleFactor:1});
@@ -48,8 +48,8 @@ const page=await context.newPage();
 const errors=[];page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
 await page.route("**/api/admin/**",async route=>{
  const request=route.request(),url=new URL(request.url()),path=url.pathname,method=request.method();
- if(path==="/api/admin/auth"&&method==="GET")return reply(route,200,{configured:true,authenticated:false,setup_available:false});
- if(path==="/api/admin/auth"&&method==="POST")return reply(route,200,{ok:true,username:"admin-lab"});
+ if(path==="/api/admin/auth"&&method==="GET")return reply(route,200,{configured:true,authenticated:mockAuthenticated,setup_available:false});
+ if(path==="/api/admin/auth"&&method==="POST"){mockAuthenticated=true;return reply(route,200,{ok:true,username:"admin-lab"})}
  if(path==="/api/admin/products")return reply(route,200,{products:[product,product2]});
  if(path==="/api/admin/prices"&&method==="PUT"){
   const body=request.postDataJSON();if(body.product_id===product.product_id)Object.assign(price,body);if(body.product_id===product2.product_id)Object.assign(price2,body);availabilityWrites++;return reply(route,200,{ok:true})
@@ -79,7 +79,7 @@ await check("Orden y controles laterales coinciden con B07",async()=>{
  assert(JSON.stringify(labels)===JSON.stringify(["Mis productos","Borradores","Configuración general","Otros módulos administrativos","Cerrar sesión"]),JSON.stringify(labels))
 });
 await check("Configuración general conserva el control de delivery",async()=>{
- await page.locator(".o58Config summary").click();await page.locator(".o58GlobalDelivery input").check();await page.locator(".o58GlobalDelivery input").uncheck();
+ await page.locator(".o58Config summary").click();await page.locator(".o58GlobalDelivery input").uncheck();await page.locator(".o58GlobalDelivery input").check();
  assert(settingsWrites===2,"cambios de delivery no llegaron al servicio");await page.locator(".o58Config summary").click()
 });
 await check("Vista inicial y controles coinciden con B07",async()=>{
@@ -131,7 +131,7 @@ await check("Navegación de borradores y reapertura conservan estado",async()=>{
  await page.locator("#title").waitFor({state:"visible",timeout:15000});
  assert(await page.locator("#title").inputValue()===draft.title,"no precargó borrador")
 });
-await page.goBack({waitUntil:"domcontentloaded"});await page.locator("#o58Workspace").waitFor({state:"visible",timeout:15000});
+await page.goto(new URL("admin/",preview).href,{waitUntil:"domcontentloaded",timeout:30000});await page.locator("#o58Workspace").waitFor({state:"visible",timeout:15000});
 await page.getByRole("button",{name:"Borradores"}).click();
 await check("Borrar borrador pide confirmación y cancelar conserva",async()=>{
  await page.getByRole("button",{name:"Eliminar",exact:true}).click();assert(await page.getByRole("dialog").isVisible(),"sin diálogo");
