@@ -265,11 +265,11 @@
 #form #photos li{aspect-ratio:1/1;border-radius:6px}
 #form #photos li img{object-fit:cover}
 #form #photos .photo-remove{top:5px;right:5px;left:auto;bottom:auto;width:26px;height:26px;min-width:26px;min-height:26px;padding:0;border-radius:50%;font-size:18px;line-height:20px}
-#form #photos .add-photo-item{aspect-ratio:1/1;border:0;border-radius:6px;background:transparent;overflow:visible}
-#form #photos .add-photo-button{position:relative;inset:auto;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:6px;border:0;border-radius:7px;background:#363a40;color:#c4c8cf;font-size:14px;line-height:18px;white-space:normal}
-#form #photos .add-photo-button:hover:not(:disabled){background:#3d4249}
+#form #photos .add-photo-item{aspect-ratio:1/1;border:1px solid #626975;border-radius:4px;background:#202329;overflow:hidden}
+#form #photos .add-photo-button{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px;border:0;border-radius:3px;background:#202329;color:#e0e3e8;font-size:15px;line-height:20px;font-weight:700;white-space:normal}
+#form #photos .add-photo-button:hover:not(:disabled){background:#252a31}
 #form #photos .add-photo-button:disabled{opacity:.62;cursor:wait}
-#form #photos .add-photo-icon{display:grid;place-items:center;width:16px;height:16px;color:#b8bec8;line-height:1}
+#form #photos .add-photo-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#303741;color:#c7e2fb;line-height:1}
 #form #photos .add-photo-icon svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #form #photos .add-photo-button span{position:static;inset:auto;width:auto;padding:0;background:transparent;color:inherit;font-size:inherit;line-height:inherit;text-align:center}
 #form .upload-zone{height:168px;min-height:168px;border-style:solid;border-radius:4px}
@@ -279,3 +279,4 @@
 .preview-info{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#50545c transparent}
 .preview-info .dw-description-scroll{flex:0 0 auto;min-height:0;max-height:none;overflow:visible;scrollbar-gutter:auto}
 @media(max-width:700px){.preview-shell .preview-info{height:auto;max-height:none;overflow-x:hidden!important;overflow-y:visible!important}.preview-panel{overflow-y:auto;overscroll-behavior:contain}}
+
