@@ -33,6 +33,8 @@
           <label class="upload-zone" for="upload"><span class="upload-icon" aria-hidden="true">＋</span><strong>Arrastra fotos o haz clic para agregarlas</strong><span>PNG, JPG o WebP · hasta 10 imágenes</span></label>
           <input id="upload" class="file-input" type="file" accept="image/png,image/jpeg,image/webp" multiple>
           <p id="driveStatus" role="status" aria-live="polite">Las fotos se guardan en el catálogo; Google Drive no es necesario.</p>
+          <button id="cleanupMedia" class="quiet-button" type="button">Revisar medios huérfanos</button>
+          <p id="mediaCleanupStatus" class="field-hint" role="status" aria-live="polite"></p>
           <ol id="photos" aria-label="Fotos del producto en orden"></ol>
           <p class="field-hint">La primera foto será la portada. Arrastra las miniaturas para cambiar el orden. Las fotos duplicadas se avisan, pero no impiden guardar.</p>
         </fieldset>
