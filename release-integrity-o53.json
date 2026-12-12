@@ -15,8 +15,8 @@
     },
     {
       "path": ".github/workflows/o58-m1-b07-cert.yml",
-      "bytes": 1173,
-      "sha256": "b0ada8c2a1b8219fbc76be5f0d345b22db2e0337c79fc013cf18d7902d9ee39d"
+      "bytes": 1347,
+      "sha256": "2b4f9425e8e51eed77405beda2eb8f1720a97fa17e12c66ed7b67fe5b1957dc8"
     },
     {
       "path": "admin/auth-return.js",
@@ -55,8 +55,8 @@
     },
     {
       "path": "admin/o58-workspace.css",
-      "bytes": 29365,
-      "sha256": "/tmp/__M1CSS_FINAL__"
+      "bytes": 29391,
+      "sha256": "87332c495de074aa4325a989f9882fdd23731998bc336a19cf654794c36da316"
     },
     {
       "path": "admin/o58-workspace.js",

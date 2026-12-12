@@ -33,6 +33,10 @@ jobs:
           cache: npm
       - name: Instalar dependencias
         run: npm ci
+      - name: Verificar integridad y sintaxis del candidato
+        run: npm run verify:release
+      - name: Verificar compilación del candidato
+        run: npm run build
       - name: Preparar Playwright Core
         run: npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.65.2
       - name: Certificar funciones y geometría M1 Boceto 07
