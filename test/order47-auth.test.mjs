@@ -32,8 +32,8 @@ test('O47 isolated actual SQLite authentication lifecycle',async()=>{
  assert.equal((await call(products)).status,401);
  for(let i=0;i<5;i++)assert.equal((await call(auth,{action:'login',username,password:pw()},'','127.0.0.3')).status,401);
  assert.equal((await call(auth,{action:'login',username,password:initial},'','127.0.0.3')).status,429);
- async function login(p){const r=await call(auth,{action:'login',username,password:p});assert.equal(r.status,200);const h=r.headers.get('set-cookie');assert.match(h,/HttpOnly; Secure; SameSite=Strict/);return h.split(';')[0]}
- let cookie=await login(initial);
+ async function login(p,remember=false){const r=await call(auth,{action:'login',username,password:p,remember});assert.equal(r.status,200);const h=r.headers.get('set-cookie');assert.match(h,/HttpOnly; Secure; SameSite=Strict/);return h}
+ let cookieHeader=await login(initial,true);assert.match(cookieHeader,/Max-Age=2147483647/);assert.equal(db.prepare('SELECT expires_at FROM catalog_admin_sessions').get().expires_at,'9999-12-31 23:59:59');let cookie=cookieHeader.split(';')[0];
  assert.equal((await (await call(status,undefined,cookie)).json()).authenticated,true);
  assert.equal((await call(products,undefined,cookie)).status,200);
  assert.equal((await call(password,{action:'change',current_password:initial,new_password:next},cookie)).status,200);
