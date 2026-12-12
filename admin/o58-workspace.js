@@ -7,7 +7,8 @@ let themePreference=(()=>{try{const value=localStorage.getItem("dw-admin-theme")
 const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
 function applyWorkspaceTheme(){const effective=themePreference==="system"?(systemTheme.matches?"dark":"light"):themePreference;root.dataset.theme=effective;document.documentElement.dataset.adminTheme=effective;const headerSelect=$("adminTheme");if(headerSelect)headerSelect.value=themePreference}
 applyWorkspaceTheme();
-systemTheme.addEventListener?.("change",()=>{if(themePreference==="system")applyWorkspaceTheme()});
+ const onSystemThemeChange=event=>{if(themePreference==="system"){const effective=event.matches?"dark":"light";root.dataset.theme=effective;document.documentElement.dataset.adminTheme=effective}};
+ if(systemTheme.addEventListener)systemTheme.addEventListener("change",onSystemThemeChange);else systemTheme.addListener?.(onSystemThemeChange);
 $("adminTheme")?.addEventListener("change",()=>{themePreference=$("adminTheme").value;try{localStorage.setItem("dw-admin-theme",themePreference)}catch{}applyWorkspaceTheme()});
 const iconsByCategory=[[/muñec/i,"🧸"],[/juguet/i,"🪀"],[/sonido|audio|carro/i,"🔊"],[/amplificador/i,"🎚️"],[/c[aá]mara|seguridad/i,"📷"],[/electr[oó]nic/i,"📱"]];
 returnBtn.onclick=()=>{suspended=false;returnBtn.hidden=true;root.hidden=false;void load()};
