@@ -136,6 +136,7 @@ await check("Navegación de borradores y reapertura conservan estado",async()=>{
 });
 await page.goto(new URL("admin/",preview).href,{waitUntil:"domcontentloaded",timeout:30000});await page.locator("#o58Workspace").waitFor({state:"visible",timeout:15000});
 await page.getByRole("button",{name:"Mis productos",exact:true}).click();
+const desktopList=page.getByRole("button",{name:"Lista",exact:true});if(await desktopList.getAttribute("aria-pressed")!=="true")await desktopList.click();
 await check("Los botones quedan anclados al pie de cada tarjeta",async()=>{
  const rows=await page.locator("#o58Rows .o58Item").evaluateAll(cards=>cards.map(card=>{const info=card.querySelector(".o58Info"),actions=card.querySelector(".o58Actions"),r=card.getBoundingClientRect(),a=actions?.getBoundingClientRect();return{inside:!!info&&info.contains(actions),bottom:r.bottom-a?.bottom,next:card.nextElementSibling?.getBoundingClientRect().top,actionsBottom:a?.bottom}}));
  assert(rows.length>=2,"faltan tarjetas de prueba");
