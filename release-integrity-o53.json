@@ -2100,8 +2100,8 @@
     },
     {
       "path": "functions/api/admin/categories.js",
-      "bytes": 7764,
-      "sha256": "931cdc139ebb0aa2dcbad03d4911467dc9c78bbbf03f7dd683411c37088bdc3a"
+      "bytes": 7919,
+      "sha256": "eec69c86d67b8e44cce6ceefeaaa844d77d7cf084bee64cdb0e073a8efb02ac0"
     },
     {
       "path": "functions/api/admin/drafts/delete.js",
@@ -2340,8 +2340,8 @@
     },
     {
       "path": "test/o58-m2-b04-persistence.test.mjs",
-      "bytes": 4422,
-      "sha256": "8247bf21b45266bda6b3c28f848176706fdab36e104be28d6c67e709e99f188f"
+      "bytes": 10328,
+      "sha256": "4268c67965af5a0498d39ba1b5b4ab443a8a1f2414ca4eed3a2e414c2cf9322b"
     },
     {
       "path": "test/o58-m3-certification.test.mjs",
