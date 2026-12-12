@@ -342,4 +342,4 @@ if(document.fonts?.ready)document.fonts.ready.then(()=>requestAnimationFrame(syn
 window.DW_CATALOG_METADATA = Object.freeze({ products: CATALOG.products });
 
 try { localStorage.removeItem("dw-compare-v1"); } catch {}
-;(()=>{"use strict";const returnLink=document.getElementById("adminReturn");if(returnLink&&(new URLSearchParams(location.search).get("fromAdmin")==="1"||location.hostname.endsWith(".digital-world-catalogo-v2-lab.pages.dev")))returnLink.hidden=false})();
+;(()=>{"use strict";const returnLink=document.getElementById("adminReturn");if(!returnLink||new URLSearchParams(location.search).get("fromAdmin")!=="1")return;fetch("/api/admin/auth",{credentials:"same-origin",cache:"no-store"}).then(response=>response.ok?response.json():null).then(session=>{if(session?.authenticated===true)returnLink.hidden=false}).catch(()=>{})})();
