@@ -106,7 +106,7 @@ function addCard(p){
  const duplicate=button("Duplicar ficha","",event=>{event.stopPropagation();location.href="/admin/carga/?cloneFrom="+encodeURIComponent(p.product_id)+"&return=1"});
  const details=button("Administrar publicación","",event=>{event.stopPropagation();openManageModal(p,card)});
  const remove=button("Eliminar publicación","",event=>{event.stopPropagation();menu.open=false;confirmProducts([p],card)});
- menuList.append(edit,duplicate,details,remove);menu.append(summary,menuList);menu.addEventListener("click",event=>event.stopPropagation());actions.append(toggle,share,menu);card.append(actions);
+ menuList.append(edit,duplicate,details,remove);menu.append(summary,menuList);menu.addEventListener("click",event=>event.stopPropagation());actions.append(toggle,share,menu);info.append(actions);
  if(view==="grid"){img.tabIndex=0;img.setAttribute("role","button");img.setAttribute("aria-label","Administrar "+(p.name||p.product_id));img.onclick=()=>manageMode?pick.click():openManageModal(p,img);img.onkeydown=event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();img.click()}};name.tabIndex=0;name.onclick=()=>manageMode?pick.click():openManageModal(p,name)}
  card.onclick=event=>{if(!manageMode||event.target===pick||event.target===img||event.target===name||event.target.closest("button,summary"))return;pick.click()};
  if(manageMode){card.classList.add("o58ItemManage")}
