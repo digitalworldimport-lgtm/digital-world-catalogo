@@ -65,7 +65,7 @@ function renderList(main){
   const countSelected=document.createElement("span");countSelected.className="o58BulkCount";countSelected.setAttribute("aria-live","polite");
   const actions=document.createElement("button");actions.className="o58BulkControl o58BulkActions";actions.type="button";actions.textContent="▾ Acciones";actions.setAttribute("aria-expanded","false");
   const menu=document.createElement("div");menu.className="o58BulkMenu";menu.hidden=true;const del=button("♧ Eliminar publicaciones (0)","",()=>confirmProducts([...selectedProductIds].map(id=>all.find(p=>p.product_id===id)).filter(Boolean)));del.className="o58BulkDelete";menu.append(del);
-  actions.onclick=event=>{event.stopPropagation();menu.hidden=!menu.hidden;actions.setAttribute("aria-expanded",String(!menu.hidden))};menu.onclick=event=>event.stopPropagation();document.addEventListener("click",()=>{menu.hidden=true;actions.setAttribute("aria-expanded","false")});
+  actions.onclick=event=>{event.stopPropagation();menu.hidden=!menu.hidden;actions.setAttribute("aria-expanded",String(!menu.hidden))};menu.onclick=event=>event.stopPropagation();
   bulk.append(selectAll,clearAll,countSelected,actions,menu);main.append(bulk)
  }
  const count=document.createElement("p");count.className="o58Count";count.hidden=draftPage;main.append(count);
@@ -148,5 +148,7 @@ const manage=document.createElement("details");manage.className="o58CategoryVisi
 function draw(){if(root.hidden)return;const main=shell();if(categoryPage)renderCategories(main);else renderList(main);try{const s=JSON.parse(sessionStorage.getItem("o58-list-state")||"{}");if(!categoryPage&&Number.isFinite(s.scroll)){main.scrollTop=s.scroll;setTimeout(()=>main.dispatchEvent(new Event("scroll")),0)}}catch{}}
 function boot(){if(!root.hidden)return;restoreState();root.hidden=false;void load()}
 const panel=$("panel");if(panel){new MutationObserver(()=>{if(!panel.hidden){if(!suspended&&root.hidden)boot();returnBtn.hidden=!suspended}else{root.hidden=true;returnBtn.hidden=true;suspended=false}}).observe(panel,{attributes:true,attributeFilter:["hidden"]});if(!panel.hidden)boot()}
+document.addEventListener("click",event=>{const menu=root.querySelector(".o58BulkMenu"),action=root.querySelector(".o58BulkActions");if(menu&&action&&!event.target.closest(".o58Bulk")){menu.hidden=true;action.setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){const menu=root.querySelector(".o58BulkMenu"),action=root.querySelector(".o58BulkActions");if(menu&&action){menu.hidden=true;action.setAttribute("aria-expanded","false")}}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("panel")&&!$("panel").hidden)boot()});
 })();
