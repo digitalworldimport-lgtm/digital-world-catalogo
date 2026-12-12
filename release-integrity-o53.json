@@ -2195,8 +2195,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 25919,
-      "sha256": "ed311a552b05def227c1303c5e88774caca22b344049f429a1f3a7987ea9f859"
+      "bytes": 25814,
+      "sha256": "aa20d4401b004da3ac56db01ba6b5e744adbe64a229208d1c75b3771ef88103e"
     },
     {
       "path": "lib/o58-drive.js",
@@ -2475,8 +2475,8 @@
     },
     {
       "path": "tools/admin-m1-b07-e2e.mjs",
-      "bytes": 28114,
-      "sha256": "1d0e12b806ecff1a72fda0e553174fad5d8755ddc3d935c59a62f62882fb8381"
+      "bytes": 28173,
+      "sha256": "238f1d91f40d835c2e301479e698bcbb3700c6d1e329ec0ada202020f2f8a670"
     },
     {
       "path": "tools/admin-o58-e2e.mjs",
@@ -2522,6 +2522,11 @@
       "path": "wrangler.toml.disabled",
       "bytes": 290,
       "sha256": "fc738639f386d6438ffed98beb2710561907c9d10416678bd6091758da5fde7f"
+    },
+    {
+      "path": "catalog-return.js",
+      "bytes": 161,
+      "sha256": "ce282b847a904aa8ac9f23755c76a8c6b756f3d0ea37802162f34900b6006616"
     }
   ]
 }

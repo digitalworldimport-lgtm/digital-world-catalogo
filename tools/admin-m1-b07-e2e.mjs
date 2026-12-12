@@ -23,7 +23,7 @@ await check("El preview coincide con el SHA aislado",()=>assert(run.head_sha===s
 const htmlResponse=await fetch(new URL("admin/",preview));
 const html=await htmlResponse.text();
 await check("El administrador referencia los activos B07",()=>assert(htmlResponse.ok&&html.includes("o58-m1-21")&&html.includes("o58-workspace.js"),"HTML/versión de activos no coincide"));
-for(const [url,path] of [["admin/o58-workspace.js?v=o58-m1-21","admin/o58-workspace.js"],["admin/o58-workspace.css?v=o58-m1-21","admin/o58-workspace.css"]]){
+for(const [url,path] of [["admin/o58-workspace.js?v=o58-m1-21","admin/o58-workspace.js"],["admin/o58-workspace.css?v=o58-m1-21","admin/o58-workspace.css"],["catalog-return.js?v=admin-return-1","catalog-return.js"]]){
  await check("Activo B07 servido igual al commit: "+path,async()=>{
   const response=await fetch(new URL(url,preview));assert(response.ok,"HTTP "+response.status);
   const digest=createHash("sha256").update(Buffer.from(await response.arrayBuffer())).digest("hex");
