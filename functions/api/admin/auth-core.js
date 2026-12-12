@@ -36,8 +36,8 @@ const temporaryLabPaths=new Map([
 ]);
 async function temporaryLabSession(request,env){
  if(env.O58_TEMP_AUTH_BYPASS!=="1")return null;
- const methods=temporaryLabPaths.get(new URL(request.url).pathname);
- if(!methods?.has(request.method)||!await labEnabled(env))return null;
+ const url=new URL(request.url),methods=temporaryLabPaths.get(url.pathname);
+ if(url.hostname!=="digital-world-catalogo-v2-lab.pages.dev"||!methods?.has(request.method)||!await labEnabled(env))return null;
  return{userId:1,username:"o58-lab-temporary",sessionHash:null,token:null,temporary:true};
 }
 export async function getSession(request,env){

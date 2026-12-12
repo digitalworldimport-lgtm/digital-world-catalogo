@@ -2065,8 +2065,8 @@
     },
     {
       "path": "functions/api/admin/auth-core.js",
-      "bytes": 6341,
-      "sha256": "a4a1f82ab414b04bf19ae5376d9ee0db21c4bbe5056e97d70cb9fed76a658988"
+      "bytes": 6407,
+      "sha256": "ef1d9c597c6bb2e07ad6a1be97e9f021808655cb52cf35092db7cd523fbdc637"
     },
     {
       "path": "functions/api/admin/auth.js",
