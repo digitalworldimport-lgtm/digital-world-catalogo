@@ -63,16 +63,24 @@ await page.route("**/api/admin/**",async route=>{
  if(method!=="GET")return reply(route,200,{ok:true});
  return reply(route,404,{error:"No simulado: "+path})
 });
-await page.goto(new URL("admin/",preview),{waitUntil:"domcontentloaded",timeout:30000});
+await page.goto(new URL("admin/",preview).href,{waitUntil:"domcontentloaded",timeout:30000});
 await page.locator("#login").waitFor({state:"visible",timeout:15000});
 await page.locator("#loginUsername").fill("admin-lab");await page.locator("#loginPassword").fill("CertificacionLaboratorio2026!");
 await page.locator("#login button[type=submit]").click();
 await page.locator("#o58Workspace").waitFor({state:"visible",timeout:15000});
 await page.locator("#o58Search").waitFor({state:"visible",timeout:10000});
 await check("B07 conserva dimensiones de escritorio 1852×895",async()=>{
- const g=await page.evaluate(()=>({w:innerWidth,h:innerHeight,header:document.querySelector(".o58Header").getBoundingClientRect().height,side:document.querySelector(".o58Side").getBoundingClientRect().width,main:document.querySelector(".o58Main").getBoundingClientRect().width,cols:getComputedStyle(document.querySelector("#o58Rows")).gridTemplateColumns}));
+ const g=await page.evaluate(()=>({w:innerWidth,h:innerHeight,header:document.querySelector(".o58Header").getBoundingClientRect().height,side:document.querySelector(".o58Side").getBoundingClientRect().width,main:document.querySelector(".o58Main").getBoundingClientRect().width,bar:document.querySelector(".o58Top").getBoundingClientRect().width,barHeight:document.querySelector(".o58Top").getBoundingClientRect().height,search:document.querySelector(".o58Search").getBoundingClientRect().width,cols:getComputedStyle(document.querySelector("#o58Rows")).gridTemplateColumns}));
  assert(g.w===1852&&g.h===895&&g.header===65,"Resolución/encabezado "+JSON.stringify(g));
- assert(Math.abs(g.side-403.93)<1,"Ancho lateral "+g.side)
+ assert(Math.abs(g.side-403.93)<1,"Ancho lateral "+g.side);assert(g.bar===898&&g.barHeight===67&&g.search===341,"Dimensiones de barra "+JSON.stringify(g))
+});
+await check("Orden y controles laterales coinciden con B07",async()=>{
+ const labels=await page.locator(".o58Nav > button,.o58Nav > details > summary").evaluateAll(xs=>xs.map(x=>x.innerText.trim()));
+ assert(JSON.stringify(labels)===JSON.stringify(["Mis productos","Borradores","Configuración general","Otros módulos administrativos","Cerrar sesión"]),JSON.stringify(labels))
+});
+await check("Configuración general conserva el control de delivery",async()=>{
+ await page.locator(".o58Config summary").click();await page.locator(".o58GlobalDelivery input").check();await page.locator(".o58GlobalDelivery input").uncheck();
+ assert(settingsWrites===2,"cambios de delivery no llegaron al servicio");await page.locator(".o58Config summary").click()
 });
 await check("Vista inicial y controles coinciden con B07",async()=>{
  assert(await page.getByRole("button",{name:"Lista",exact:true}).getAttribute("aria-pressed")==="true","lista inicial no activa");
