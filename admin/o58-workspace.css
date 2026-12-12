@@ -70,3 +70,21 @@
 #o58Workspace .o58Menu summary::-webkit-details-marker{display:none}
 #o58Workspace .o58MenuList button:hover{background:#3a3b3c}
 @media(max-width:820px){#o58Workspace .o58SidebarFilters{grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}#o58Workspace .o58SidebarFilters h2{grid-column:1/-1;margin:2px 0}#o58Workspace .o58SidebarFilters .o58Clear{grid-column:1/-1;justify-self:end}}
+
+/* Boceto 05/06: navegación y filtros desplegables de lista */
+#o58Workspace .o58NavSelected{display:flex;align-items:center;min-height:48px;width:100%;background:#303133;color:var(--o58-text);text-align:left;padding:10px 12px;margin:10px 0 4px;border-radius:8px;font-weight:600}
+#o58Workspace .o58SidebarFilters{border-top:1px solid #626870;padding-top:12px}
+#o58Workspace .o58FilterHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#o58Workspace .o58FilterHead strong{font-size:16px}
+#o58Workspace .o58SidebarFilters .o58Clear{height:32px;min-width:auto;border:0;border-radius:0;padding:0 4px}
+#o58Workspace .o58FilterGroup{margin:0}
+#o58Workspace .o58FilterGroup summary{height:46px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-weight:600}
+#o58Workspace .o58FilterGroup summary::-webkit-details-marker{display:none}
+#o58Workspace .o58FilterGroup summary:after{content:"⌄";color:var(--o58-muted)}
+#o58Workspace .o58FilterGroup[open] summary:after{content:"⌃"}
+#o58Workspace .o58FilterChoice{min-height:42px;display:flex;align-items:center;gap:10px;padding:4px 8px;color:var(--o58-text);cursor:pointer}
+#o58Workspace .o58FilterChoice input{appearance:none;width:20px;height:20px;margin:0;border:1px solid #a7adb7;border-radius:50%;background:transparent;flex:none}
+#o58Workspace .o58FilterChoice input:checked{border:2px solid #8ec8ff;box-shadow:inset 0 0 0 4px #17191d;background:#1877f2}
+#o58Workspace .o58ToolbarTitle{font-size:22px;line-height:1.2;margin:0 auto 0 0;white-space:nowrap;flex:none}
+#o58Workspace .o58Top .o58Search{flex:1 1 300px;max-width:420px}
+@media(max-width:820px){#o58Workspace .o58ToolbarTitle{font-size:19px}#o58Workspace .o58Top .o58Search{flex:1 1 100%;max-width:none}#o58Workspace .o58FilterChoice{min-height:38px}}

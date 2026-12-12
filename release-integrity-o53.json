@@ -50,13 +50,13 @@
     },
     {
       "path": "admin/o58-workspace.css",
-      "bytes": 12304,
-      "sha256": "7a78ce1f1348db12a9d5ca6d693016607b8eb1e94b3306b119a2d6bc51d06f5b"
+      "bytes": 14146,
+      "sha256": "2e892e2c1b2b907184875e98c2ba771e7cc58b8b0b5067176cc6b3ee0b1a5d31"
     },
     {
       "path": "admin/o58-workspace.js",
-      "bytes": 20535,
-      "sha256": "d7818af269aa01f5a8b2b275933cdafb4e0d269ccb865358ecacf7a4fec21235"
+      "bytes": 21442,
+      "sha256": "a962f11938eb0ba2006bee30006ac3ba3d0d3481a30b1657a7fad36d5a5c0d21"
     },
     {
       "path": "admin/panel.css",
