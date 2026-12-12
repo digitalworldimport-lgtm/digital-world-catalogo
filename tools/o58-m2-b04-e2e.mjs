@@ -39,6 +39,14 @@ const apiCalls=[];
 const context=await (await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']})).newContext({viewport:{width:1861,height:909},deviceScaleFactor:1});
 const browser=context.browser();const page=await context.newPage();const pageErrors=[];page.on('pageerror',e=>pageErrors.push(e.message));
 const reply=(route,status,data)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(data)});
+await page.route('**/api/admin/auth',async route=>{if(route.request().method()==='GET')return reply(route,200,{configured:true,authenticated:false,setup_available:false});return reply(route,200,{ok:true})});
+await page.goto(new URL('admin/',preview).href,{waitUntil:'domcontentloaded',timeout:30000});
+await page.locator('#login').waitFor({state:'visible',timeout:15000});
+const headerLayout=await page.evaluate(()=>{const h=document.querySelector('body>header'),a=h.querySelector('a[href="/"]'),t=h.querySelector('h1');return{width:h.getBoundingClientRect().width,left:a.getBoundingClientRect().left,right:a.getBoundingClientRect().right,titleCenter:t.getBoundingClientRect().left+t.getBoundingClientRect().width/2,computedBg:getComputedStyle(document.body).backgroundColor,linkBg:getComputedStyle(a).backgroundColor}});
+assert.equal(headerLayout.computedBg,'rgb(13, 15, 18)','No cargó el tema oscuro del acceso');
+assert(headerLayout.left>headerLayout.width*.65,'El acceso al catálogo no quedó en el lado derecho');
+assert(Math.abs(headerLayout.titleCenter-headerLayout.width/2)<2,'El título del encabezado no quedó centrado');
+await page.screenshot({path:evidence+'/admin-inicio-boton-derecha.png',fullPage:true});
 await page.route('**/api/admin/categories',async route=>{
  const req=route.request(),method=req.method();let body={};try{body=req.postDataJSON()||{}}catch{}
  apiCalls.push({method,body});
@@ -81,4 +89,4 @@ await page.screenshot({path:evidence+'/m2-b04-mobile-subcategorias.png',fullPage
 assert.deepEqual(pageErrors,[],'Errores JS: '+pageErrors.join(' | '));
 assert(apiCalls.some(x=>x.method==='PUT')&&apiCalls.some(x=>x.method==='DELETE'),'No se ejercitaron las funciones de persistencia de categorías');
 await browser.close();
-console.log(JSON.stringify({previewUrl,sha,checks:12,evidence:['m2-b04-desktop-categorias.png','m2-b04-desktop-subcategorias.png','m2-b04-mobile-subcategorias.png'],apiMethods:[...new Set(apiCalls.map(x=>x.method))]},null,2));
+console.log(JSON.stringify({previewUrl,sha,checks:15,evidence:['admin-inicio-boton-derecha.png','m2-b04-desktop-categorias.png','m2-b04-desktop-subcategorias.png','m2-b04-mobile-subcategorias.png'],apiMethods:[...new Set(apiCalls.map(x=>x.method))]},null,2));
