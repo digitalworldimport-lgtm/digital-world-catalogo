@@ -68,7 +68,6 @@ function renderList(main){
  }
  const count=document.createElement("p");count.className="o58Count";count.hidden=draftPage;main.append(count);
  const list=document.createElement("section");list.id="o58Rows";list.className=draftPage?"o58DraftList":"o58List "+(view==="grid"?"grid":"");main.append(list);
- function closeManageModal(){if(modal){modal.remove();modal=null}}
  main.onscroll=()=>{if(!draftPage&&main.scrollTop+main.clientHeight>=main.scrollHeight-500&&visibleRows<filteredRows.length)appendNext()};
  renderRows(true)
 }
@@ -105,7 +104,7 @@ function addCard(p){
  if(view==="grid"){img.tabIndex=0;img.setAttribute("role","button");img.setAttribute("aria-label","Administrar "+(p.name||p.product_id));img.onclick=()=>manageMode?pick.click():openManageModal(p,img);img.onkeydown=event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();img.click()}};name.tabIndex=0;name.onclick=()=>manageMode?pick.click():openManageModal(p,name)}
  card.onclick=event=>{if(!manageMode||event.target===pick||event.target===img||event.target===name||event.target.closest("button,summary"))return;pick.click()};
  if(manageMode){card.classList.add("o58ItemManage")}
- list.append(card)
+ root.querySelector("#o58Rows").append(card)
 }
 function updateBulkCount(){const count=root.querySelector(".o58BulkCount"),actions=root.querySelector(".o58BulkActions");if(count)count.textContent=selectedProductIds.size+" "+(selectedProductIds.size===1?"publicación seleccionada":"publicaciones seleccionadas");if(actions)actions.disabled=!selectedProductIds.size}
 function showConfirmation(title,actionLabel,action){
@@ -121,7 +120,7 @@ function confirmProducts(products,trigger){
  })
 }
 function renderDraftRows(){
- list.replaceChildren();const q=query.trim().toLocaleLowerCase();
+ const list=root.querySelector("#o58Rows");list.replaceChildren();const q=query.trim().toLocaleLowerCase();
  const rows=drafts.filter(d=>{const text=[d.title,d.code,d.category,d.description].filter(Boolean).join(" ").toLocaleLowerCase();return !q||text.includes(q)});
  if(!rows.length){const empty=document.createElement("p");empty.className="o58DraftEmpty";empty.textContent="No hay borradores para mostrar.";list.append(empty);return}
  for(const draft of rows){
@@ -135,6 +134,7 @@ function renderDraftRows(){
 function appendNext(){const end=Math.min(visibleRows+pageSize,filteredRows.length);for(;visibleRows<end;visibleRows++)addCard(filteredRows[visibleRows]);const count=root.querySelector(".o58Count");if(count)count.textContent=`${filteredRows.length} resultados · ${visibleRows} visibles`;updateBulkCount()}
 function renderRows(reset=false){
  if(draftPage){renderDraftRows();return}
+ const list=root.querySelector("#o58Rows");
  if(reset){filteredRows=filtered();visibleRows=0;list.replaceChildren()}
  if(!filteredRows.length){list.replaceChildren();const empty=document.createElement("div");empty.className="o58Empty";empty.textContent="No hay productos que coincidan con esta búsqueda.";list.append(empty);const count=root.querySelector(".o58Count");if(count)count.textContent="0 resultados";updateBulkCount();return}
  appendNext()
