@@ -49,6 +49,11 @@
       "sha256": "d307249e79df297b5e5ee085369f4262ff5702553098898df5917f2236911a09"
     },
     {
+      "path": "admin/o58-synthetic-media-test.html",
+      "bytes": 4126,
+      "sha256": "121f8cfb6935f382fa6787acfdacdf7027cb4d63b8d0a49156f23229117a3841"
+    },
+    {
       "path": "admin/o58-workspace.css",
       "bytes": 11082,
       "sha256": "f8a2ddcd8b9a95ee9188a3e096069c8921962410929075d47a3d4b409a8db0ef"
