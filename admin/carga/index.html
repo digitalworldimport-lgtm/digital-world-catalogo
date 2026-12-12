@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111318">
 <title>Módulo de carga · Digital World Import</title>
-<link rel="stylesheet" href="style.css?v=o58-m3-v13-visual-5">
+<link rel="stylesheet" href="style.css?v=o58-m3-v13-visual-6">
 <script src="/admin/network.js?v=o58-network-1"></script>
 </head>
 <body>
@@ -34,19 +34,12 @@
           <input id="upload" class="file-input" type="file" accept="image/png,image/jpeg,image/webp" multiple>
           <ol id="photos" aria-label="Fotos del producto en orden"></ol>
           <p class="field-hint">PNG, JPG o WebP. La primera foto es la portada. Arrastra para ordenar.</p>
-          <details class="media-tools">
-            <summary>Gestión de medios</summary>
-            <p id="driveStatus" role="status" aria-live="polite">Las fotos se guardan en el catálogo; Google Drive no es necesario.</p>
-            <button id="cleanupMedia" class="quiet-button" type="button">Revisar medios huérfanos</button>
-            <p id="mediaCleanupStatus" class="field-hint" role="status" aria-live="polite"></p>
-          </details>
         </fieldset>
         <section class="section product-fields">
-          <h2 class="fb-section-title">Información del producto</h2>
-          <p class="fb-help">El título y al menos una fotografía son obligatorios.</p>
+          <h2 class="fb-section-title">Obligatorio</h2>
+          <p class="fb-help">Título y una fotografía para publicar.</p>
           <label class="fb-field">Título <input id="title" autocomplete="off" maxlength="100" placeholder="Nombre del producto"></label>
           <output id="titleCount" class="fb-counter">0/100</output>
-          <p class="field-hint">Puedes crear la ficha manualmente o pegar el contenido preparado con ChatGPT; ambos usan este mismo flujo.</p>
           <label class="fb-field">Precio regular <input id="regular" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="A consultar"></label>
           <label class="fb-field">Precio promocional <input id="promo" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Opcional"></label>
           <label class="fb-field">Categoría <select id="category"><option value="">Sin categoría</option></select></label>
@@ -64,6 +57,12 @@
           <label class="fb-field">Disponibilidad <select id="available"><option value="true">Disponible</option><option value="false">Agotado</option></select></label>
         </section>
       </form>
+      <details class="media-tools section">
+        <summary>Gestión de medios</summary>
+        <p id="driveStatus" role="status" aria-live="polite">Las fotos se guardan en el catálogo; Google Drive no es necesario.</p>
+        <button id="cleanupMedia" class="quiet-button" type="button">Revisar medios huérfanos</button>
+        <p id="mediaCleanupStatus" class="field-hint" role="status" aria-live="polite"></p>
+      </details>
     </div>
     <div class="editor-footer"><p id="message" role="status" aria-live="polite"></p><button id="publish" class="primary-button" type="button">Publicar</button></div>
   </aside>
@@ -105,6 +104,6 @@
   </section>
 </main>
 <dialog id="exitDialog" class="exit-dialog"><p>Hay cambios sin guardar.</p><div><button id="exitSave" type="button">Guardar borrador</button><button id="exitDiscard" type="button">Descartar cambios</button><button id="exitContinue" type="button">Seguir editando</button></div></dialog>
-<script type="module" src="app.js?v=o58-m3-v13-visual-4"></script>
+<script type="module" src="app.js?v=o58-m3-v13-visual-6"></script>
 </body>
 </html>
