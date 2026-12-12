@@ -46,7 +46,7 @@
     {
       "path": "admin/index.html",
       "bytes": 12747,
-      "sha256": "2407d731aaeb87d55c450b726e60d6270a4894bcf3d7c66b9f51de384e9408f9"
+      "sha256": "057faeab2bb9482b51c4a2124579893b3e254ef0f44b26bbec3e1930329ee967"
     },
     {
       "path": "admin/network.js",
@@ -55,8 +55,8 @@
     },
     {
       "path": "admin/o58-workspace.css",
-      "bytes": 35276,
-      "sha256": "76737bed831b4677f8e6f80bd12d125ab1c0aa8979df7053d1b5c6ef92abfca0"
+      "bytes": 35328,
+      "sha256": "be6161783941896bc1f2ae56798d2c1c3c238f8616934af397293d0bca21d319"
     },
     {
       "path": "admin/o58-workspace.js",
@@ -2475,8 +2475,8 @@
     },
     {
       "path": "tools/admin-m1-b07-e2e.mjs",
-      "bytes": 26935,
-      "sha256": "120de9a77424e52ccdfcdb5f991a70a8b7135029fdc60bc0e26fb71d302d9e78"
+      "bytes": 27075,
+      "sha256": "300a43f201d206d94439a762cce8fbd3d7f53b776c3a680ceca9b31b227388f8"
     },
     {
       "path": "tools/admin-o58-e2e.mjs",

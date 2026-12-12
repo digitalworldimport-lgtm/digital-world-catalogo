@@ -251,6 +251,7 @@
  #o58Workspace:not(.grid) .o58Info{min-height:148px;display:flex;flex-direction:column}
  #o58Workspace:not(.grid) .o58Actions{width:100%;margin:auto 0 0;align-self:stretch;flex:0 0 auto}
 }
+#o58Workspace .o58Side{position:relative;z-index:1}
 #o58Workspace .o58Header{height:65px;min-height:65px;display:flex;align-items:center;gap:20px}
 #o58Workspace .o58Header img{display:block;width:120px;height:42px;object-fit:contain;object-position:left center;background:transparent}
 #o58Workspace .o58Title{text-align:center;margin:4px 0 17px;font-size:24px;line-height:29px}

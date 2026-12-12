@@ -22,8 +22,8 @@ assert(preview.hostname.endsWith(".digital-world-catalogo-v2-lab.pages.dev"),"El
 await check("El preview coincide con el SHA aislado",()=>assert(run.head_sha===sha&&run.conclusion==="success","Despliegue no verificado"));
 const htmlResponse=await fetch(new URL("admin/",preview));
 const html=await htmlResponse.text();
-await check("El administrador referencia los activos B07",()=>assert(htmlResponse.ok&&html.includes("o58-m1-17")&&html.includes("o58-workspace.js"),"HTML/versión de activos no coincide"));
-for(const [url,path] of [["admin/o58-workspace.js?v=o58-m1-17","admin/o58-workspace.js"],["admin/o58-workspace.css?v=o58-m1-17","admin/o58-workspace.css"]]){
+await check("El administrador referencia los activos B07",()=>assert(htmlResponse.ok&&html.includes("o58-m1-18")&&html.includes("o58-workspace.js"),"HTML/versión de activos no coincide"));
+for(const [url,path] of [["admin/o58-workspace.js?v=o58-m1-18","admin/o58-workspace.js"],["admin/o58-workspace.css?v=o58-m1-18","admin/o58-workspace.css"]]){
  await check("Activo B07 servido igual al commit: "+path,async()=>{
   const response=await fetch(new URL(url,preview));assert(response.ok,"HTTP "+response.status);
   const digest=createHash("sha256").update(Buffer.from(await response.arrayBuffer())).digest("hex");
@@ -119,7 +119,7 @@ await check("Vista de cuadrícula y selección masiva funcionan",async()=>{
 });
 await check("Menú de tres puntos cierra con Escape, fuera y al abrir otro",async()=>{await page.getByRole("button",{name:"Mis productos",exact:true}).click();const listMode=page.getByRole("button",{name:"Lista",exact:true});if(await listMode.getAttribute("aria-pressed")==="false")await listMode.click();const menus=page.locator("#o58Rows .o58Menu");const first=menus.nth(0),second=menus.nth(1);const manage=page.locator("#o58Workspace .o58Manage");if(await manage.getAttribute("aria-pressed")==="true")await manage.click();await first.scrollIntoViewIfNeeded();await first.locator("summary").click();assert(await first.evaluate(e=>e.open),"menú no abrió");await page.keyboard.press("Escape");assert(!(await first.evaluate(e=>e.open)),"Escape no cerró");await first.locator("summary").click();await page.locator(".o58ToolbarTitle").click();assert(!(await first.evaluate(e=>e.open)),"clic externo no cerró");await first.locator("summary").click();await second.scrollIntoViewIfNeeded();await second.locator("summary").click();await page.waitForTimeout(50);assert(!(await first.evaluate(e=>e.open))&&await second.evaluate(e=>e.open),"abrir otro no cerró el anterior");await page.locator(".o58ToolbarTitle").click()});
 await check("Vista previa M1 conserva editar, compartir y borrado sin duplicar",async()=>{
- await page.locator("#o58Rows .o58Photo").first().click();assert(await page.getByRole("dialog",{name:"Tu publicación"}).isVisible(),"modal no abre");
+ const previewMenu=page.locator("#o58Rows .o58Menu").first();await previewMenu.locator("summary").click();await page.getByRole("button",{name:"Administrar publicación",exact:true}).first().click();assert(await page.getByRole("dialog",{name:"Tu publicación"}).isVisible(),"modal no abre");
  for(const name of ["Editar producto","Eliminar publicación"])assert(await page.getByRole("button",{name,exact:true}).isVisible(),name+" falta");assert(await page.getByRole("button",{name:"Duplicar ficha",exact:true}).count()===0,"Duplicar ficha visible");
  assert(await page.getByRole("button",{name:/Compartir/}).isVisible(),"compartir falta");
  await page.getByRole("button",{name:"Eliminar publicación"}).click();assert(await page.getByRole("dialog").count()===1,"confirmación no aparece");
