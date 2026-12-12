@@ -2460,8 +2460,8 @@
     },
     {
       "path": "tools/admin-o58-e2e.mjs",
-      "bytes": 25122,
-      "sha256": "b899130d59a6185f79670984c90cf5db743dc3f7791ac353c0b05939a6bce2b9"
+      "bytes": 25203,
+      "sha256": "db11be715cd18ef91871e9e713ed21163504a65f0d22f4f1de485307830c6f6e"
     },
     {
       "path": "tools/browser-certification.mjs",
