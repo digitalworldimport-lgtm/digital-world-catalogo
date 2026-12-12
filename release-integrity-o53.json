@@ -2035,8 +2035,8 @@
     },
     {
       "path": "catalog-view.js",
-      "bytes": 1048,
-      "sha256": "fe02dc9327227eb39efc36c002d553bf997974cbd8125b2a9a4f26bb13fe8abf"
+      "bytes": 1207,
+      "sha256": "8f8fd3d1701c8acb57433e6d06aaf5676e12ab269d405627c22cf1ca87a1acd3"
     },
     {
       "path": "docs/ORDEN44-ACTIVACION-Y-REVERSIÓN.md",
@@ -2195,8 +2195,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 25814,
-      "sha256": "aa20d4401b004da3ac56db01ba6b5e744adbe64a229208d1c75b3771ef88103e"
+      "bytes": 25772,
+      "sha256": "f9aff71c81fd466ec664b942d901e935b04d7db3ba4c443326a95c2e897b12c8"
     },
     {
       "path": "lib/o58-drive.js",
@@ -2305,8 +2305,8 @@
     },
     {
       "path": "service-worker.js",
-      "bytes": 2812,
-      "sha256": "36278a60847eab3d7e21f504cbc5b4298657cf09db0e5e248eaad4504dd47f2e"
+      "bytes": 2813,
+      "sha256": "854dfaf9f1ec7f16f320d9761f7136bf3536c30d32f6bb663da2502070417905"
     },
     {
       "path": "styles.css",
@@ -2475,8 +2475,8 @@
     },
     {
       "path": "tools/admin-m1-b07-e2e.mjs",
-      "bytes": 28173,
-      "sha256": "238f1d91f40d835c2e301479e698bcbb3700c6d1e329ec0ada202020f2f8a670"
+      "bytes": 28169,
+      "sha256": "d79269204b636645a4f97d71f533c0373c009c36ff403a0c03121d3546a6fd6d"
     },
     {
       "path": "tools/admin-o58-e2e.mjs",
@@ -2522,11 +2522,6 @@
       "path": "wrangler.toml.disabled",
       "bytes": 290,
       "sha256": "fc738639f386d6438ffed98beb2710561907c9d10416678bd6091758da5fde7f"
-    },
-    {
-      "path": "catalog-return.js",
-      "bytes": 161,
-      "sha256": "ce282b847a904aa8ac9f23755c76a8c6b756f3d0ea37802162f34900b6006616"
     }
   ]
 }

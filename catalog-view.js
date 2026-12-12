@@ -24,4 +24,6 @@
  window.addEventListener("storage",event=>{
   if(event.key===KEY)renderCatalogView(event.newValue||"modern");
  });
+ const returnLink=document.getElementById("adminReturn");
+ if(returnLink&&new URLSearchParams(location.search).get("fromAdmin")==="1")returnLink.hidden=false;
 })();
