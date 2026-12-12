@@ -29,7 +29,7 @@ function shell(){
  const h=document.createElement("h1");h.className="o58Title";h.textContent="DIGITAL WORLD IMPORT";side.append(h,button("+ Crear publicación","o58Create",()=>{categoryPage=true;draftPage=false;selectedCategory=undefined;selectedSubcategory=null;draw()}));
  const nav=document.createElement("nav");nav.className="o58Nav";nav.setAttribute("aria-label","Catálogo");
  const icon=(html)=>{const e=document.createElement("span");e.className="o58Circle";e.innerHTML=html;return e};
- const products=button("Mis productos","o58NavButton",()=>{draftPage=false;query=savedProductQuery;manageMode=false;selectedProductIds.clear();draw()});products.classList.toggle("selected",!draftPage);products.setAttribute("aria-current",draftPage?"false":"page");
+ const products=button("Mis productos","o58NavButton",()=>{if(draftPage){draftPage=false;query=savedProductQuery}manageMode=false;selectedProductIds.clear();draw()});products.classList.toggle("selected",!draftPage);products.setAttribute("aria-current",draftPage?"false":"page");
  products.prepend(icon('<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22"><path d="M20 13 11 22 2 13V3h10l8 8z" transform="translate(1 -1)"></path><circle cx="7" cy="7" r="1.4"></circle></svg>'));
  const draftsNav=button("Borradores","o58NavButton",()=>{if(!draftPage){savedProductQuery=query;query=""}draftPage=true;manageMode=false;selectedProductIds.clear();draw()});draftsNav.classList.toggle("selected",draftPage);draftsNav.setAttribute("aria-current",draftPage?"page":"false");
  draftsNav.prepend(icon('<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3H5v18h14v-8M15 4l5 5M11 13l-1 4 4-1 8-8-3-3z"/></svg>'));
@@ -57,7 +57,7 @@ function renderList(main){
  if(!draftPage){
   const filters=document.createElement("section");filters.className="o58SidebarFilters";
   const filterHead=document.createElement("div");filterHead.className="o58FilterHead";const label=document.createElement("strong");label.textContent="Filtros";filterHead.append(label);
-  const clear=button("Borrar","o58Clear",()=>{query="";status="all";sortOrder="newest";draw()});filterHead.append(clear);
+  const clear=button("Borrar","o58Clear",()=>{query="";savedProductQuery="";status="all";sortOrder="newest";draw()});filterHead.append(clear);
   const order=document.createElement("details");order.className="o58FilterGroup";const orderSummary=document.createElement("summary");orderSummary.textContent="Ordenar por";order.append(orderSummary);
   for(const [value,text] of [["newest","Más recientes primero"],["name","Nombre A–Z"]]){const choice=document.createElement("label");choice.className="o58FilterChoice";const radio=document.createElement("input");radio.type="radio";radio.name="o58Sort";radio.value=value;radio.checked=sortOrder===value;radio.onchange=()=>{sortOrder=value;renderRows(true)};choice.append(radio,document.createTextNode(text));order.append(choice)}
   const statusGroup=document.createElement("fieldset");statusGroup.className="o58StatusFilters";const statusLegend=document.createElement("legend");statusLegend.textContent="Disponibilidad";statusGroup.append(statusLegend);
