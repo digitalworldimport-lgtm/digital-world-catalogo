@@ -83,7 +83,7 @@ await page.addInitScript(()=>{
  HTMLCanvasElement.prototype.toBlob=function(callback,type,quality){return toBlob.call(this,blob=>{window.__o58ImageDebug.push({stage:"canvas-blob",type:blob?.type,size:blob?.size||0});callback(blob)},type,quality)};
 });
 await page.route("**/api/admin/**",async route=>{
- const q=route.request(),path=new URL(q.url()).pathname,m=q.method();if(m!=="GET"&&path!=="/api/admin/auth")writes.push(m+" "+path);
+ const q=route.request(),url=new URL(q.url()),path=url.pathname,m=q.method();if(m!=="GET"&&path!=="/api/admin/auth")writes.push(m+" "+path);
  if(path==="/api/admin/auth"&&m==="GET")return mode==="fault"?reply(route,503,{error:"Temporal"}):reply(route,200,{configured:true,authenticated:false,setup_available:false});
  if(path==="/api/admin/auth"&&m==="POST"){const b=q.postDataJSON();return b.username==="admin-lab"&&b.password==="CertificacionLaboratorio2026!"?reply(route,200,{ok:true,username:"admin-lab"}):reply(route,401,{error:"Usuario o contraseña incorrectos."})}
  if(path==="/api/admin/prices")return reply(route,200,{products:[price]});
@@ -92,6 +92,7 @@ await page.route("**/api/admin/**",async route=>{
  if(path==="/api/admin/products")return reply(route,200,{products:[product]});
  if(path==="/api/admin/categories")return reply(route,200,{categories:[root,sub]});
  if(path==="/api/admin/history")return reply(route,200,{entries:[]});
+ if(path==="/api/admin/o58-load"&&url.searchParams.has("mediaAudit"))return reply(route,200,{mode:"dry-run",mediaCount:0,referencedCount:0,orphanCount:0,orphanCandidates:[],deleted:false});
  if(path==="/api/admin/o58-load")return reply(route,200,{deliveryGlobal:true,categories:[root,sub],products:[],drafts:[draft]});
  if(path==="/api/admin/auth/password")return reply(route,401,{error:"Código sintético rechazado"});
  if(m==="OPTIONS")return route.fulfill({status:204});
@@ -165,12 +166,17 @@ await page.locator("#o58Workspace").getByRole("button",{name:"Continuar",exact:t
 await check("48 Flujo continúa al formulario del panel 2",()=>new URL(page.url()).pathname==="/admin/carga/");
 await check("49 Formulario conserva categoría y subcategoría",async()=>await page.locator("#category").inputValue()===root.category_id&&await page.locator("#subcategory").inputValue()===sub.category_id);
 await page.locator("#title").fill("Borrador local recuperable");await page.locator("#description").fill("Texto de prueba aislado.");
-await page.locator("#upload").setInputFiles("assets/Carpa_Infantil_Rosada_Para_Ninas_1080x1440.webp");
+await page.locator("#upload").setInputFiles(["assets/Carpa_Infantil_Rosada_Para_Ninas_1080x1440.webp","assets/Coche_Para_Muneca_Diseno_UGC.webp"]);
 await page.waitForFunction(()=>/^Fotos (verificadas|conservadas\.)/.test(document.querySelector("#message")?.textContent||""),{timeout:20000});
 const uploadMessage=await page.locator("#message").innerText(),imageDebug=await page.evaluate(()=>window.__o58ImageDebug||[]);
 console.log("O58_UPLOAD_DIAGNOSTIC "+JSON.stringify({uploadMessage,imageDebug}));
 await check("44 La carga convierte y conserva la fotografía real",()=>{assert(uploadMessage.startsWith("Fotos verificadas."),uploadMessage+" "+JSON.stringify(imageDebug));return true});
 if(uploadMessage.startsWith("Fotos verificadas."))await page.locator("#viewer img").waitFor({state:"visible",timeout:10000});
+const imageOrder=()=>page.locator("#photos img").evaluateAll(async images=>Promise.all(images.map(async image=>{await image.decode();const canvas=document.createElement("canvas");canvas.width=32;canvas.height=32;canvas.getContext("2d").drawImage(image,0,0,32,32);const digest=await crypto.subtle.digest("SHA-256",canvas.getContext("2d").getImageData(0,0,32,32).data);return Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join("")})));
+const beforeOrder=await imageOrder();
+await check("46 El arrastre por puntero reordena las miniaturas",async()=>{assert(beforeOrder.length===2,"fotos antes "+beforeOrder.length);assert.notEqual(beforeOrder[0],beforeOrder[1],"las imágenes deben ser distintas");const source=await page.locator("#photos li").nth(1).locator("img").evaluate(el=>{const r=el.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}});const target=await page.locator("#photos li").nth(0).locator("img").evaluate(el=>{const r=el.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}});await page.mouse.move(source.x,source.y);await page.mouse.down();await page.mouse.move(target.x,target.y,{steps:10});await page.mouse.up();const after=await imageOrder();assert.deepEqual(after,[beforeOrder[1],beforeOrder[0]],"orden tras arrastre "+JSON.stringify(after));return true});
+await page.locator("#cleanupMedia").click();
+await check("47 La auditoría de huérfanos no borra cuando no hay candidatos",()=>page.locator("#mediaCleanupStatus").innerText().then(x=>x==="No se encontraron medios huérfanos."));
 await check("45 La foto real del catálogo conserva proporción 3:4 en el visor",async()=>{
  const v=await page.locator("#viewer").evaluate(el=>{const r=el.getBoundingClientRect();const i=el.querySelector("img");return {ratio:r.width/r.height,naturalRatio:i.naturalWidth/i.naturalHeight,naturalWidth:i.naturalWidth,naturalHeight:i.naturalHeight}});
  assert(Math.abs(v.ratio-.75)<.01,"visor "+v.ratio);assert(Math.abs(v.naturalRatio-.75)<.01,"foto "+v.naturalWidth+"×"+v.naturalHeight);return true
