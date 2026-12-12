@@ -46,7 +46,7 @@
     {
       "path": "admin/index.html",
       "bytes": 12747,
-      "sha256": "0ca38a5dffe552af19491900fcf58fdde8271acfd024b8624ae387513037d74a"
+      "sha256": "2407d731aaeb87d55c450b726e60d6270a4894bcf3d7c66b9f51de384e9408f9"
     },
     {
       "path": "admin/network.js",
@@ -2476,7 +2476,7 @@
     {
       "path": "tools/admin-m1-b07-e2e.mjs",
       "bytes": 26101,
-      "sha256": "1802d56b3202d4c2235c16600ff76d4f54913c23f0cc789333ccda129a7fa912"
+      "sha256": "42daa28f873205b5409f21ab40ab3bfe5b4cdb29bf7e34d708aa95522cfb257b"
     },
     {
       "path": "tools/admin-o58-e2e.mjs",
