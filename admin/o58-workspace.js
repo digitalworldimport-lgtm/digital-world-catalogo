@@ -1,7 +1,7 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id),root=document.createElement("div");root.id="o58Workspace";root.hidden=true;document.body.append(root);
 const returnBtn=document.createElement("button");returnBtn.id="o58Return";returnBtn.textContent="Volver a Lista O58";returnBtn.hidden=true;document.body.append(returnBtn);
-let all=[],categories=[],prices=new Map(),drafts=[],view="list",status="all",query="",selectedCategory=undefined,selectedSubcategory=null,categoryPage=false,loading=false,suspended=false,deliveryGlobal=true,visibleRows=0,filteredRows=[],manageMode=false,modal=null,sortOrder="newest",draftPage=false,savedProductQuery="",selectedProductIds=new Set();
+let all=[],categories=[],prices=new Map(),drafts=[],view="list",status="all",query="",selectedCategory=undefined,selectedSubcategory=null,categoryPage=false,loading=false,suspended=false,deliveryGlobal=true,visibleRows=0,filteredRows=[],manageMode=false,sortOrder="newest",draftPage=false,savedProductQuery="",selectedProductIds=new Set();
 const pageSize=40;
 let themePreference=(()=>{try{const value=localStorage.getItem("dw-admin-theme");return ["dark","light","system"].includes(value)?value:"dark"}catch{return "dark"}})();
 const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
@@ -12,8 +12,8 @@ applyWorkspaceTheme();
 $("adminTheme")?.addEventListener("change",()=>{themePreference=$("adminTheme").value;try{localStorage.setItem("dw-admin-theme",themePreference)}catch{}applyWorkspaceTheme()});
 const iconsByCategory=[[/muñec/i,"🧸"],[/juguet/i,"🪀"],[/sonido|audio|carro/i,"🔊"],[/amplificador/i,"🎚️"],[/c[aá]mara|seguridad/i,"📷"],[/electr[oó]nic/i,"📱"]];
 returnBtn.onclick=()=>{suspended=false;returnBtn.hidden=true;root.hidden=false;void load()};
-document.addEventListener("click",event=>document.querySelectorAll("#o58Workspace .o58Menu[open]").forEach(menu=>{if(!menu.contains(event.target))menu.open=false}));
-document.addEventListener("keydown",event=>{if(event.key==="Escape")document.querySelectorAll("#o58Workspace .o58Menu[open]").forEach(menu=>menu.open=false)});
+document.addEventListener("click",event=>document.querySelectorAll("#o58Workspace details[open]").forEach(disclosure=>{if(!disclosure.contains(event.target))disclosure.open=false}));
+document.addEventListener("keydown",event=>{if(event.key==="Escape")document.querySelectorAll("#o58Workspace details[open]").forEach(disclosure=>disclosure.open=false)});
 async function api(path,method="GET",body){const{r,d}=await DWAdminNetwork.json(path,{method,credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Error(d.error||"No se pudo completar la operación.");return d}
 function saveState(){try{sessionStorage.setItem("o58-list-state",JSON.stringify({status,query,view,draftPage,savedProductQuery,scroll:document.querySelector(".o58Main")?.scrollTop||0,sortOrder}))}catch{}}
 function restoreState(){try{const s=JSON.parse(sessionStorage.getItem("o58-list-state")||"{}");status=["all","available","sold"].includes(s.status)?s.status:"all";draftPage=s.draftPage===true;savedProductQuery=typeof s.savedProductQuery==="string"?s.savedProductQuery:"";query=typeof s.query==="string"?s.query:"";view=s.view==="grid"?"grid":"list";sortOrder=s.sortOrder==="name"?"name":"newest"}catch{}}
@@ -24,7 +24,8 @@ function shell(){
  root.replaceChildren();root.classList.toggle("grid",view==="grid"&&!draftPage);root.classList.toggle("drafts",draftPage);root.classList.toggle("managing",manageMode);
  const header=document.createElement("header");header.className="o58Header";
  const logo=document.createElement("img");logo.src="/admin/carga/v13-logo.png";logo.alt="Digital World Import";
- const label=document.createElement("span");label.textContent="Administración";header.append(logo,label);
+ const catalogAccess=document.createElement("a");catalogAccess.className="o58CatalogAccess";catalogAccess.href="/";catalogAccess.title="Ver catálogo";catalogAccess.setAttribute("aria-label","Ver catálogo");catalogAccess.innerHTML='<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>';
+ const label=document.createElement("span");label.className="o58HeaderTitle";label.textContent="DIGITAL WORLD IMPORT";header.append(logo,catalogAccess,label);
  const side=document.createElement("aside");side.className="o58Side";
  const h=document.createElement("h1");h.className="o58Title";h.textContent="DIGITAL WORLD IMPORT";side.append(h,button("+ Crear publicación","o58Create",()=>{categoryPage=true;draftPage=false;selectedCategory=undefined;selectedSubcategory=null;draw()}));
  const nav=document.createElement("nav");nav.className="o58Nav";nav.setAttribute("aria-label","Catálogo");
@@ -34,13 +35,13 @@ function shell(){
  const draftsNav=button("Borradores","o58NavButton",()=>{if(!draftPage){savedProductQuery=query;query=""}draftPage=true;manageMode=false;selectedProductIds.clear();draw()});draftsNav.classList.toggle("selected",draftPage);draftsNav.setAttribute("aria-current",draftPage?"page":"false");
  draftsNav.prepend(icon('<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3H5v18h14v-8M15 4l5 5M11 13l-1 4 4-1 8-8-3-3z"/></svg>'));
  const settings=document.createElement("details");settings.className="o58Config";
- const configSummary=document.createElement("summary");configSummary.className="o58NavButton";configSummary.append(icon('<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"></path></svg>'),document.createTextNode("Configuración general"));settings.append(configSummary);
+ const configSummary=document.createElement("summary");configSummary.className="o58NavButton";configSummary.append(icon('<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"></path><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z" transform="translate(1 1) scale(.92)"></path></svg>'),document.createTextNode("Configuración general"));settings.append(configSummary);
  const labelToggle=document.createElement("label"),toggle=document.createElement("input"),caption=document.createElement("span");labelToggle.className="o58GlobalDelivery";toggle.type="checkbox";toggle.checked=deliveryGlobal;toggle.onchange=async()=>{toggle.disabled=true;try{const d=await api("/api/admin/o58-load","PUT",{deliveryGlobal:toggle.checked});deliveryGlobal=d.deliveryGlobal}catch(e){toggle.checked=deliveryGlobal;alert(e.message)}finally{toggle.disabled=false}};caption.textContent="Delivery general";labelToggle.append(toggle,caption);settings.append(labelToggle);
  const themeLabel=document.createElement("label"),themeCaption=document.createElement("span"),themeSelect=document.createElement("select");themeLabel.className="o58ThemeSetting";themeCaption.textContent="Tema";themeSelect.id="o58Theme";themeSelect.setAttribute("aria-label","Tema");for(const [value,text] of [["dark","Oscuro"],["light","Claro"],["system","Sistema"]]){const option=document.createElement("option");option.value=value;option.textContent=text;themeSelect.append(option)}themeSelect.value=themePreference;themeSelect.onchange=()=>{themePreference=themeSelect.value;try{localStorage.setItem("dw-admin-theme",themePreference)}catch{}applyWorkspaceTheme()};themeLabel.append(themeCaption,themeSelect);settings.append(themeLabel);
  const legacyTools=document.createElement("div");legacyTools.className="o58LegacyTools";for(const [tab,labelText] of [["prices","Precios y disponibilidad"],["stats","Estadísticas"],["history","Historial"],["security","Seguridad"]]){const link=button(labelText,"o58LegacyLink",()=>{suspended=true;root.hidden=true;returnBtn.hidden=false;document.querySelector('[data-admin-tab="'+tab+'"]')?.click()});legacyTools.append(link)}settings.append(legacyTools);
  const logout=button("Cerrar sesión","o58NavButton",()=>document.querySelector("#logout")?.click());logout.prepend(icon('<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22"><path d="M10 4H4v16h6m4-13 5 5-5 5m-5-5h10"></path></svg>'));
  nav.append(products,draftsNav,settings,logout);side.append(nav);
- const manage=button("Administrar publicaciones","o58Manage",()=>{manageMode=!manageMode;if(!manageMode)selectedProductIds.clear();draw()});manage.setAttribute("aria-pressed",String(manageMode));manage.hidden=draftPage;header.append(manage);
+ const manage=button("Administrar publicaciones","o58Manage",()=>{manageMode=!manageMode;if(!manageMode)selectedProductIds.clear();draw()});manage.setAttribute("aria-pressed",String(manageMode));manage.hidden=draftPage;side.append(manage);
  const foot=document.createElement("p");foot.className="o58Notice";foot.textContent="Catálogo · Laboratorio aislado";side.append(foot);
  const main=document.createElement("main");main.className="o58Main";root.append(header,side,main);return main
 }
@@ -87,18 +88,6 @@ function renderList(main){
  main.onscroll=()=>{if(!draftPage&&main.scrollTop+main.clientHeight>=main.scrollHeight-500&&visibleRows<filteredRows.length)appendNext()};
  renderRows(true)
 }
-function closeManageModal(){if(modal){modal.remove();modal=null}}
-function openManageModal(p,trigger){
- closeManageModal();
- const overlay=document.createElement("div");overlay.className="o58Modal";overlay.addEventListener("click",event=>{if(event.target===overlay)closeManageModal()});
- const dialog=document.createElement("section");dialog.className="o58ModalCard";dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");dialog.setAttribute("aria-labelledby","o58ModalTitle");dialog.tabIndex=-1;
- const head=document.createElement("header");head.className="o58ModalHead";const title=document.createElement("h2");title.id="o58ModalTitle";title.textContent="Tu publicación";const close=button("×","o58ModalClose",()=>{closeManageModal();trigger?.focus()});close.setAttribute("aria-label","Cerrar");head.append(title,close);
- const body=document.createElement("div");body.className="o58ModalProduct";const image=document.createElement("img");image.alt=p.name||"Producto";const photo=p.image_path||p.image;if(photo)image.src="/"+String(photo).replace(/^\/+/, "");const details=document.createElement("div");details.className="o58ModalDetails";const name=document.createElement("strong");name.textContent=p.name||p.product_id;const code=document.createElement("small");code.textContent=p.product_id||"";const price=priceText(p),priceLine=document.createElement("p");priceLine.className="o58Price";priceLine.textContent=price.promo?price.regular+"  "+price.promo:price.regular;const state=document.createElement("small");state.textContent=p.active===1?"Disponible":p.active===0?"Agotado":"Estado no registrado";details.append(name,code,priceLine,state);body.append(image,details);
- const toggle=button(p.active===1?"✓   Marcar como agotado":"✓   Marcar como disponible","o58ModalStatus",()=>updateAvailability(p,p.active===1?0:1,toggle,true));
- const actions=document.createElement("div");actions.className="o58ModalActions";const share=button("↗   Compartir","",async()=>{const url=location.origin+"/?variant="+encodeURIComponent(p.product_id)+"#ficha-"+encodeURIComponent(p.product_id);try{await navigator.clipboard.writeText(url);setMessage("Enlace copiado: "+p.name);closeManageModal()}catch{prompt("Copia el enlace individual",url)}});const edit=button("Editar producto","",()=>{saveState();location.href="/admin/carga/?id="+encodeURIComponent(p.draftId||p.product_id)+"&return=1"});const remove=button("Eliminar publicación","",()=>{closeManageModal();confirmProducts([p],trigger)});actions.append(share,edit,remove);
- dialog.append(head,body,toggle,actions);overlay.append(dialog);document.body.append(overlay);modal=overlay;close.focus();
- overlay.onkeydown=event=>{if(event.key==="Escape"){event.preventDefault();closeManageModal();trigger?.focus()}}
-}
 function addCard(p){
  const card=document.createElement("article");card.className="o58Item";const row=document.createElement("div");row.className="o58Row";
  const pick=document.createElement("input");pick.type="checkbox";pick.className="o58Pick";pick.checked=selectedProductIds.has(p.product_id);pick.setAttribute("aria-label","Seleccionar "+(p.name||p.product_id));pick.onclick=e=>e.stopPropagation();pick.onchange=()=>{if(pick.checked)selectedProductIds.add(p.product_id);else selectedProductIds.delete(p.product_id);updateBulkCount()};
@@ -112,18 +101,18 @@ function addCard(p){
  const toggle=button(p.active===1?"✓   Marcar como agotado":"✓   Marcar como disponible",p.active===1?"":"o58Available",event=>{event.stopPropagation();return updateAvailability(p,p.active===1?0:1,toggle,false)});
  const share=button("↗   Compartir","",async event=>{event.stopPropagation();const url=location.origin+"/?variant="+encodeURIComponent(p.product_id)+"#ficha-"+encodeURIComponent(p.product_id);try{await navigator.clipboard.writeText(url);setMessage("Enlace copiado: "+p.name)}catch{prompt("Copia el enlace individual",url)}});
  const menu=document.createElement("details");menu.className="o58Menu";const summary=document.createElement("summary");summary.textContent="•••";summary.setAttribute("aria-label","Más opciones");const menuList=document.createElement("div");menuList.className="o58MenuList";
- const edit=button("Editar producto","",event=>{event.stopPropagation();saveState();location.href="/admin/carga/?id="+encodeURIComponent(p.product_id)+"&return=1"});
- const details=button("Administrar publicación","",event=>{event.stopPropagation();menu.open=false;openManageModal(p,card)});
- const remove=button("Eliminar publicación","",event=>{event.stopPropagation();menu.open=false;confirmProducts([p],card)});
- menuList.append(edit,details,remove);menu.append(summary,menuList);menu.addEventListener("click",event=>event.stopPropagation());menu.addEventListener("toggle",()=>{if(menu.open)document.querySelectorAll("#o58Workspace .o58Menu[open]").forEach(other=>{if(other!==menu)other.open=false})});actions.append(toggle,share,menu);info.append(actions);
- if(view==="grid"){img.tabIndex=0;img.setAttribute("role","button");img.setAttribute("aria-label","Administrar "+(p.name||p.product_id));img.onclick=()=>manageMode?pick.click():openManageModal(p,img);img.onkeydown=event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();img.click()}};name.tabIndex=0;name.onclick=()=>manageMode?pick.click():openManageModal(p,name)}
+ const edit=button("Editar","o58Edit",event=>{event.stopPropagation();saveState();location.href="/admin/carga/?id="+encodeURIComponent(p.product_id)+"&return=1"});
+ const remove=button("Eliminar","",event=>{event.stopPropagation();menu.open=false;confirmProducts([p],card)});
+ const shareAction=share;shareAction.classList.add("o58Share");
+ menuList.append(remove);menu.append(summary,menuList);menu.addEventListener("click",event=>event.stopPropagation());menu.addEventListener("toggle",()=>{if(menu.open)document.querySelectorAll("#o58Workspace .o58Menu[open]").forEach(other=>{if(other!==menu)other.open=false})});actions.append(toggle,edit,shareAction,menu);info.append(actions);
+ if(view==="grid"&&manageMode){img.onclick=()=>pick.click();name.onclick=()=>pick.click()}
  card.onclick=event=>{if(!manageMode||event.target===pick||event.target===img||event.target===name||event.target.closest("button,summary"))return;pick.click()};
  if(manageMode){card.classList.add("o58ItemManage")}
  root.querySelector("#o58Rows").append(card)
 }
-async function updateAvailability(product,nextActive,trigger,closeModal){
+async function updateAvailability(product,nextActive,trigger){
  trigger.disabled=true;
- try{const current=prices.get(product.product_id)||{};await api("/api/admin/prices","PUT",{product_id:product.product_id,...current,active:nextActive,actor:"Administrador"});prices.set(product.product_id,{...current,active:nextActive});all=all.map(item=>item.product_id===product.product_id?{...item,active:nextActive}:item);if(closeModal)closeManageModal();renderRows(true)}catch(e){alert(e.message);trigger.disabled=false}
+ try{const current=prices.get(product.product_id)||{};await api("/api/admin/prices","PUT",{product_id:product.product_id,...current,active:nextActive,actor:"Administrador"});prices.set(product.product_id,{...current,active:nextActive});all=all.map(item=>item.product_id===product.product_id?{...item,active:nextActive}:item);renderRows(true)}catch(e){alert(e.message);trigger.disabled=false}
 }
 function updateBulkCount(){const count=root.querySelector(".o58BulkCount"),del=root.querySelector(".o58BulkDelete");if(count)count.textContent=selectedProductIds.size+" "+(selectedProductIds.size===1?"publicación seleccionada":"publicaciones seleccionadas");if(del){del.disabled=!selectedProductIds.size;del.textContent="♧ Eliminar publicaciones ("+selectedProductIds.size+")"}}
 function showConfirmation(title,actionLabel,action){
