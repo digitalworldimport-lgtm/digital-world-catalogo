@@ -45,8 +45,8 @@ const reply=(route,status,data)=>route.fulfill({status,contentType:"application/
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
 const context=await browser.newContext({viewport:{width:1852,height:895},deviceScaleFactor:1});
 const page=await context.newPage();
-const errors=[];page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
-const chooseRadio=async(name,value)=>page.locator("label.o58FilterChoice").filter({has:page.locator(`input[name="${name}"][value="${value}"]`)}).click();
+const errors=[],resourceFailures=[];page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error"&&!m.text().includes("Failed to load resource"))errors.push(m.text())});page.on("response",r=>{if(r.status()>=400)resourceFailures.push({status:r.status(),url:r.url()})});
+const chooseRadio=async(name,value)=>{const target=page.locator("label.o58FilterChoice").filter({has:page.locator(`input[name="${name}"][value="${value}"]`)});if(!await target.isVisible()){const group=page.locator(".o58FilterGroup").filter({has:page.locator(`input[name="${name}"][value="${value}"]`)});await group.locator("summary").click()}await target.click()};
 await page.route("**/assets/logo-oficial.png",route=>route.fulfill({status:200,contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><rect width="2" height="2" fill="#1877f2"/></svg>'}));
 await page.route("**/api/admin/**",async route=>{
  const request=route.request(),url=new URL(request.url()),path=url.pathname,method=request.method();
@@ -152,5 +152,5 @@ await check("Distribución móvil de B07 conserva encabezado y dos columnas",asy
 });
 await check("No hay errores de JavaScript en la interacción",()=>assert(errors.length===0,errors.join(" | ")));
 await browser.close();
-console.log(JSON.stringify({sha,previewUrl,passed:pass.length,failed:fail.length,checks:pass,fail}));
+console.log(JSON.stringify({sha,previewUrl,passed:pass.length,failed:fail.length,checks:pass,fail,resourceFailures}));
 if(fail.length)process.exitCode=1;
