@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111318">
 <title>Módulo de carga · Digital World Import</title>
-<link rel="stylesheet" href="style.css?v=o58-m3-v13-visual-3">
+<link rel="stylesheet" href="style.css?v=o58-m3-v13-visual-4">
 <script src="/admin/network.js?v=o58-network-1"></script>
 </head>
 <body>
@@ -29,9 +29,9 @@
       <button id="previewToggle" class="preview-toggle" type="button" aria-expanded="false" aria-controls="previewPanel">Ver vista previa</button>
       <form id="form">
         <fieldset class="photo-fieldset section">
-          <legend>Fotografías · <span id="photoCount">0/10</span> · Hasta 10 fotos.</legend>
-          <label class="upload-zone" for="upload"><span class="upload-icon" aria-hidden="true">＋</span><strong>Agregar foto</strong></label>
-          <input id="upload" class="file-input" type="file" accept="image/png,image/jpeg,image/webp">
+          <legend>Fotos · <span id="photoCount">0/10</span> · Puedes agregar un máximo de 10 fotos.</legend>
+          <label class="upload-zone" for="upload"><span class="upload-icon" aria-hidden="true">＋</span><strong>Agregar fotos</strong><span>o arrastra y suelta</span></label>
+          <input id="upload" class="file-input" type="file" accept="image/png,image/jpeg,image/webp" multiple>
           <ol id="photos" aria-label="Fotos del producto en orden"></ol>
           <p class="field-hint">PNG, JPG o WebP. La primera foto es la portada. Arrastra para ordenar.</p>
           <details class="media-tools">
@@ -105,6 +105,6 @@
   </section>
 </main>
 <dialog id="exitDialog" class="exit-dialog"><p>Hay cambios sin guardar.</p><div><button id="exitSave" type="button">Guardar borrador</button><button id="exitDiscard" type="button">Descartar cambios</button><button id="exitContinue" type="button">Seguir editando</button></div></dialog>
-<script type="module" src="app.js?v=o58-m3-v13-visual-3"></script>
+<script type="module" src="app.js?v=o58-m3-v13-visual-4"></script>
 </body>
 </html>
