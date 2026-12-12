@@ -2502,6 +2502,16 @@
       "path": "wrangler.toml.disabled",
       "bytes": 290,
       "sha256": "fc738639f386d6438ffed98beb2710561907c9d10416678bd6091758da5fde7f"
+    },
+    {
+      "path": "functions/api/admin/o58-atomicity-test.js",
+      "bytes": 2339,
+      "sha256": "9b7863315041e089ac7820dba60c92a09ab7d8821ed204cd96cee5bc24a5f282"
+    },
+    {
+      "path": "o58-atomicity-test.html",
+      "bytes": 1334,
+      "sha256": "0b6e9e3baeda0cffc486f1a78e70a603f352a9625911f58e381131ba947b9a02"
     }
   ]
 }
