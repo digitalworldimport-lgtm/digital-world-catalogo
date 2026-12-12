@@ -75,8 +75,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 71833,
-      "sha256": "a02b6516c0159424b5bd54f7abb79591f90cdef1d63fe744271da83307044639"
+      "bytes": 72088,
+      "sha256": "f754e20e00d4972a33d9809e4da5698a6f4c7f5c7b6a7a2829863e64b71108a3"
     },
     {
       "path": "assets/Carpa_Infantil_Rosada_Para_Ninas_1080x1440.png",
@@ -2035,8 +2035,8 @@
     },
     {
       "path": "catalog-view.js",
-      "bytes": 1281,
-      "sha256": "9e12a130c00136874bf377210be5aef8f5e4251df73e70936c8a7e44a72ee786"
+      "bytes": 1048,
+      "sha256": "fe02dc9327227eb39efc36c002d553bf997974cbd8125b2a9a4f26bb13fe8abf"
     },
     {
       "path": "docs/ORDEN44-ACTIVACION-Y-REVERSIÓN.md",
@@ -2196,7 +2196,7 @@
     {
       "path": "index.html",
       "bytes": 25772,
-      "sha256": "fc73259b1377f3de88330dd3ebd2045b3077aaf8594e0fd222e4df776a02c87a"
+      "sha256": "e4f598919032a245645bc955b6cab5b939fbd31eb89537dd38bf18f879f669a6"
     },
     {
       "path": "lib/o58-drive.js",
@@ -2306,7 +2306,7 @@
     {
       "path": "service-worker.js",
       "bytes": 2813,
-      "sha256": "32f0d1c6b7cb7353ef1ab0a7f0f0da8db6c596f4fc178f0273480875d2ac16ff"
+      "sha256": "f9c1cd74d751296bc5190c0655c00f43d6b8df825c74a799ec32e62b4ab90ba5"
     },
     {
       "path": "styles.css",
@@ -2475,8 +2475,8 @@
     },
     {
       "path": "tools/admin-m1-b07-e2e.mjs",
-      "bytes": 28212,
-      "sha256": "ae9ff0f36af31ac39a5c9b204ab0908a7b0981ede39d82f59c597e605c530545"
+      "bytes": 28203,
+      "sha256": "2e97d7216b17820e81573b31f2cdc44c3795ea27763d381d96091879815beb0e"
     },
     {
       "path": "tools/admin-o58-e2e.mjs",

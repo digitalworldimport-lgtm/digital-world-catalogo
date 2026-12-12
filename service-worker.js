@@ -1,13 +1,13 @@
 "use strict";
 // const CACHE="dw-catalog-shell-order44-admin-content-r1" is historical and intentionally retained, never deleted.
-const CACHE="dw-catalog-shell-o58-admin-return-r2";
+const CACHE="dw-catalog-shell-o58-admin-return-r3";
 const SHELL=["/","/index.html","/styles.css","/app.js","/products.js","/catalog-view.js","/pwa.js","/manifest.webmanifest","/favicon.svg"];
 // Hashes and byte lengths were generated from the release source and are also checked by verify:release.
 const PINNED={
- "/app.js":{bytes:71833,sha256:"a02b6516c0159424b5bd54f7abb79591f90cdef1d63fe744271da83307044639"},
+ "/app.js":{bytes:72088,sha256:"f754e20e00d4972a33d9809e4da5698a6f4c7f5c7b6a7a2829863e64b71108a3"},
  "/products.js":{bytes:25888,sha256:"2ca308d822747d65659878a41f4a8e18155c9c77c47213ba7b054a784461160f"},
  "/styles.css":{bytes:144840,sha256:"f4b2f831839dacb998357fdea27d9d7d44047db0d558edf2d2046857f719bc7d"},
- "/catalog-view.js":{bytes:1281,sha256:"9e12a130c00136874bf377210be5aef8f5e4251df73e70936c8a7e44a72ee786"},
+ "/catalog-view.js":{bytes:1048,sha256:"fe02dc9327227eb39efc36c002d553bf997974cbd8125b2a9a4f26bb13fe8abf"},
 };
 async function readVerified(path){
  const response=await fetch(path,{cache:"no-store",headers:{"Accept-Encoding":"identity"}});
