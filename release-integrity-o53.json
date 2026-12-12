@@ -1,6 +1,6 @@
 {
   "format": "dw-release-integrity-v1",
-  "order": 54,
+  "order": 55,
   "algorithm": "SHA-256",
   "files": [
     {
@@ -46,7 +46,7 @@
     {
       "path": "admin/index.html",
       "bytes": 12747,
-      "sha256": "7ee4ab17fae53a8163654368462e171604b4c6e4b0857d881de4eda631c09839"
+      "sha256": "d8956680acb13f00d067cb5ba827eaf763cd05b8db5022c12b584ba8254838e2"
     },
     {
       "path": "admin/network.js",
@@ -55,13 +55,13 @@
     },
     {
       "path": "admin/o58-workspace.css",
-      "bytes": 37432,
-      "sha256": "4431b5f3609ce13fbe8012d9fc074da1e7d04d2577ccac1544e2486cacb84162"
+      "bytes": 37468,
+      "sha256": "a24aa544af3a018a1205b15b77e1cc5b64b5c0e66a6d3008368f61ad51e05aeb"
     },
     {
       "path": "admin/o58-workspace.js",
-      "bytes": 31864,
-      "sha256": "659b7dd329766d1aeea2b073e98c32c0d61b8903d989e79477a47f8418e25587"
+      "bytes": 31876,
+      "sha256": "1e4b892b819314789131d75cc010f2ffdeeeed1ebd920da2fb0c3470f85051e6"
     },
     {
       "path": "admin/panel.css",
@@ -2195,8 +2195,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 25430,
-      "sha256": "7c3b5b676de2a06a97e53b5d77ce1ce27cb1f58960a12a3dfea8da166fae1cbd"
+      "bytes": 25919,
+      "sha256": "ed311a552b05def227c1303c5e88774caca22b344049f429a1f3a7987ea9f859"
     },
     {
       "path": "lib/o58-drive.js",
@@ -2475,8 +2475,8 @@
     },
     {
       "path": "tools/admin-m1-b07-e2e.mjs",
-      "bytes": 26978,
-      "sha256": "8bbdaa4e82431e6fd81e688eae5fd380f95106f21e949216506d7eeac4fd36f2"
+      "bytes": 28114,
+      "sha256": "1d0e12b806ecff1a72fda0e553174fad5d8755ddc3d935c59a62f62882fb8381"
     },
     {
       "path": "tools/admin-o58-e2e.mjs",
