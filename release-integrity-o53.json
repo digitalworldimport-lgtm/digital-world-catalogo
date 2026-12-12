@@ -2440,8 +2440,8 @@
     },
     {
       "path": "test/order58-photo-drop.test.mjs",
-      "bytes": 1859,
-      "sha256": "fe1e667742ac457a92430e525d2f2c4d320727d42eed101c6a195cf8407b8105"
+      "bytes": 1940,
+      "sha256": "9d9c17638569b7fffb409b536c98445722e5b2cd25348d4b050ec5ad5a99a2ee"
     },
     {
       "path": "test/order58-remember-session-ui.test.mjs",
@@ -2450,8 +2450,8 @@
     },
     {
       "path": "test/order58-three-panels.test.mjs",
-      "bytes": 8243,
-      "sha256": "190e6555404738e5e2df61d20ebf747986b353244e2ac3058f8f61c0e580bd12"
+      "bytes": 8265,
+      "sha256": "2543c6b273a0b526e4265723e1ad527e3bce2affbd46e99aed66f52eb2941a2e"
     },
     {
       "path": "test/order9-mobile.test.mjs",
