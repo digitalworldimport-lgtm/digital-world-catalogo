@@ -26,12 +26,12 @@
     {
       "path": "admin/carga/index.html",
       "bytes": 9537,
-      "sha256": "65449e0431fd0f54c5fda8d628b87dd3efb4934b1640d262094a24dfd455e9e7"
+      "sha256": "3521b5f5f607482b077d1adb2fae0ea3ad628f00ff7e22d7dc039194d04c7e2b"
     },
     {
       "path": "admin/carga/style.css",
-      "bytes": 38320,
-      "sha256": "d6383b802308ce7310ec0bcd11786103fa7227615d548514f8954a8ec253db9c"
+      "bytes": 38382,
+      "sha256": "5b11d96aa720ad5539ae078f7b7f21065f331d77e91bd16b2041b9d94a050c19"
     },
     {
       "path": "admin/carga/v13-logo.png",
