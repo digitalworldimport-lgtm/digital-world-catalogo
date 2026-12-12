@@ -59,7 +59,7 @@ const cases=[
  ["El contador del título informa el límite",editorHtml,/id="titleCount"/],
  ["La carga múltiple admite hasta diez fotos",editorHtml,/type="file"[^>]*multiple/],
  ["Retirar una foto utiliza X y elimina solo de la edición",editorJs,/button\('×'[\s\S]*photos\.splice\(i,1\)/],
- ["Las miniaturas se pueden reordenar por arrastre",editorJs,/li\.ondragstart[\s\S]*li\.ondrop/],
+ ["Las miniaturas se pueden reordenar por arrastre",editorJs,/addEventListener\('pointerdown'[\s\S]*elementFromPoint/],
  ["La primera foto se etiqueta automáticamente como portada",editorJs,/i===0\?'Portada'/],
  ["El formulario ofrece los cuatro modos de Delivery aprobados",editorHtml,/value="none"[\s\S]*value="ask"[\s\S]*value="available"[\s\S]*value="custom"/],
  ["La configuración general de Delivery permanece fuera del editor de producto",workspace,/Delivery general/],
