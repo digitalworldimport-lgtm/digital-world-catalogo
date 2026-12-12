@@ -20,8 +20,8 @@
     },
     {
       "path": ".github/workflows/o58-m2-b04-cert.yml",
-      "bytes": 1952,
-      "sha256": "318b5e6a5e06ad8281d98e8d480685aebe112b1c2eda19a2aa761bd691350f98"
+      "bytes": 2005,
+      "sha256": "10a48e3e274511b9840e2c3f7622bc4286f403d6d74156e1e97112ddf8876c27"
     },
     {
       "path": "admin/auth-return.js",
@@ -50,8 +50,8 @@
     },
     {
       "path": "admin/index.html",
-      "bytes": 12829,
-      "sha256": "e164216dafc8cf4c3e737324a0718d99400a9445a837a7270c668f4416432599"
+      "bytes": 12838,
+      "sha256": "8315cd69321dc8bcfbfd90b5f26b57322b7bfc431fe1f8674857e010cd8f82ab"
     },
     {
       "path": "admin/m2/app.js",
@@ -80,8 +80,8 @@
     },
     {
       "path": "admin/panel.css",
-      "bytes": 30373,
-      "sha256": "240bcfab4135bcb3a69c70bd59c084ef39913226b3b2bfd14bbb0e20c33a8fdb"
+      "bytes": 33690,
+      "sha256": "4c2c69212c6463db074caec9eb994d4c727d35c976844b3ef3973eb1745be813"
     },
     {
       "path": "admin/panel.js",
@@ -2520,8 +2520,8 @@
     },
     {
       "path": "tools/o58-m2-b04-e2e.mjs",
-      "bytes": 10495,
-      "sha256": "c045dd3b59aa5e7132db3585f694b355673687bbbd3f2044c295cea026f326bc"
+      "bytes": 11751,
+      "sha256": "c6980670a55d7c50a6f69e834a0c1b40d9e8d5cc93f9995f8d8b42f98dfa14e8"
     },
     {
       "path": "tools/subir_imagenes.py",
