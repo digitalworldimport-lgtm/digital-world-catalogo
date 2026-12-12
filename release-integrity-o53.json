@@ -20,18 +20,18 @@
     },
     {
       "path": "admin/carga/app.js",
-      "bytes": 24301,
-      "sha256": "8fe4ef8e56069b3a27ec66ace2df82af71224ce42ea1fd0bf53662c304474639"
+      "bytes": 26405,
+      "sha256": "266a589f2970a274201eb115bd93c4fce1bc5aa3532fef750925ded9e4b48276"
     },
     {
       "path": "admin/carga/index.html",
-      "bytes": 8499,
-      "sha256": "da1c19faea3b165ba061c7f6c2866efeb3354c9dc2825d3ae8d6a0cb77f6313c"
+      "bytes": 8699,
+      "sha256": "49603583a02e916d72d47dd23c7c6c1395761c799ac4572f69d552a7bb89079e"
     },
     {
       "path": "admin/carga/style.css",
-      "bytes": 26085,
-      "sha256": "2640a266830ac6676e4b08cf23c2e9e6e272a230dc5eb033a58091ea8a5e497f"
+      "bytes": 26279,
+      "sha256": "cbf38c8c3fded60c48252af904dc5a26b9d632587ea1c512114b50e0c6b80801"
     },
     {
       "path": "admin/carga/v13-logo.png",
@@ -2115,8 +2115,8 @@
     },
     {
       "path": "functions/api/admin/o58-load.js",
-      "bytes": 15354,
-      "sha256": "400bd90996dfc1293a9a3580ce14b34999f271b00ddd80e18faca8e6103033f4"
+      "bytes": 16569,
+      "sha256": "ffc1476ecf1e292eedebe7b39dda3799a1c5289a026d7cd144116da22527844a"
     },
     {
       "path": "functions/api/admin/prices.js",
@@ -2310,8 +2310,8 @@
     },
     {
       "path": "test/o58-m3-certification.test.mjs",
-      "bytes": 8551,
-      "sha256": "a968ff3b11542831edd36206ec047053c5281ad66800aa9044894f6bf1585d85"
+      "bytes": 9982,
+      "sha256": "cfc027ee341965097f792df131ab88d2445a56729ef962132b620be6684e4dab"
     },
     {
       "path": "test/order11-optimizations.test.mjs",
