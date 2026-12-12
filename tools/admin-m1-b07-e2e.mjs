@@ -147,8 +147,8 @@ await check("Confirmar elimina solo el borrador sintético",async()=>{
 await check("Distribución móvil de B07 conserva encabezado y dos columnas",async()=>{
  await page.getByRole("button",{name:"Mis productos"}).click();await page.getByRole("button",{name:"Cuadrícula"}).click();
  await page.setViewportSize({width:390,height:844});
- const g=await page.evaluate(()=>({header:document.querySelector(".o58Header").getBoundingClientRect().height,side:document.querySelector(".o58Side").getBoundingClientRect(),cols:getComputedStyle(document.querySelector("#o58Rows")).gridTemplateColumns.split(" ").length,root:document.querySelector("#o58Workspace").getBoundingClientRect()}));
- assert(g.header===65&&g.side.width>=389&&g.side.x===0&&g.cols===2,"geometría móvil "+JSON.stringify(g))
+ const g=await page.evaluate(()=>({header:document.querySelector(".o58Header").getBoundingClientRect().height,side:document.querySelector(".o58Side").getBoundingClientRect(),search:document.querySelector(".o58Search").getBoundingClientRect().width,cols:getComputedStyle(document.querySelector("#o58Rows")).gridTemplateColumns.split(" ").length,root:document.querySelector("#o58Workspace").getBoundingClientRect()}));
+ assert(g.header===65&&g.side.width>=389&&g.side.x===0&&g.cols===2&&g.search>200&&g.search<=341,"geometría móvil "+JSON.stringify(g))
 });
 await check("No hay errores de JavaScript en la interacción",()=>assert(errors.length===0,errors.join(" | ")));
 await browser.close();
