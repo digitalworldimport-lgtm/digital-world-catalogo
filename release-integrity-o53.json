@@ -2470,8 +2470,8 @@
     },
     {
       "path": "tools/admin-m1-b07-e2e.mjs",
-      "bytes": 18790,
-      "sha256": "512153ea07c889eaa4944fdab3f6837e410eb6b711af60670e36817b514394af"
+      "bytes": 18813,
+      "sha256": "32b3e5149ddf68b6204893f98f15b9a6813bfcc80005cdbecb6300ab96273f8c"
     },
     {
       "path": "tools/admin-o58-e2e.mjs",

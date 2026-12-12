@@ -139,7 +139,7 @@ await page.getByRole("button",{name:"Mis productos",exact:true}).click();
 await check("Los botones quedan anclados al pie de cada tarjeta",async()=>{
  const rows=await page.locator("#o58Rows .o58Item").evaluateAll(cards=>cards.map(card=>{const info=card.querySelector(".o58Info"),actions=card.querySelector(".o58Actions"),r=card.getBoundingClientRect(),a=actions?.getBoundingClientRect();return{inside:!!info&&info.contains(actions),bottom:r.bottom-a?.bottom,next:card.nextElementSibling?.getBoundingClientRect().top,actionsBottom:a?.bottom}}));
  assert(rows.length>=2,"faltan tarjetas de prueba");
- for(let i=0;i<rows.length;i++){const r=rows[i];assert(r.inside,"acciones separadas del contenido de su tarjeta");assert(r.bottom>=10&&r.bottom<=18,"separación inferior incorrecta: "+r.bottom);if(r.next!==undefined)assert(r.actionsBottom<=r.next,"acciones invaden la tarjeta siguiente")}
+ for(let i=0;i<rows.length;i++){const r=rows[i];assert(r.inside,"acciones separadas del contenido de su tarjeta");assert(r.bottom>=10&&r.bottom<=18,"separación inferior incorrecta; geometría="+JSON.stringify(rows));if(r.next!==undefined)assert(r.actionsBottom<=r.next,"acciones invaden la tarjeta siguiente")}
 });
 await page.getByRole("button",{name:"Borradores"}).click();
 await check("Borrar borrador pide confirmación y cancelar conserva",async()=>{
