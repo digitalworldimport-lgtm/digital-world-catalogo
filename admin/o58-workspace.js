@@ -12,7 +12,7 @@ function button(text,cls,fn){const b=document.createElement("button");b.type="bu
 function setMessage(text){const el=root.querySelector(".o58Count");if(el)el.textContent=text}
 async function load(){if(loading)return;loading=true;try{const [p,c,r,d]=await Promise.all([api("/api/admin/products"),api("/api/admin/categories"),api("/api/admin/prices"),api("/api/admin/o58-load")]);const priceRows=r.products||[];all=(p.products||[]).filter(x=>x.record_type==="product").map(x=>({...x,...(priceRows.find(y=>y.product_id===x.product_id)||{})}));categories=c.categories||[];prices=new Map(priceRows.map(x=>[x.product_id,x]));drafts=d.drafts||[];deliveryGlobal=d.deliveryGlobal;draw()}catch(e){root.replaceChildren();const main=document.createElement("main");main.className="o58Main";const empty=document.createElement("p");empty.className="o58Empty";empty.textContent="No se pudo cargar la administración: "+e.message;main.append(empty);root.append(main)}finally{loading=false}}
 function shell(){
- root.replaceChildren();root.classList.toggle("grid",view==="grid"&&!draftPage);root.classList.toggle("drafts",draftPage);
+ root.replaceChildren();root.classList.toggle("grid",view==="grid"&&!draftPage);root.classList.toggle("drafts",draftPage);root.classList.toggle("managing",manageMode);
  const header=document.createElement("header");header.className="o58Header";
  const logo=document.createElement("img");logo.src="/assets/logo-oficial.png";logo.alt="Digital World Import";
  const label=document.createElement("span");label.textContent="Administración";header.append(logo,label);
@@ -50,6 +50,7 @@ function renderList(main){
   for(const [value,text] of [["all","Todos"],["available","Disponibles"],["sold","Agotados"]]){const choice=document.createElement("label");choice.className="o58FilterChoice";const radio=document.createElement("input");radio.type="radio";radio.name="o58Status";radio.value=value;radio.checked=status===value;radio.onchange=()=>{status=value;renderRows(true)};choice.append(radio,document.createTextNode(text));statusGroup.append(choice)}
   filters.append(filterHead,order,statusGroup);side.append(filters)
  }
+ const foot=side.querySelector(".o58Notice");if(foot)side.append(foot);
  const top=document.createElement("div");top.className="o58Top";const heading=document.createElement("h2");heading.className="o58ToolbarTitle";heading.textContent=draftPage?"Borradores":"Mis productos";
  const search=document.createElement("label");search.className="o58Search";search.setAttribute("aria-label",draftPage?"Buscar borradores":"Buscar productos");
  const input=document.createElement("input");input.id="o58Search";input.type="search";input.placeholder=draftPage?"Buscar borradores":"Buscar productos";input.value=query;input.oninput=()=>{query=input.value;if(!draftPage)savedProductQuery=query;renderRows(true)};
