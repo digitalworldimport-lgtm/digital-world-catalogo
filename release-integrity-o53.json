@@ -40,8 +40,8 @@
     },
     {
       "path": "admin/index.html",
-      "bytes": 12733,
-      "sha256": "6571bdaf4d2bdff0bb2402e2509df6e935f1a6d61e81281aa95b11e05fa2c39c"
+      "bytes": null,
+      "sha256": "truncated"
     },
     {
       "path": "admin/network.js",
@@ -50,13 +50,13 @@
     },
     {
       "path": "admin/o58-workspace.css",
-      "bytes": 14146,
-      "sha256": "2e892e2c1b2b907184875e98c2ba771e7cc58b8b0b5067176cc6b3ee0b1a5d31"
+      "bytes": null,
+      "sha256": "truncated"
     },
     {
       "path": "admin/o58-workspace.js",
-      "bytes": 21442,
-      "sha256": "a962f11938eb0ba2006bee30006ac3ba3d0d3481a30b1657a7fad36d5a5c0d21"
+      "bytes": null,
+      "sha256": "truncated"
     },
     {
       "path": "admin/panel.css",
@@ -2084,6 +2084,11 @@
       "sha256": "7abcb2153d2a03048a389446a6ee88513461f07e37e5efb6c0a293e22501d9f9"
     },
     {
+      "path": "functions/api/admin/drafts/delete.js",
+      "bytes": null,
+      "sha256": "truncated"
+    },
+    {
       "path": "functions/api/admin/drive/callback.js",
       "bytes": 2768,
       "sha256": "06c2976a333378887a3a65b182a1f3bee5ea9e26f297b2d7eeb8c71d7e36b116"
@@ -2460,8 +2465,8 @@
     },
     {
       "path": "tools/admin-o58-e2e.mjs",
-      "bytes": 25376,
-      "sha256": "50777c2f88ab8c98e5180e50aefd358e2cdbca6276bfcf57de2b4cde8329b087"
+      "bytes": null,
+      "sha256": "truncated"
     },
     {
       "path": "tools/browser-certification.mjs",
