@@ -259,7 +259,7 @@ async function save(action){
   id=action==='draft'?draftId:result.product_id;
   await refresh();
   dirty=false;busy=false;clearTimeout(localSaveTimer);await localDraftDelete(localKeyBefore).catch(()=>{});
-  if(action==='publish'&&!wasEditing)open(null);else open(id);
+  if(action==='draft'||(action==='publish'&&!wasEditing))open(null);else open(id);
   message(result.duplicatePhotos?'Ficha guardada. Se omitieron fotos repetidas; la publicación no se bloqueó.':action==='draft'?'Borrador guardado.':wasEditing?'Ficha actualizada en laboratorio.':'Ficha publicada en laboratorio.');
   if(new URLSearchParams(location.search).has('return'))location.href='/admin/';
  }catch(e){message(e.message,true);}
