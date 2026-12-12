@@ -5,6 +5,8 @@ on:
     paths:
       - ".github/workflows/o58-m2-b04-cert.yml"
       - "admin/m2/**"
+      - "admin/index.html"
+      - "admin/panel.css"
       - "admin/o58-workspace.js"
       - "admin/carga/app.js"
       - "functions/api/admin/categories.js"
