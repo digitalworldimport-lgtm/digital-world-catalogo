@@ -41,7 +41,7 @@ const product2={...product,product_id:"DW-SON-002",name:"Amplificador de prueba 
 const price={product_id:product.product_id,regular_cents:12000,promo_cents:10000,promo_active:1,active:1};
 const price2={product_id:product2.product_id,regular_cents:9000,promo_cents:null,promo_active:0,active:0};
 const draft={draftId:"00000000-0000-4000-8000-000000000058",title:"Borrador sintético O58",code:"DW-SON-058",category:rootCategory.category_id,subcategory:subCategory.category_id,description:"Borrador",regular:11000,promo:null,available:true,deliveryMode:"ask",photos:[]};
-let drafts=[draft],availabilityWrites=0,availabilityFailure=false,draftDeletes=0,settingsWrites=0,mockAuthenticated=false;
+let drafts=[draft],availabilityWrites=0,availabilityFailure=false,draftDeletes=0,settingsWrites=0,mockAuthenticated=false;const availabilityPayloads=[];
 const reply=(route,status,data)=>route.fulfill({status,contentType:"application/json",body:JSON.stringify(data)});
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
 const context=await browser.newContext({viewport:{width:1852,height:895},deviceScaleFactor:1});
@@ -55,7 +55,7 @@ await page.route("**/api/admin/**",async route=>{
  if(path==="/api/admin/auth"&&method==="POST"){const body=request.postDataJSON();if(body.action==="logout"){mockAuthenticated=false;return reply(route,200,{ok:true})}mockAuthenticated=true;return reply(route,200,{ok:true,username:"admin-lab"})}
  if(path==="/api/admin/products")return reply(route,200,{products:[product,product2]});
  if(path==="/api/admin/prices"&&method==="PUT"){
-  const body=request.postDataJSON();if(availabilityFailure){availabilityFailure=false;return reply(route,503,{error:"Fallo simulado"})}if(body.product_id===product.product_id)Object.assign(price,body);if(body.product_id===product2.product_id)Object.assign(price2,body);availabilityWrites++;return reply(route,200,{ok:true})
+  const body=request.postDataJSON();if(availabilityFailure){availabilityFailure=false;return reply(route,503,{error:"Fallo simulado"})}availabilityPayloads.push(body);if(Object.keys(body).some(key=>!["product_id","active","actor","reason"].includes(key)))return reply(route,400,{error:"Modifica precios desde el grupo"});if(body.product_id===product.product_id)Object.assign(price,body);if(body.product_id===product2.product_id)Object.assign(price2,body);availabilityWrites++;return reply(route,200,{ok:true})
  }
  if(path==="/api/admin/prices")return reply(route,200,{products:[price,price2]});
  if(path==="/api/admin/categories")return reply(route,200,{categories:[rootCategory,subCategory]});
@@ -78,6 +78,14 @@ await check("B07 conserva dimensiones de escritorio 1852×895",async()=>{
  const g=await page.evaluate(()=>({w:innerWidth,h:innerHeight,header:document.querySelector(".o58Header").getBoundingClientRect().height,side:document.querySelector(".o58Side").getBoundingClientRect().width,main:document.querySelector(".o58Main").getBoundingClientRect().width,bar:document.querySelector(".o58Top").getBoundingClientRect().width,barHeight:document.querySelector(".o58Top").getBoundingClientRect().height,search:document.querySelector(".o58Search").getBoundingClientRect().width,list:document.querySelector("#o58Rows").getBoundingClientRect().width,photo:document.querySelector(".o58Photo").getBoundingClientRect().width,cols:getComputedStyle(document.querySelector("#o58Rows")).gridTemplateColumns,logo:document.querySelector(".o58Header img").getAttribute("src")}));
  assert(g.w===1852&&g.h===895&&g.header===65,"Resolución/encabezado "+JSON.stringify(g));
  assert(Math.abs(g.side-403.93)<1,"Ancho lateral "+g.side);assert(g.bar===898&&g.barHeight===67&&g.search===341&&g.list===898&&g.photo===148,"Dimensiones B07 "+JSON.stringify(g));assert(g.logo==="/admin/carga/v13-logo.png","logo horizontal aprobado no usado")
+});
+await check("Marcar agotado usa el contrato de disponibilidad y actualiza la tarjeta",async()=>{
+ const button=page.getByRole("button",{name:/Marcar como agotado/}).first();
+ await button.click();
+ await page.getByText("Agotado",{exact:true}).first().waitFor({state:"visible",timeout:5000});
+ assert.equal(availabilityWrites,1,"la API rechazó o no guardó el cambio");
+ assert.deepEqual(Object.keys(availabilityPayloads[0]).sort(),["active","actor","product_id"],"la solicitud incluyó campos comerciales ajenos al cambio");
+ assert.equal(availabilityPayloads[0].active,0,"no se envió disponibilidad agotada");
 });
 await check("Orden y controles laterales coinciden con B07",async()=>{
  const labels=await page.locator(".o58Nav > button,.o58Nav > details > summary").evaluateAll(xs=>xs.map(x=>x.innerText.trim()));
