@@ -1,0 +1,59 @@
+name: O58 M2 Boceto 04 Certification
+on:
+  push:
+    branches: [o58-m2-boceto04-20261212]
+    paths:
+      - ".github/workflows/o58-m2-b04-cert.yml"
+      - "admin/m2/**"
+      - "admin/o58-workspace.js"
+      - "admin/carga/app.js"
+      - "functions/api/admin/categories.js"
+      - "release-integrity-o53.json"
+      - "test/o58-m2-b04-persistence.test.mjs"
+      - "tools/o58-m2-b04-e2e.mjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+  checks: read
+  actions: read
+jobs:
+  m2-b04:
+    if: github.ref == 'refs/heads/o58-m2-boceto04-20261212'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout del SHA candidato
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Verificar navegador instalado
+        run: google-chrome --version
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Certificar DELETE protegido de categorías
+        run: node --test test/o58-m2-b04-persistence.test.mjs
+      - name: Verificar integridad y compilar
+        run: |
+          npm ci
+          npm run create:integrity
+          git diff --exit-code -- release-integrity-o53.json
+          npm run verify:release
+          npm run build
+      - name: Instalar Playwright Core sin descargar navegador
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.65.2
+      - name: Verificar preview del SHA y generar evidencias
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CHROME_BIN: /usr/bin/google-chrome
+          O58_EVIDENCE_DIR: o58-evidence
+        run: node tools/o58-m2-b04-e2e.mjs
+      - name: Guardar evidencias por 30 días
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: o58-m2-b04-evidencias-${{ github.sha }}
+          path: o58-evidence/
+          if-no-files-found: warn
+          retention-days: 30
