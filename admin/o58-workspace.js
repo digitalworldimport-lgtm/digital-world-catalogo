@@ -63,9 +63,10 @@ function renderList(main){
   const selectAll=button("Seleccionar todas","o58BulkControl",()=>{filteredRows.forEach(p=>selectedProductIds.add(p.product_id));draw()});
   const clearAll=button("Desmarcar todas","o58BulkControl",()=>{selectedProductIds.clear();draw()});
   const countSelected=document.createElement("span");countSelected.className="o58BulkCount";countSelected.setAttribute("aria-live","polite");
-  const actions=document.createElement("button");actions.className="o58BulkControl o58BulkActions";actions.type="button";actions.textContent="▾ Acciones";actions.disabled=true;
-  actions.onclick=()=>{if(!selectedProductIds.size)return;confirmProducts([...selectedProductIds].map(id=>all.find(p=>p.product_id===id)).filter(Boolean))};
-  bulk.append(selectAll,clearAll,countSelected,actions);main.append(bulk)
+  const actions=document.createElement("button");actions.className="o58BulkControl o58BulkActions";actions.type="button";actions.textContent="▾ Acciones";actions.setAttribute("aria-expanded","false");
+  const menu=document.createElement("div");menu.className="o58BulkMenu";menu.hidden=true;const del=button("♧ Eliminar publicaciones (0)","",()=>confirmProducts([...selectedProductIds].map(id=>all.find(p=>p.product_id===id)).filter(Boolean)));del.className="o58BulkDelete";menu.append(del);
+  actions.onclick=event=>{event.stopPropagation();menu.hidden=!menu.hidden;actions.setAttribute("aria-expanded",String(!menu.hidden))};menu.onclick=event=>event.stopPropagation();document.addEventListener("click",()=>{menu.hidden=true;actions.setAttribute("aria-expanded","false")});
+  bulk.append(selectAll,clearAll,countSelected,actions,menu);main.append(bulk)
  }
  const count=document.createElement("p");count.className="o58Count";count.hidden=draftPage;main.append(count);
  const list=document.createElement("section");list.id="o58Rows";list.className=draftPage?"o58DraftList":"o58List "+(view==="grid"?"grid":"");main.append(list);
@@ -107,7 +108,7 @@ function addCard(p){
  if(manageMode){card.classList.add("o58ItemManage")}
  root.querySelector("#o58Rows").append(card)
 }
-function updateBulkCount(){const count=root.querySelector(".o58BulkCount"),actions=root.querySelector(".o58BulkActions");if(count)count.textContent=selectedProductIds.size+" "+(selectedProductIds.size===1?"publicación seleccionada":"publicaciones seleccionadas");if(actions)actions.disabled=!selectedProductIds.size}
+function updateBulkCount(){const count=root.querySelector(".o58BulkCount"),del=root.querySelector(".o58BulkDelete");if(count)count.textContent=selectedProductIds.size+" "+(selectedProductIds.size===1?"publicación seleccionada":"publicaciones seleccionadas");if(del){del.disabled=!selectedProductIds.size;del.textContent="♧ Eliminar publicaciones ("+selectedProductIds.size+")"}}
 function showConfirmation(title,actionLabel,action){
  const dialog=document.createElement("dialog");dialog.className="o58Confirm";const heading=document.createElement("div");heading.className="o58ConfirmHead";const text=document.createElement("strong");text.textContent=title;const close=button("×","o58ConfirmClose",()=>dialog.close());close.setAttribute("aria-label","Cerrar");heading.append(text,close);
  const controls=document.createElement("div");controls.className="o58ConfirmActions";const cancel=button("Cancelar","",()=>dialog.close());const yes=button(actionLabel,"o58ConfirmYes",async()=>{yes.disabled=true;try{await action();dialog.close()}catch(error){alert(error.message||"No se pudo completar la operación.");yes.disabled=false}});controls.append(cancel,yes);dialog.append(heading,controls);dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close()});dialog.addEventListener("close",()=>dialog.remove());document.body.append(dialog);dialog.showModal()
