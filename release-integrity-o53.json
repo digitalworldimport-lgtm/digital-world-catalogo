@@ -2109,6 +2109,11 @@
       "sha256": "3ad87160fc1f835379a098a6d0de5ec296d04f70a715ccd0e2e20133e01287ab"
     },
     {
+      "path": "functions/api/admin/o58-atomicity-test.js",
+      "bytes": 2339,
+      "sha256": "9b7863315041e089ac7820dba60c92a09ab7d8821ed204cd96cee5bc24a5f282"
+    },
+    {
       "path": "functions/api/admin/o58-guard.js",
       "bytes": 1139,
       "sha256": "4abe3e8cac3ad1d2faabbd7c4f75bf6c67a8bc170d40d2dd6bbe9b5a4c7c3d4a"
@@ -2237,6 +2242,11 @@
       "path": "migrations/0009_o58_drive.sql",
       "bytes": 1286,
       "sha256": "016c981966313a29629f4595b468a89e250f0e6c2836512192cc67b18944aeb7"
+    },
+    {
+      "path": "o58-atomicity-test.html",
+      "bytes": 1334,
+      "sha256": "0b6e9e3baeda0cffc486f1a78e70a603f352a9625911f58e381131ba947b9a02"
     },
     {
       "path": "package-lock.json",
@@ -2502,16 +2512,6 @@
       "path": "wrangler.toml.disabled",
       "bytes": 290,
       "sha256": "fc738639f386d6438ffed98beb2710561907c9d10416678bd6091758da5fde7f"
-    },
-    {
-      "path": "functions/api/admin/o58-atomicity-test.js",
-      "bytes": 2339,
-      "sha256": "9b7863315041e089ac7820dba60c92a09ab7d8821ed204cd96cee5bc24a5f282"
-    },
-    {
-      "path": "o58-atomicity-test.html",
-      "bytes": 1334,
-      "sha256": "0b6e9e3baeda0cffc486f1a78e70a603f352a9625911f58e381131ba947b9a02"
     }
   ]
 }
