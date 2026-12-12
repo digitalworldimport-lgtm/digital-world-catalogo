@@ -22,8 +22,8 @@ assert(preview.hostname.endsWith(".digital-world-catalogo-v2-lab.pages.dev"),"El
 await check("El preview coincide con el SHA aislado",()=>assert(run.head_sha===sha&&run.conclusion==="success","Despliegue no verificado"));
 const htmlResponse=await fetch(new URL("admin/",preview));
 const html=await htmlResponse.text();
-await check("El administrador referencia los activos B07",()=>assert(htmlResponse.ok&&html.includes("o58-m1-18")&&html.includes("o58-workspace.js"),"HTML/versión de activos no coincide"));
-for(const [url,path] of [["admin/o58-workspace.js?v=o58-m1-18","admin/o58-workspace.js"],["admin/o58-workspace.css?v=o58-m1-18","admin/o58-workspace.css"]]){
+await check("El administrador referencia los activos B07",()=>assert(htmlResponse.ok&&html.includes("o58-m1-19")&&html.includes("o58-workspace.js"),"HTML/versión de activos no coincide"));
+for(const [url,path] of [["admin/o58-workspace.js?v=o58-m1-19","admin/o58-workspace.js"],["admin/o58-workspace.css?v=o58-m1-19","admin/o58-workspace.css"]]){
  await check("Activo B07 servido igual al commit: "+path,async()=>{
   const response=await fetch(new URL(url,preview));assert(response.ok,"HTTP "+response.status);
   const digest=createHash("sha256").update(Buffer.from(await response.arrayBuffer())).digest("hex");
