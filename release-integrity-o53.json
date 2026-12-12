@@ -14,6 +14,11 @@
       "sha256": "d1e0808d85bb0d39c763169427967b531ae3a8fdf7227a0ec34f89a6d5e3bf04"
     },
     {
+      "path": ".github/workflows/o58-m1-b07-cert.yml",
+      "bytes": 1173,
+      "sha256": "b0ada8c2a1b8219fbc76be5f0d345b22db2e0337c79fc013cf18d7902d9ee39d"
+    },
+    {
       "path": "admin/auth-return.js",
       "bytes": 573,
       "sha256": "7151e9648276224396e62b71d3cf2e2dba7dcf393eda56fd33292013275c02db"
@@ -50,13 +55,13 @@
     },
     {
       "path": "admin/o58-workspace.css",
-      "bytes": 28547,
-      "sha256": "331c431f5fb46be221b5160b52d4fa485144ac834a9a40694c1d808ad8f3e6a7"
+      "bytes": 28838,
+      "sha256": "f9dfadd7cc527d9e32ddde7f76ddf11c9e8188f73940b7346835e048b15166a4"
     },
     {
       "path": "admin/o58-workspace.js",
-      "bytes": 30928,
-      "sha256": "9c1f01aa660968ad28cdd4b0c713a32374f37b7591983e2fa9dde8ad87b263d4"
+      "bytes": 31871,
+      "sha256": "e89ee77646ca3522d794714bb4818751ce3ac92647248fdfcb18e5f428b715ac"
     },
     {
       "path": "admin/panel.css",
@@ -2462,6 +2467,11 @@
       "path": "test/order9-mobile.test.mjs",
       "bytes": 3651,
       "sha256": "4d36483eee1f422cdf8275990ad7ff3d3c307a059a0fd820d3a35a03fb2d1e64"
+    },
+    {
+      "path": "tools/admin-m1-b07-e2e.mjs",
+      "bytes": 14436,
+      "sha256": "cb80027142b183f79aa9413168c72f5380b96cc05124d927dd44fc6844fa2d67"
     },
     {
       "path": "tools/admin-o58-e2e.mjs",
