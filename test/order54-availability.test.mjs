@@ -73,6 +73,11 @@ test("O54: motivo inválido no escribe y los productos existentes alternan/resta
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM catalog_price_history").get().n-historyBefore,transitions+autoTransitions);
  }finally{db.close()}
 });
+test("O54: la tarjeta de M1 envía solo disponibilidad al marcar agotado",async()=>{
+ const workspace=await readFile(new URL("../admin/o58-workspace.js",import.meta.url),"utf8");
+ assert.match(workspace,/api\("\/api\/admin\/prices","PUT",\{product_id:product\.product_id,active:nextActive,actor:"Administrador"\}\)/);
+ assert.doesNotMatch(workspace,/api\("\/api\/admin\/prices","PUT",\{product_id:product\.product_id,\.\.\.current,active:nextActive/);
+});
 test("O54: el catálogo solicita revalidación al recuperar foco/visibilidad y periódicamente solo visible",async()=>{
  const app=await readFile(new URL("../app.js",import.meta.url),"utf8");
  assert.match(app,/new BroadcastChannel\("dw-catalog-prices-v1"\)/);
