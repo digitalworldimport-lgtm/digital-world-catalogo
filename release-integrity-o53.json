@@ -20,8 +20,8 @@
     },
     {
       "path": ".github/workflows/o58-m2-b04-cert.yml",
-      "bytes": 1953,
-      "sha256": "344681221d3c39c376784620a08bd2fcd681002d51efff1d582a78038e94220c"
+      "bytes": 1952,
+      "sha256": "318b5e6a5e06ad8281d98e8d480685aebe112b1c2eda19a2aa761bd691350f98"
     },
     {
       "path": "admin/auth-return.js",
@@ -30,8 +30,8 @@
     },
     {
       "path": "admin/carga/app.js",
-      "bytes": 26699,
-      "sha256": "6e1f828e6b64a827e023bf633720a767cdf7323299a5876596b0b9c466c4f8a7"
+      "bytes": 26698,
+      "sha256": "d9e389165ecd6414198a694c4c3ae0c1244ab93a9b312b24599b54ca7670f255"
     },
     {
       "path": "admin/carga/index.html",
@@ -75,8 +75,8 @@
     },
     {
       "path": "admin/o58-workspace.js",
-      "bytes": 31811,
-      "sha256": "0e628dd8056dfa587e1bafb8fbd2318bdfeaa279681cd002665874db289cdb0a"
+      "bytes": 31810,
+      "sha256": "6a2c64bf92363ae57db75cac292c4f402a29717ee3b7d8939046abac3c24c1de"
     },
     {
       "path": "admin/panel.css",
@@ -2100,8 +2100,8 @@
     },
     {
       "path": "functions/api/admin/categories.js",
-      "bytes": 7765,
-      "sha256": "be2c330f4af50c0982ec8508c0cd8e590331069e7d301bf25711d1d3fc0635a3"
+      "bytes": 7764,
+      "sha256": "931cdc139ebb0aa2dcbad03d4911467dc9c78bbbf03f7dd683411c37088bdc3a"
     },
     {
       "path": "functions/api/admin/drafts/delete.js",
@@ -2340,8 +2340,8 @@
     },
     {
       "path": "test/o58-m2-b04-persistence.test.mjs",
-      "bytes": 4423,
-      "sha256": "239d4984aff4e8333e62628171060537f26f2a2a227fbf070cfa44c373651eb8"
+      "bytes": 4422,
+      "sha256": "8247bf21b45266bda6b3c28f848176706fdab36e104be28d6c67e709e99f188f"
     },
     {
       "path": "test/o58-m3-certification.test.mjs",
@@ -2520,8 +2520,8 @@
     },
     {
       "path": "tools/o58-m2-b04-e2e.mjs",
-      "bytes": 10496,
-      "sha256": "eb4685fa642cc3b1d46e61d6dd2cc072c9ff630ce6eec6217d8592cb3aff4d01"
+      "bytes": 10495,
+      "sha256": "c045dd3b59aa5e7132db3585f694b355673687bbbd3f2044c295cea026f326bc"
     },
     {
       "path": "tools/subir_imagenes.py",
