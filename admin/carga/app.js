@@ -29,6 +29,20 @@ async function request(path,options){
  return data;
 }
 function message(text,error=false){$('message').textContent=text;$('message').className=error?'error':'';}
+$('cleanupMedia').onclick=async()=>{
+ const button=$('cleanupMedia'),status=$('mediaCleanupStatus');if(busy)return;
+ busy=true;button.disabled=true;status.textContent='Revisando referencias…';
+ try{
+  const audit=await request('/api/admin/o58-load?mediaAudit=1'),ids=Array.isArray(audit.orphanCandidates)?audit.orphanCandidates.filter(id=>/^[a-f0-9]{64}$/.test(id)):[];
+  if(!ids.length){status.textContent='No se encontraron medios huérfanos.';return;}
+  if(!window.confirm('Se detectaron '+ids.length+' medios sin referencias. Se volverá a comprobar cada referencia en D1 antes de eliminar. ¿Continuar?')){status.textContent='Limpieza cancelada; no se eliminó ningún medio.';return;}
+  let deleted=0;
+  for(let i=0;i<ids.length;i+=25){const result=await request('/api/admin/o58-load',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'mediaCleanup',ids:ids.slice(i,i+25)})});deleted+=Number(result.deletedCount||0);}
+  const after=await request('/api/admin/o58-load?mediaAudit=1');
+  status.textContent='Limpieza terminada: '+deleted+' eliminados; '+after.orphanCount+' candidatos restantes.';
+ }catch(error){status.textContent='No se completó la limpieza; los medios en uso están protegidos.';message(error.message||'No se pudo revisar la biblioteca.',true);}
+ finally{busy=false;button.disabled=false;}
+};
 function loadDriveStatus(){$('driveStatus').textContent='Las fotografías se guardan como WebP en el catálogo. Google Drive no es necesario; los originales existentes no se modifican.';}
 function button(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;return b;}
 function rotate(from,to){
@@ -148,11 +162,14 @@ function render(){
     empty.append(icon,title,hint);$('viewer').append(empty);$('previewThumbnails').replaceChildren();
   }
   photos.forEach((p,i)=>{
-    const li=document.createElement('li'),img=document.createElement('img');img.src=photoUrl(p);img.alt='';li.draggable=!busy;li.tabIndex=0;li.setAttribute('aria-label',(i===0?'Portada':'Foto '+(i+1))+'; usa Alt y flechas para cambiar el orden');
+    const li=document.createElement('li'),img=document.createElement('img');img.src=photoUrl(p);img.alt='';li.tabIndex=0;li.style.cursor='grab';li.setAttribute('aria-label',(i===0?'Portada':'Foto '+(i+1))+'; arrastra la miniatura o usa Alt y flechas para cambiar el orden');
     li.onkeydown=e=>{if(!e.altKey||!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const to=i+(e.key==='ArrowUp'?-1:1);if(!busy&&to>=0&&to<photos.length)rotate(i,to);};
-    li.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i));
-    li.ondragover=e=>e.preventDefault();
-    li.ondrop=e=>{e.preventDefault();if(!busy)rotate(Number(e.dataTransfer.getData('text/plain')),i);};
+    img.draggable=false;img.style.touchAction='none';img.style.userSelect='none';
+    let pointerDrag=null;
+    li.addEventListener('pointerdown',e=>{if(busy||!e.isPrimary||e.button!==0||!e.target.closest('img'))return;pointerDrag={id:e.pointerId,from:i,x:e.clientX,y:e.clientY,moved:false};li.setPointerCapture(e.pointerId);});
+    li.addEventListener('pointermove',e=>{if(!pointerDrag||pointerDrag.id!==e.pointerId)return;if(Math.hypot(e.clientX-pointerDrag.x,e.clientY-pointerDrag.y)>=8)pointerDrag.moved=true;});
+    li.addEventListener('pointerup',e=>{if(!pointerDrag||pointerDrag.id!==e.pointerId)return;const drag=pointerDrag;pointerDrag=null;if(!drag.moved||busy)return;const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('#photos li');const to=Array.from($('photos').children).indexOf(target);if(to>=0&&to!==drag.from)rotate(drag.from,to);});
+    li.addEventListener('pointercancel',()=>{pointerDrag=null;});
     const name=document.createElement('span');name.textContent=i===0?'Portada':String(i+1);
     const replace=button('Reemplazar',()=>{const f=document.createElement('input');f.type='file';f.accept=$('upload').accept;f.onchange=()=>void upload([...f.files],i);f.click();});
     const up=button('↑',()=>rotate(i,i-1)),down=button('↓',()=>rotate(i,i+1));
