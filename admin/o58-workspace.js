@@ -1,27 +1,27 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id),root=document.createElement("div");root.id="o58Workspace";root.hidden=true;document.body.append(root);
 const returnBtn=document.createElement("button");returnBtn.id="o58Return";returnBtn.textContent="Volver a Lista O58";returnBtn.hidden=true;document.body.append(returnBtn);
-let all=[],categories=[],prices=new Map(),drafts=[],view="grid",status="all",query="",selectedCategory=undefined,selectedSubcategory=null,categoryPage=false,loading=false,suspended=false,deliveryGlobal=true,visibleRows=0,filteredRows=[],manageMode=false,modal=null,sortOrder="newest",draftPage=false,selectedProductIds=new Set();
+let all=[],categories=[],prices=new Map(),drafts=[],view="grid",status="all",query="",selectedCategory=undefined,selectedSubcategory=null,categoryPage=false,loading=false,suspended=false,deliveryGlobal=true,visibleRows=0,filteredRows=[],manageMode=false,modal=null,sortOrder="newest",draftPage=false,savedProductQuery="",selectedProductIds=new Set();
 const pageSize=40;
 const iconsByCategory=[[/muñec/i,"🧸"],[/juguet/i,"🪀"],[/sonido|audio|carro/i,"🔊"],[/amplificador/i,"🎚️"],[/c[aá]mara|seguridad/i,"📷"],[/electr[oó]nic/i,"📱"]];
 returnBtn.onclick=()=>{suspended=false;returnBtn.hidden=true;root.hidden=false;void load()};
 async function api(path,method="GET",body){const{r,d}=await DWAdminNetwork.json(path,{method,credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Error(d.error||"No se pudo completar la operación.");return d}
-function saveState(){try{sessionStorage.setItem("o58-list-state",JSON.stringify({status,query,view,draftPage,scroll:document.querySelector(".o58Main")?.scrollTop||0,sortOrder}))}catch{}}
-function restoreState(){try{const s=JSON.parse(sessionStorage.getItem("o58-list-state")||"{}");status=["all","available","sold"].includes(s.status)?s.status:"all";draftPage=s.draftPage===true;query=typeof s.query==="string"?s.query:"";view=s.view==="grid"?"grid":"list";sortOrder=s.sortOrder==="name"?"name":"newest"}catch{}}
+function saveState(){try{sessionStorage.setItem("o58-list-state",JSON.stringify({status,query,view,draftPage,savedProductQuery,scroll:document.querySelector(".o58Main")?.scrollTop||0,sortOrder}))}catch{}}
+function restoreState(){try{const s=JSON.parse(sessionStorage.getItem("o58-list-state")||"{}");status=["all","available","sold"].includes(s.status)?s.status:"all";draftPage=s.draftPage===true;savedProductQuery=typeof s.savedProductQuery==="string"?s.savedProductQuery:"";query=typeof s.query==="string"?s.query:"";view=s.view==="grid"?"grid":"list";sortOrder=s.sortOrder==="name"?"name":"newest"}catch{}}
 function button(text,cls,fn){const b=document.createElement("button");b.type="button";b.textContent=text;if(cls)b.className=cls;b.onclick=fn;return b}
 function setMessage(text){const el=root.querySelector(".o58Count");if(el)el.textContent=text}
 async function load(){if(loading)return;loading=true;try{const [p,c,r,d]=await Promise.all([api("/api/admin/products"),api("/api/admin/categories"),api("/api/admin/prices"),api("/api/admin/o58-load")]);const priceRows=r.products||[];all=(p.products||[]).filter(x=>x.record_type==="product").map(x=>({...x,...(priceRows.find(y=>y.product_id===x.product_id)||{})}));categories=c.categories||[];prices=new Map(priceRows.map(x=>[x.product_id,x]));drafts=d.drafts||[];deliveryGlobal=d.deliveryGlobal;draw()}catch(e){root.replaceChildren();const main=document.createElement("main");main.className="o58Main";const empty=document.createElement("p");empty.className="o58Empty";empty.textContent="No se pudo cargar la administración: "+e.message;main.append(empty);root.append(main)}finally{loading=false}}
 function shell(){
- root.replaceChildren();root.classList.toggle("grid",view==="grid");root.classList.toggle("drafts",draftPage);
+ root.replaceChildren();root.classList.toggle("grid",view==="grid"&&!draftPage);root.classList.toggle("drafts",draftPage);
  const header=document.createElement("header");header.className="o58Header";
  const logo=document.createElement("img");logo.src="/assets/logo-oficial.png";logo.alt="Digital World Import";
  const label=document.createElement("span");label.textContent="Administración";header.append(logo,label);
  const side=document.createElement("aside");side.className="o58Side";side.append(button("‹ Administración","o58Back",()=>{location.href="/"}));
  const h=document.createElement("h1");h.className="o58Title";h.textContent="Digital World Import";side.append(h,button("＋ Crear producto","o58Create",()=>{categoryPage=true;selectedCategory=undefined;selectedSubcategory=null;draw()}));
  const nav=document.createElement("nav");nav.className="o58Nav";nav.setAttribute("aria-label","Catálogo");
- const products=button("Mis productos","o58NavButton",()=>{draftPage=false;status="all";manageMode=false;selectedProductIds.clear();draw()});products.classList.toggle("selected",!draftPage);products.setAttribute("aria-current",draftPage?"false":"page");
+ const products=button("Mis productos","o58NavButton",()=>{draftPage=false;query=savedProductQuery;manageMode=false;selectedProductIds.clear();draw()});products.classList.toggle("selected",!draftPage);products.setAttribute("aria-current",draftPage?"false":"page");
  const productIcon=document.createElement("span");productIcon.className="o58Circle";productIcon.innerHTML='<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22"><path d="M20 13 11 22 2 13V3h10l8 8z" transform="translate(1 -1)"></path><circle cx="7" cy="7" r="1.4"></circle></svg>';products.prepend(productIcon);
- const draftsNav=button("Borradores","o58NavButton",()=>{draftPage=true;manageMode=false;selectedProductIds.clear();draw()});draftsNav.classList.toggle("selected",draftPage);draftsNav.setAttribute("aria-current",draftPage?"page":"false");
+ const draftsNav=button("Borradores","o58NavButton",()=>{if(!draftPage){savedProductQuery=query;query=""}draftPage=true;manageMode=false;selectedProductIds.clear();draw()});draftsNav.classList.toggle("selected",draftPage);draftsNav.setAttribute("aria-current",draftPage?"page":"false");
  const draftIcon=document.createElement("span");draftIcon.className="o58Circle";draftIcon.innerHTML='<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3H5v18h14v-8M15 4l5 5M11 13l-1 4 4-1 8-8-3-3z"/></svg>';draftsNav.prepend(draftIcon);
  nav.append(products,draftsNav);side.append(nav);
  const manage=button(manageMode?"Salir de administración":"Administrar publicaciones","o58Manage",()=>{manageMode=!manageMode;if(!manageMode)selectedProductIds.clear();draw()});manage.setAttribute("aria-pressed",String(manageMode));manage.hidden=draftPage;side.append(manage);
@@ -52,10 +52,10 @@ function renderList(main){
  }
  const top=document.createElement("div");top.className="o58Top";const heading=document.createElement("h2");heading.className="o58ToolbarTitle";heading.textContent=draftPage?"Borradores":"Mis productos";
  const search=document.createElement("label");search.className="o58Search";search.setAttribute("aria-label",draftPage?"Buscar borradores":"Buscar productos");
- const input=document.createElement("input");input.id="o58Search";input.type="search";input.placeholder=draftPage?"Buscar borradores":"Buscar productos";input.value=query;input.oninput=()=>{query=input.value;renderRows(true)};
- search.append(input);const clearSearch=button("Borrar","o58Clear",()=>{input.value="";query="";renderRows(true);input.focus()});clearSearch.setAttribute("aria-label","Borrar búsqueda");
- top.append(heading,search,clearSearch);
- if(!draftPage){const controls=document.createElement("div");controls.className="o58Views";for(const [mode,text] of [["list","☷"],["grid","▦"]]){const b=button(text,"",()=>{view=mode;draw()});b.setAttribute("aria-label",mode==="list"?"Lista":"Cuadrícula");b.setAttribute("aria-pressed",String(view===mode));controls.append(b)}top.append(controls)}
+ const input=document.createElement("input");input.id="o58Search";input.type="search";input.placeholder=draftPage?"Buscar borradores":"Buscar productos";input.value=query;input.oninput=()=>{query=input.value;if(!draftPage)savedProductQuery=query;renderRows(true)};
+ const searchIcon=document.createElement("span");searchIcon.className="o58SearchIcon";searchIcon.innerHTML='<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg>';search.append(searchIcon,input);
+ top.append(heading,search);
+ if(!draftPage){const controls=document.createElement("div");controls.className="o58Views";const icons={list:'<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22" height="22"><path d="M9 5h11M9 12h11M9 19h11"></path><circle cx="4" cy="5" r="1"></circle><circle cx="4" cy="12" r="1"></circle><circle cx="4" cy="19" r="1"></circle></svg>',grid:'<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22" height="22"><rect height="7" width="7" x="3" y="3"></rect><rect height="7" width="7" x="14" y="3"></rect><rect height="7" width="7" x="3" y="14"></rect><rect height="7" width="7" x="14" y="14"></rect></svg>'};for(const mode of ["list","grid"]){const b=button("","",()=>{view=mode;draw()});b.innerHTML=icons[mode];b.setAttribute("aria-label",mode==="list"?"Lista":"Cuadrícula");b.setAttribute("aria-pressed",String(view===mode));controls.append(b)}top.append(controls)}
  main.append(top);
  if(!draftPage){
   const bulk=document.createElement("div");bulk.className="o58Bulk";bulk.hidden=!manageMode;
@@ -125,10 +125,10 @@ function renderDraftRows(){
  if(!rows.length){const empty=document.createElement("p");empty.className="o58DraftEmpty";empty.textContent="No hay borradores para mostrar.";list.append(empty);return}
  for(const draft of rows){
   const row=document.createElement("article");row.className="o58DraftRow";const photo=document.createElement("img");photo.alt=draft.title||"Borrador";const path=draft.photos?.[0]?.path;if(path)photo.src="/"+String(path).replace(/^\/+/, "");
-  const info=document.createElement("div");info.className="o58Info";const title=document.createElement("h3");title.textContent=draft.title||"Borrador sin título";const code=document.createElement("div");code.className="o58Meta";code.textContent=draft.code||"";
+  const info=document.createElement("div");info.className="o58Info";const title=document.createElement("h3");title.textContent=draft.title||"Borrador sin título";const price=document.createElement("p");price.className="o58Price";const regular=Number.isSafeInteger(draft.regular)?draft.regular:null;const promo=Number.isSafeInteger(draft.promo)?draft.promo:null;price.textContent=promo!==null?"$"+(promo/100).toFixed(2)+(regular!==null?" · $"+(regular/100).toFixed(2):""):regular!==null?"$"+(regular/100).toFixed(2):"A consultar";
   const actions=document.createElement("div");actions.className="o58DraftActions";const edit=button("Continuar editando","o58DraftEdit",()=>{saveState();location.href="/admin/carga/?id="+encodeURIComponent(draft.draftId)+"&return=1"});
   const remove=button("Eliminar","",()=>showConfirmation("¿Eliminar este borrador?","Eliminar",async()=>{await api("/api/admin/drafts/delete","POST",{draftId:draft.draftId});await load()}));
-  actions.append(edit,remove);info.append(title,code,actions);row.append(photo,info);list.append(row)
+  actions.append(edit,remove);info.append(title,price,actions);row.append(photo,info);list.append(row)
  }
 }
 function appendNext(){const end=Math.min(visibleRows+pageSize,filteredRows.length);for(;visibleRows<end;visibleRows++)addCard(filteredRows[visibleRows]);const count=root.querySelector(".o58Count");if(count)count.textContent=`${filteredRows.length} resultados · ${visibleRows} visibles`;updateBulkCount()}
