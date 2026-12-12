@@ -2195,8 +2195,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 25772,
-      "sha256": "e4f598919032a245645bc955b6cab5b939fbd31eb89537dd38bf18f879f669a6"
+      "bytes": 25806,
+      "sha256": "d58459abb6a81409d87c9d0132975d86fe8e72a47a8b859717e2cd35f71f07ad"
     },
     {
       "path": "lib/o58-drive.js",
@@ -2310,8 +2310,8 @@
     },
     {
       "path": "styles.css",
-      "bytes": 144840,
-      "sha256": "f4b2f831839dacb998357fdea27d9d7d44047db0d558edf2d2046857f719bc7d"
+      "bytes": 145439,
+      "sha256": "5db823d5ac11efadcbb8cf35a597de637b3bf1f59194670f73cf02f43b48cf25"
     },
     {
       "path": "test/o58-drive-originals.test.mjs",
@@ -2475,8 +2475,8 @@
     },
     {
       "path": "tools/admin-m1-b07-e2e.mjs",
-      "bytes": 28596,
-      "sha256": "ec366f434fe84af80641d30a73fa6c14fbf65bcb0658cf408327a739ffcc4fd5"
+      "bytes": 28874,
+      "sha256": "c2042b2630b48bbb1c053165088bc8b48da82d931f1c2283c8c74d8c2e71575e"
     },
     {
       "path": "tools/admin-o58-e2e.mjs",

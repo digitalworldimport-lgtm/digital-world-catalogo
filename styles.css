@@ -1183,3 +1183,9 @@ html[data-catalog-view="classic"] #products .cardBody h3{font-size:16px}
 .detailActions>.detailLike,.detailActions>.detailConsult,.detailActions>[data-detail-share],.detailActions>[data-detail-add]{justify-self:stretch!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}
 
 .detailActions>.detailLike,.detailActions>.detailConsult,.detailActions>[data-detail-share],.detailActions>[data-detail-add]{height:44px!important;min-height:44px!important;align-self:stretch!important}
+
+/* Return link from catalog */
+.catalogRail>.adminReturn{position:fixed;top:14px;left:5px;z-index:50;display:flex;align-items:center;justify-content:center;gap:4px;width:62px;height:36px;min-height:36px;margin:0;padding:0 4px;border:1px solid #424950;border-radius:20px;background:#252b31;color:#f5f5f5;text-decoration:none;font:600 12px/1 Arial,Helvetica,sans-serif;box-shadow:0 2px 8px #0005}
+.catalogRail>.adminReturn:hover{background:#343d46;color:#fff}
+.catalogRail>.adminReturn svg{display:block;flex:0 0 16px;width:16px;height:16px}
+.catalogRail>.adminReturn[hidden]{display:none!important}
