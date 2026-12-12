@@ -228,3 +228,5 @@
 @media(max-width:580px){#o58Workspace.grid{grid-template-columns:1fr;grid-template-rows:65px auto minmax(0,1fr)}#o58Workspace.grid .o58Side{grid-column:1;grid-row:2;width:100%;max-height:none;border-right:0;border-bottom:1px solid #343941}#o58Workspace.grid .o58Main{grid-column:1;grid-row:3;padding:17px 0 24px}#o58Workspace.grid .o58Top{width:calc(100% - 24px);margin-bottom:18px}#o58Workspace.grid .o58List{width:calc(100% - 24px);gap:16px 8px}#o58Workspace.grid .o58DraftList{width:calc(100% - 24px)}#o58Workspace.grid .o58DraftRow{height:auto;min-height:157px}.o58DraftRow>img{width:90px;height:90px}.o58DraftActions{flex-wrap:wrap}.o58Side .o58Notice{display:none}}
 
 #o58Workspace .o58Count{display:none!important}
+
+.o58Bulk{position:relative}.o58BulkMenu{position:absolute;right:16px;top:52px;z-index:10;min-width:230px;padding:8px;background:#181b20;border:1px solid #343941;border-radius:10px;box-shadow:0 5px 18px #0007}.o58BulkMenu[hidden]{display:none}.o58BulkMenu button{width:100%;min-height:36px;text-align:left;background:transparent;font-size:14px}.o58BulkMenu button:disabled{opacity:.45}
