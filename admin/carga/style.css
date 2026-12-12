@@ -222,15 +222,15 @@
 .preview-info{display:flex;flex-direction:column;min-width:0;height:100%;min-height:0;max-height:100%;padding:16px;background:#121418;overflow:hidden;scrollbar-width:thin;scrollbar-color:#50545c transparent}
 .preview-info .seller-line,.preview-info .preview-category{display:none!important}
 .preview-info .dw-top{flex:none;min-width:0}
-.preview-info #pvTitle{display:block;margin:0 0 3px;color:#f4f5f7;font-size:24px;line-height:27px;font-weight:700;overflow-wrap:anywhere}
-.preview-info #pvCode{margin:0 0 8px;color:#a7adb7;font-size:13px;line-height:17px;font-weight:400}
-.preview-info #pvPrice{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0;color:#f4f5f7;font-size:16px;line-height:29px;font-weight:400}
-.preview-info #pvPrice .promo-caption{flex:0 0 100%;color:#ff8215;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.02em}
+.preview-info #pvTitle{display:block;margin:0 0 3px;color:#f4f5f7;font-size:22px;line-height:25px;font-weight:700;overflow-wrap:anywhere}
+.preview-info #pvCode{margin:0 0 7px;color:#a7adb7;font-size:12px;line-height:16px;font-weight:400}
+.preview-info #pvPrice{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0;color:#f4f5f7;font-size:15px;line-height:26px;font-weight:400}
+.preview-info #pvPrice .promo-caption{flex:0 0 100%;color:#ff8215;font-size:11px;line-height:15px;font-weight:700;letter-spacing:.02em}
 .preview-info #pvPrice del{color:#a7adb7;font-size:15px;line-height:20px;font-weight:400}
-.preview-info #pvPrice strong{color:#ff8215;font-size:24px;line-height:29px;font-weight:700}
-.preview-info #pvPrice .savings{color:#42db7c;font-size:12px;line-height:16px;font-weight:600}
-.preview-info #pvDelivery{margin:5px 0 8px;color:#42db7c;font-size:13px;line-height:17px;font-weight:700;overflow-wrap:anywhere}
-.preview-info .preview-description-heading{margin:8px 0 5px;color:#f4f5f7;font-size:17px;line-height:22px;font-weight:700}
+.preview-info #pvPrice strong{color:#ff8215;font-size:21px;line-height:26px;font-weight:700}
+.preview-info #pvPrice .savings{color:#42db7c;font-size:11px;line-height:15px;font-weight:600}
+.preview-info #pvDelivery{margin:5px 0 7px;color:#42db7c;font-size:12px;line-height:16px;font-weight:700;overflow-wrap:anywhere}
+.preview-info .preview-description-heading{margin:7px 0 5px;color:#f4f5f7;font-size:16px;line-height:21px;font-weight:700}
 .preview-info .dw-description-scroll{flex:1;min-height:30px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#50545c transparent;touch-action:pan-y}
 .preview-info .preview-description-text{margin:0;padding-right:4px;color:#a7adb7;font-size:14px;line-height:20px;white-space:pre-wrap;overflow-wrap:anywhere}
 .preview-info .description-placeholder{color:#a7adb7!important}
@@ -248,9 +248,10 @@
 .editor-footer{flex-basis:90px;padding:9px 15px max(9px,env(safe-area-inset-bottom))}
 .primary-button{min-height:42px}
 .preview-info{height:auto;min-height:0;max-height:none;padding:12px 14px;overflow:visible}
-.preview-info #pvTitle{font-size:20px;line-height:23px}
-.preview-info #pvPrice{font-size:22px;line-height:27px}
-.preview-info #pvPrice strong{font-size:22px;line-height:27px}
+.preview-info #pvTitle{font-size:19px;line-height:22px}
+.preview-info #pvPrice{font-size:18px;line-height:23px}
+.preview-info #pvPrice strong{font-size:20px;line-height:24px}
+.preview-info .preview-description-heading{font-size:16px;line-height:20px}
 .preview-info .dw-description-scroll{flex:0 1 auto;min-height:30px;max-height:min(42dvh,300px);overflow-y:auto}
 .preview-info .preview-actions{margin-top:8px;padding-top:6px}
 .preview-info .preview-actions .preview-buy{min-height:44px}
