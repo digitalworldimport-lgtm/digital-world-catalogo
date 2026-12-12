@@ -1,6 +1,6 @@
 import { chromium } from "playwright-core";
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const repo=process.env.GITHUB_REPOSITORY,sha=process.env.GITHUB_SHA,token=process.env.GITHUB_TOKEN;
@@ -22,8 +22,8 @@ assert(preview.hostname.endsWith(".digital-world-catalogo-v2-lab.pages.dev"),"El
 await check("El preview coincide con el SHA aislado",()=>assert(run.head_sha===sha&&run.conclusion==="success","Despliegue no verificado"));
 const htmlResponse=await fetch(new URL("admin/",preview));
 const html=await htmlResponse.text();
-await check("El administrador referencia los activos B07",()=>assert(htmlResponse.ok&&html.includes("o58-b07-2")&&html.includes("o58-workspace.js"),"HTML/versión de activos no coincide"));
-for(const [url,path] of [["admin/o58-workspace.js?v=o58-b07-2","admin/o58-workspace.js"],["admin/o58-workspace.css?v=o58-b07-2","admin/o58-workspace.css"]]){
+await check("El administrador referencia los activos B07",()=>assert(htmlResponse.ok&&html.includes("o58-m1-16")&&html.includes("o58-workspace.js"),"HTML/versión de activos no coincide"));
+for(const [url,path] of [["admin/o58-workspace.js?v=o58-m1-16","admin/o58-workspace.js"],["admin/o58-workspace.css?v=o58-m1-16","admin/o58-workspace.css"]]){
  await check("Activo B07 servido igual al commit: "+path,async()=>{
   const response=await fetch(new URL(url,preview));assert(response.ok,"HTTP "+response.status);
   const digest=createHash("sha256").update(Buffer.from(await response.arrayBuffer())).digest("hex");
@@ -40,21 +40,21 @@ const product2={...product,product_id:"DW-SON-002",name:"Amplificador de prueba 
 const price={product_id:product.product_id,regular_cents:12000,promo_cents:10000,promo_active:1,active:1};
 const price2={product_id:product2.product_id,regular_cents:9000,promo_cents:null,promo_active:0,active:0};
 const draft={draftId:"00000000-0000-4000-8000-000000000058",title:"Borrador sintético O58",code:"DW-SON-058",category:rootCategory.category_id,subcategory:subCategory.category_id,description:"Borrador",regular:11000,promo:null,available:true,deliveryMode:"ask",photos:[]};
-let drafts=[draft],availabilityWrites=0,draftDeletes=0,settingsWrites=0,mockAuthenticated=false;
+let drafts=[draft],availabilityWrites=0,availabilityFailure=false,draftDeletes=0,settingsWrites=0,mockAuthenticated=false;
 const reply=(route,status,data)=>route.fulfill({status,contentType:"application/json",body:JSON.stringify(data)});
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
 const context=await browser.newContext({viewport:{width:1852,height:895},deviceScaleFactor:1});
 const page=await context.newPage();
-const errors=[],resourceFailures=[];page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error"&&!m.text().includes("Failed to load resource"))errors.push(m.text())});page.on("response",r=>{if(r.status()>=400)resourceFailures.push({status:r.status(),url:r.url()})});
-const chooseRadio=async(name,value)=>{const target=page.locator("label.o58FilterChoice").filter({has:page.locator(`input[name="${name}"][value="${value}"]`)});if(!await target.isVisible()){const group=page.locator(".o58FilterGroup").filter({has:page.locator(`input[name="${name}"][value="${value}"]`)});await group.locator("summary").click()}const input=target.locator("input");if(!await input.isChecked())await input.check();assert(await input.isChecked(),`radio ${name}=${value} no quedó seleccionado`)};
-await page.route("**/assets/logo-oficial.png",route=>route.fulfill({status:200,contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><rect width="2" height="2" fill="#1877f2"/></svg>'}));
+const errors=[],resourceFailures=[];page.on("dialog",dialog=>dialog.accept());page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error"&&!m.text().includes("Failed to load resource"))errors.push(m.text())});page.on("response",r=>{if(r.status()>=400)resourceFailures.push({status:r.status(),url:r.url()})});
+const chooseRadio=async(name,value)=>{const cls=name==="o58Status"?"o58StatusChoice":"o58FilterChoice";const target=page.locator(`label.${cls}`).filter({has:page.locator(`input[name="${name}"][value="${value}"]`)});const input=target.locator("input");if(!await input.isChecked())await target.click();assert(await input.isChecked(),`radio ${name}=${value} no quedó seleccionado`)};
+await page.route(/\/(assets\/logo-oficial\.png|admin\/carga\/v13-logo\.png)(\?.*)?$/,route=>route.fulfill({status:200,contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="360" height="100"><path fill="#fff" d="M0 0h360v100H0z"/></svg>'}));
 await page.route("**/api/admin/**",async route=>{
  const request=route.request(),url=new URL(request.url()),path=url.pathname,method=request.method();
  if(path==="/api/admin/auth"&&method==="GET")return reply(route,200,{configured:true,authenticated:mockAuthenticated,setup_available:false});
- if(path==="/api/admin/auth"&&method==="POST"){mockAuthenticated=true;return reply(route,200,{ok:true,username:"admin-lab"})}
+ if(path==="/api/admin/auth"&&method==="POST"){const body=request.postDataJSON();if(body.action==="logout"){mockAuthenticated=false;return reply(route,200,{ok:true})}mockAuthenticated=true;return reply(route,200,{ok:true,username:"admin-lab"})}
  if(path==="/api/admin/products")return reply(route,200,{products:[product,product2]});
  if(path==="/api/admin/prices"&&method==="PUT"){
-  const body=request.postDataJSON();if(body.product_id===product.product_id)Object.assign(price,body);if(body.product_id===product2.product_id)Object.assign(price2,body);availabilityWrites++;return reply(route,200,{ok:true})
+  const body=request.postDataJSON();if(availabilityFailure){availabilityFailure=false;return reply(route,503,{error:"Fallo simulado"})}if(body.product_id===product.product_id)Object.assign(price,body);if(body.product_id===product2.product_id)Object.assign(price2,body);availabilityWrites++;return reply(route,200,{ok:true})
  }
  if(path==="/api/admin/prices")return reply(route,200,{products:[price,price2]});
  if(path==="/api/admin/categories")return reply(route,200,{categories:[rootCategory,subCategory]});
@@ -74,23 +74,23 @@ await page.locator("#login button[type=submit]").click();
 await page.locator("#o58Workspace").waitFor({state:"visible",timeout:15000});
 await page.locator("#o58Search").waitFor({state:"visible",timeout:10000});
 await check("B07 conserva dimensiones de escritorio 1852×895",async()=>{
- const g=await page.evaluate(()=>({w:innerWidth,h:innerHeight,header:document.querySelector(".o58Header").getBoundingClientRect().height,side:document.querySelector(".o58Side").getBoundingClientRect().width,main:document.querySelector(".o58Main").getBoundingClientRect().width,bar:document.querySelector(".o58Top").getBoundingClientRect().width,barHeight:document.querySelector(".o58Top").getBoundingClientRect().height,search:document.querySelector(".o58Search").getBoundingClientRect().width,cols:getComputedStyle(document.querySelector("#o58Rows")).gridTemplateColumns}));
+ const g=await page.evaluate(()=>({w:innerWidth,h:innerHeight,header:document.querySelector(".o58Header").getBoundingClientRect().height,side:document.querySelector(".o58Side").getBoundingClientRect().width,main:document.querySelector(".o58Main").getBoundingClientRect().width,bar:document.querySelector(".o58Top").getBoundingClientRect().width,barHeight:document.querySelector(".o58Top").getBoundingClientRect().height,search:document.querySelector(".o58Search").getBoundingClientRect().width,list:document.querySelector("#o58Rows").getBoundingClientRect().width,photo:document.querySelector(".o58Photo").getBoundingClientRect().width,cols:getComputedStyle(document.querySelector("#o58Rows")).gridTemplateColumns,logo:document.querySelector(".o58Header img").getAttribute("src")}));
  assert(g.w===1852&&g.h===895&&g.header===65,"Resolución/encabezado "+JSON.stringify(g));
- assert(Math.abs(g.side-403.93)<1,"Ancho lateral "+g.side);assert(g.bar===898&&g.barHeight===67&&g.search===341,"Dimensiones de barra "+JSON.stringify(g))
+ assert(Math.abs(g.side-403.93)<1,"Ancho lateral "+g.side);assert(g.bar===898&&g.barHeight===67&&g.search===341&&g.list===898&&g.photo===148,"Dimensiones B07 "+JSON.stringify(g));assert(g.logo==="/admin/carga/v13-logo.png","logo horizontal aprobado no usado")
 });
 await check("Orden y controles laterales coinciden con B07",async()=>{
  const labels=await page.locator(".o58Nav > button,.o58Nav > details > summary").evaluateAll(xs=>xs.map(x=>x.innerText.trim()));
- assert(JSON.stringify(labels)===JSON.stringify(["Mis productos","Borradores","Configuración general","Otros módulos administrativos","Cerrar sesión"]),JSON.stringify(labels))
+ assert(JSON.stringify(labels)===JSON.stringify(["Mis productos","Borradores","Configuración general","Cerrar sesión"]),JSON.stringify(labels));assert(await page.getByRole("heading",{name:"DIGITAL WORLD IMPORT"}).isVisible(),"marca lateral centrada ausente");assert(await page.getByRole("button",{name:"+ Crear publicación",exact:true}).isVisible(),"texto del botón de creación");assert(await page.getByRole("button",{name:"Administrar publicaciones",exact:true}).evaluate(el=>el.parentElement.classList.contains("o58Header")),"Administrar publicaciones no está en el encabezado")
 });
 await check("Configuración general conserva el control de delivery",async()=>{
  await page.locator(".o58Config summary").click();await page.locator(".o58GlobalDelivery input").uncheck();await page.locator(".o58GlobalDelivery input").check();
- assert(settingsWrites===2,"cambios de delivery no llegaron al servicio");await page.locator(".o58Config summary").click()
+ assert(settingsWrites===2,"cambios de delivery no llegaron al servicio");await page.locator("#o58Theme").selectOption("light");assert(await page.locator("#o58Workspace").getAttribute("data-theme")==="light","tema claro no aplicado");await page.reload();await page.locator("#o58Workspace").waitFor({state:"visible"});assert(await page.locator("#o58Theme").inputValue()==="light"&&await page.locator("#o58Workspace").getAttribute("data-theme")==="light","preferencia de tema no persistió tras recarga");await page.locator(".o58Config summary").click();await page.locator("#o58Theme").selectOption("system");await page.emulateMedia({colorScheme:"light"});assert(await page.locator("#o58Workspace").getAttribute("data-theme")==="light","tema sistema claro");await page.emulateMedia({colorScheme:"dark"});assert(await page.locator("#o58Workspace").getAttribute("data-theme")==="dark","tema sistema no reacciona");await page.locator("#o58Theme").selectOption("dark");await page.locator(".o58Config summary").click()
 });
 await check("Vista inicial y controles coinciden con B07",async()=>{
  assert(await page.getByRole("button",{name:"Lista",exact:true}).getAttribute("aria-pressed")==="true","lista inicial no activa");
  assert(await page.getByRole("button",{name:"Cuadrícula",exact:true}).getAttribute("aria-pressed")==="false","cuadrícula inicial activa");
  assert(await page.locator('input[name="o58Status"]').count()===3,"filtro de estado incorrecto");
- assert(await page.locator('input[name="o58Status"][value="drafts"]').count()===0,"borradores dentro del filtro")
+ assert(await page.locator('input[name="o58Status"][value="drafts"]').count()===0,"borradores dentro del filtro");assert(await page.locator(".o58StatusChoice .o58StatusIcon").count()===3,"iconos de filtro no visibles");assert(await page.locator(".o58FilterGroup summary").filter({hasText:"Estado"}).count()===0,"desplegable Estado sigue presente")
 });
 await check("Búsqueda, filtros, orden y limpieza operan",async()=>{
  await page.locator("#o58Search").fill("DW-SON-001");assert(await page.getByText(product.name,{exact:false}).count()>0,"búsqueda por código");
@@ -104,7 +104,7 @@ await check("Búsqueda, filtros, orden y limpieza operan",async()=>{
 await check("Disponibilidad actualiza servicio y filtros",async()=>{
  await chooseRadio("o58Status","available");
  await page.locator("#o58Rows .o58Actions button").first().click();
- await page.waitForFunction(()=>document.querySelectorAll("#o58Rows .o58Item").length===0,{timeout:8000});assert(availabilityWrites===1,"PUT de disponibilidad no ejecutado")
+ await page.waitForFunction(()=>document.querySelectorAll("#o58Rows .o58Item").length===0,{timeout:8000});assert(availabilityWrites===1,"PUT de disponibilidad no ejecutado");await chooseRadio("o58Status","all");const card=page.locator("#o58Rows .o58Item").filter({hasText:product.product_id});assert(await card.count()===1,"Todos debe conservar producto");assert(await card.innerText().then(x=>x.includes("Agotado")),"estado local no se actualizó");assert(await card.getByRole("button",{name:/Marcar como disponible/}).count()===1,"acción no se actualizó");await card.getByRole("button",{name:/Marcar como disponible/}).click();assert(await card.getByRole("button",{name:/Marcar como agotado/}).count()===1,"nuevo estado no se conservó en Todos");const failedUpdate=page.waitForResponse(r=>new URL(r.url()).pathname==="/api/admin/prices"&&r.status()===503);availabilityFailure=true;await card.getByRole("button",{name:/Marcar como agotado/}).click();await failedUpdate;assert(await card.innerText().then(x=>x.includes("Disponible")),"un error alteró el estado anterior");assert(await card.getByRole("button",{name:/Marcar como agotado/}).count()===1,"un error alteró la acción anterior")
 });
 await check("Vista de cuadrícula y selección masiva funcionan",async()=>{
  await chooseRadio("o58Status","all");await page.getByRole("button",{name:"Cuadrícula"}).click();
@@ -115,12 +115,13 @@ await check("Vista de cuadrícula y selección masiva funcionan",async()=>{
  assert(await page.getByRole("dialog").isVisible(),"falta confirmación");await page.getByRole("button",{name:"Cancelar"}).click();
  await page.getByRole("button",{name:"Seleccionar todas"}).click();assert((await page.locator(".o58BulkCount").textContent()).includes("2"),"selección total");
  await page.getByRole("button",{name:"Desmarcar todas"}).click();assert((await page.locator(".o58BulkCount").textContent()).startsWith("0"),"desmarcar todas");
- await page.getByRole("button",{name:"Salir de administración"}).click()
+ await page.getByRole("button",{name:"Administrar publicaciones",exact:true}).click()
 });
-await check("Vista previa individual conserva edición, duplicación, estado, compartir y borrado con confirmación",async()=>{
+await check("Menú de tres puntos cierra con Escape, fuera y al abrir otro",async()=>{const menus=page.locator("#o58Rows .o58Menu");const first=menus.nth(0),second=menus.nth(1);await first.locator("summary").click();assert(await first.evaluate(e=>e.open),"menú no abrió");await page.keyboard.press("Escape");assert(!(await first.evaluate(e=>e.open)),"Escape no cerró");await first.locator("summary").click();await page.locator(".o58ToolbarTitle").click();assert(!(await first.evaluate(e=>e.open)),"clic externo no cerró");await first.locator("summary").click();await second.locator("summary").click();await page.waitForTimeout(50);assert(!(await first.evaluate(e=>e.open))&&await second.evaluate(e=>e.open),"abrir otro no cerró el anterior");await page.locator(".o58ToolbarTitle").click()});
+await check("Vista previa M1 conserva editar, compartir y borrado sin duplicar",async()=>{
  await page.locator("#o58Rows .o58Photo").first().click();assert(await page.getByRole("dialog",{name:"Tu publicación"}).isVisible(),"modal no abre");
- for(const name of ["Editar producto","Duplicar ficha","Eliminar publicación"])assert(await page.getByRole("button",{name,exact:true}).isVisible(),name+" falta");
- assert(await page.getByRole("button",{name:/Compartir enlace/}).isVisible(),"compartir falta");
+ for(const name of ["Editar producto","Eliminar publicación"])assert(await page.getByRole("button",{name,exact:true}).isVisible(),name+" falta");assert(await page.getByRole("button",{name:"Duplicar ficha",exact:true}).count()===0,"Duplicar ficha visible");
+ assert(await page.getByRole("button",{name:/Compartir/}).isVisible(),"compartir falta");
  await page.getByRole("button",{name:"Eliminar publicación"}).click();assert(await page.getByRole("dialog").count()===1,"confirmación no aparece");
  await page.getByRole("button",{name:"Cancelar"}).click()
 });
@@ -152,6 +153,8 @@ await check("Confirmar elimina solo el borrador sintético",async()=>{
  await page.waitForFunction(()=>document.querySelector("#o58Rows")?.textContent.includes("No hay borradores"),{timeout:8000});
  assert(draftDeletes===1&&drafts.length===0,"delete endpoint no ejecutado")
 });
+await check("Edición de producto abre el mismo M3 con datos, foto y Actualizar",async()=>{await page.locator("#o58Rows .o58Menu summary").first().click();await page.getByRole("button",{name:"Editar producto"}).first().click();await page.waitForURL(/\/admin\/carga\/\?id=DW-SON-001&return=1/,{timeout:15000});await page.locator("#title").waitFor({state:"visible",timeout:15000});assert(await page.locator("#editorTitle").textContent()==="Editar producto","editor M3 no está en modo edición");assert(await page.locator("#publish").textContent()==="Actualizar","botón no cambió a Actualizar");assert(await page.locator("#title").inputValue()===product.name,"título no precargado");assert(await page.locator("#code").inputValue()===product.product_id&&await page.locator("#code").isDisabled()===false&&await page.locator("#code").isEditable()===false,"código permanente no protegido");assert(await page.locator("#description").inputValue()===product.description,"descripción no precargada");assert(await page.locator("#photos li").count()>=1,"fotos no precargadas");await page.goto(new URL("admin/",preview).href,{waitUntil:"domcontentloaded"});await page.locator("#o58Workspace").waitFor({state:"visible",timeout:15000})});
+await check("Logout invalida sesión y permite volver al acceso",async()=>{await page.getByRole("button",{name:"Cerrar sesión"}).click();await page.locator("#login").waitFor({state:"visible",timeout:10000});assert(mockAuthenticated===false,"la sesión simulada sigue activa");await page.locator("#loginUsername").fill("admin-lab");await page.locator("#loginPassword").fill("CertificacionLaboratorio2026!");await page.locator("#login button[type=submit]").click();await page.locator("#o58Workspace").waitFor({state:"visible",timeout:10000})});
 await check("Distribución móvil de B07 conserva encabezado y dos columnas",async()=>{
  await page.getByRole("button",{name:"Mis productos"}).click();await page.getByRole("button",{name:"Cuadrícula"}).click();
  await page.setViewportSize({width:390,height:844});
@@ -163,6 +166,7 @@ await check("Distribución móvil de B07 conserva encabezado y dos columnas",asy
  for(let i=0;i<cards.length;i++){const r=cards[i];assert(r.inside,"acciones separadas del contenido en móvil");assert(r.bottom>=10&&r.bottom<=18,"margen inferior móvil incorrecto: "+r.bottom);if(r.next!==undefined)assert(r.actionsBottom<=r.next,"botones invaden tarjeta siguiente en móvil")}
 });
 await check("Sin errores JavaScript ni respuestas HTTP fallidas",()=>assert(errors.length===0&&resourceFailures.length===0,JSON.stringify({errors,resourceFailures})));
+await mkdir("artifacts",{recursive:true});await page.setViewportSize({width:1852,height:895});await page.screenshot({path:"artifacts/m1-rectificado-escritorio.png",fullPage:false});await page.setViewportSize({width:390,height:844});await page.screenshot({path:"artifacts/m1-rectificado-movil.png",fullPage:false});
 await browser.close();
 console.log(JSON.stringify({sha,previewUrl,passed:pass.length,failed:fail.length,checks:pass,fail,resourceFailures}));
 if(fail.length)process.exitCode=1;

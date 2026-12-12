@@ -238,3 +238,57 @@
 #o58Workspace.grid .o58Bulk{margin-top:-16px}
 
 @media(min-width:1051px){#o58Workspace .o58Top .o58Search{flex:0 0 341px;width:341px;max-width:45%}}
+
+
+/* O58 B07: escala geométrica del prototipo y controles visuales solicitados */
+@media(min-width:821px){
+ #o58Workspace{grid-template-columns:403.93px minmax(0,1fr)}
+ #o58Workspace .o58Main{padding:19px 0 32px}
+ #o58Workspace .o58Top,#o58Workspace .o58List:not(.grid),#o58Workspace .o58ListingTitle{width:min(898px,calc(100% - 48px));max-width:898px;margin-left:auto;margin-right:auto}
+ #o58Workspace:not(.grid) .o58Item{height:auto;min-height:176px;padding:14px 19px;display:block}
+ #o58Workspace:not(.grid) .o58Row{grid-template-columns:148px minmax(0,1fr);gap:16px;min-height:148px;align-items:stretch;padding:0}
+ #o58Workspace:not(.grid) .o58Photo{width:148px;height:148px}
+ #o58Workspace:not(.grid) .o58Info{min-height:148px;display:flex;flex-direction:column}
+ #o58Workspace:not(.grid) .o58Actions{width:100%;margin:auto 0 0;align-self:stretch;flex:0 0 auto}
+}
+#o58Workspace .o58Header{height:65px;min-height:65px;display:flex;align-items:center;gap:20px}
+#o58Workspace .o58Header img{display:block;width:120px;height:42px;object-fit:contain;object-position:left center;background:transparent}
+#o58Workspace .o58Title{text-align:center;margin:4px 0 17px;font-size:24px;line-height:29px}
+#o58Workspace .o58Create{height:40px;min-height:40px;width:100%;align-self:stretch;margin:0 0 12px;background:#243a52!important;color:#7db5ff!important;text-align:center;justify-content:center}
+#o58Workspace .o58Header .o58Manage{width:auto;flex:0 0 auto;margin:0 14px 0 auto;min-width:230px;height:44px;min-height:44px;border-radius:999px!important;display:flex;align-items:center;justify-content:center;text-align:center}
+#o58Workspace .o58StatusFilters{display:grid;gap:4px;margin:14px 0 8px;padding:0;border:0;min-width:0}
+#o58Workspace .o58StatusFilters legend{padding:0;margin:0 0 6px;font-size:13px;color:#a7adb7}
+#o58Workspace .o58StatusChoice{position:relative;display:flex;align-items:center;gap:10px;min-height:40px;padding:5px 10px;border:1px solid transparent;border-radius:9px;color:#f4f5f7;cursor:pointer}
+#o58Workspace .o58StatusChoice input{position:absolute;opacity:0;width:1px;height:1px}
+#o58Workspace .o58StatusChoice:has(input:checked){background:#303741;border-color:#3b4652}
+#o58Workspace .o58StatusChoice:focus-within{outline:2px solid #0799f5;outline-offset:1px}
+#o58Workspace .o58StatusIcon{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border:1px solid #a7adb7;border-radius:50%;font-size:14px;line-height:1}
+#o58Workspace .o58StatusChoice:has(input:checked) .o58StatusIcon{background:#0799f5;border-color:#0799f5;color:white}
+#o58Workspace .o58ThemeSetting{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 8px 12px 53px;color:#a7adb7;font-size:13px}
+#o58Workspace .o58ThemeSetting select{min-height:36px;max-width:160px;background:#303741;color:#f4f5f7;border:1px solid #414750;border-radius:8px;padding:0 10px;font:inherit}
+#o58Workspace .o58LegacyTools{display:grid;gap:5px;margin:0 8px 10px 53px}
+#o58Workspace .o58LegacyLink{min-height:34px;padding:6px 9px;text-align:left;background:transparent;color:#a7adb7;border:0;border-radius:7px;font:inherit;font-size:13px}
+#o58Workspace .o58LegacyLink:hover{background:#303741;color:#f4f5f7}
+@media(max-width:820px){
+ #o58Workspace{grid-template-columns:1fr;grid-template-rows:65px auto minmax(0,1fr)}
+ #o58Workspace .o58Main{grid-column:1;grid-row:3;padding:14px 0 24px}
+ #o58Workspace .o58Header .o58Manage{min-width:0;width:44px;padding:0;font-size:0}
+ #o58Workspace .o58Header .o58Manage::before{content:"•••";font-size:18px}
+ #o58Workspace .o58Top,#o58Workspace .o58List:not(.grid),#o58Workspace .o58ListingTitle{width:calc(100% - 24px);max-width:none}
+ #o58Workspace .o58Side{grid-column:1;grid-row:2;max-height:none}
+ #o58Workspace .o58StatusFilters{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #o58Workspace .o58StatusFilters legend{grid-column:1/-1}
+ #o58Workspace .o58StatusChoice{justify-content:center;gap:6px;padding:5px 4px;font-size:13px}
+ #o58Workspace .o58ThemeSetting,#o58Workspace .o58LegacyTools{margin-left:8px}
+}
+#o58Workspace[data-theme="light"]{--o58-bg:#f2f4f7;--o58-card:#fff;--o58-text:#20242a;--o58-muted:#68717c;--o58-line:#d2d8df;background:#f2f4f7;color:#20242a}
+#o58Workspace[data-theme="light"] .o58Header,#o58Workspace[data-theme="light"] .o58Side{background:#fff!important;color:#20242a;border-color:#d2d8df}
+#o58Workspace[data-theme="light"] .o58Main{background:#f2f4f7!important;color:#20242a}
+#o58Workspace[data-theme="light"] .o58Top,#o58Workspace[data-theme="light"] .o58Item,#o58Workspace[data-theme="light"] .o58DraftRow{background:#fff!important;color:#20242a;border-color:#d2d8df}
+#o58Workspace[data-theme="light"] .o58Title,#o58Workspace[data-theme="light"] .o58Info h3,#o58Workspace[data-theme="light"] .o58Config,#o58Workspace[data-theme="light"] .o58NavButton{color:#20242a}
+#o58Workspace[data-theme="light"] .o58Meta,#o58Workspace[data-theme="light"] .o58Header span,#o58Workspace[data-theme="light"] .o58LegacyLink{color:#68717c}
+#o58Workspace[data-theme="light"] .o58Search input,#o58Workspace[data-theme="light"] .o58ThemeSetting select,#o58Workspace[data-theme="light"] .o58StatusChoice,#o58Workspace[data-theme="light"] .o58MenuList,#o58Workspace[data-theme="light"] .o58Confirm{background:#fff;color:#20242a;border-color:#d2d8df}
+#o58Workspace[data-theme="light"] .o58NavButton.selected,#o58Workspace[data-theme="light"] .o58StatusChoice:has(input:checked){background:#e4edf7;color:#20242a;border-color:#b7cce3}
+#o58Workspace[data-theme="light"] .o58Actions button,#o58Workspace[data-theme="light"] .o58Manage{background:#e2e6eb!important;color:#20242a!important}
+#o58Workspace[data-theme="light"] .o58Create{background:#243a52!important;color:#7db5ff!important}
+#o58Workspace[data-theme="light"] .o58ThemeSetting,#o58Workspace[data-theme="light"] .o58Config .o58GlobalDelivery{color:#68717c}

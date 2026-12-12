@@ -8,6 +8,10 @@ on:
       - "admin/index.html"
       - "admin/o58-workspace.css"
       - "admin/o58-workspace.js"
+      - "admin/panel.js"
+      - "functions/api/admin/prices.js"
+      - "test/o58-m1-availability-persistence.test.mjs"
+      - "release-integrity-o53.json"
       - "functions/api/admin/drafts/delete.js"
       - "tools/admin-m1-b07-e2e.mjs"
 
@@ -37,10 +41,23 @@ jobs:
         run: npm run verify:release
       - name: Verificar compilación del candidato
         run: npm run build
+      - name: Verificar persistencia de disponibilidad en SQLite aislada
+        run: node --test test/o58-m1-availability-persistence.test.mjs
       - name: Preparar Playwright Core
         run: npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.65.2
+      - name: Preparar capturas reales
+        run: mkdir -p artifacts
       - name: Certificar funciones y geometría M1 Boceto 07
         env:
           GITHUB_TOKEN: ${{ github.token }}
           CHROME_BIN: /usr/bin/google-chrome
         run: node tools/admin-m1-b07-e2e.mjs
+
+      - name: Publicar capturas finales
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-m1-b07
+          path: artifacts/m1-rectificado-*.png
+          if-no-files-found: warn
+          retention-days: 14
