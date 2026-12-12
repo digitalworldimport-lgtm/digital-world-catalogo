@@ -46,6 +46,8 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
 const context=await browser.newContext({viewport:{width:1852,height:895},deviceScaleFactor:1});
 const page=await context.newPage();
 const errors=[];page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+const chooseRadio=async(name,value)=>page.locator("label.o58FilterChoice").filter({has:page.locator(`input[name="${name}"][value="${value}"]`)}).click();
+await page.route("**/assets/logo-oficial.png",route=>route.fulfill({status:200,contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><rect width="2" height="2" fill="#1877f2"/></svg>'}));
 await page.route("**/api/admin/**",async route=>{
  const request=route.request(),url=new URL(request.url()),path=url.pathname,method=request.method();
  if(path==="/api/admin/auth"&&method==="GET")return reply(route,200,{configured:true,authenticated:mockAuthenticated,setup_available:false});
@@ -92,19 +94,19 @@ await check("Búsqueda, filtros, orden y limpieza operan",async()=>{
  await page.locator("#o58Search").fill("DW-SON-001");assert(await page.getByText(product.name,{exact:false}).count()>0,"búsqueda por código");
  await page.locator("#o58Search").fill("no-existe");assert(await page.locator("#o58Rows .o58Item").count()===0,"búsqueda vacía");
  await page.locator(".o58SidebarFilters .o58Clear").click();assert(await page.locator("#o58Search").inputValue()==="","limpieza búsqueda");
- await page.locator('input[name="o58Status"][value="available"]').check();assert(await page.getByText(product.name,{exact:false}).count()>0,"filtro disponible");
+ await chooseRadio("o58Status","available");assert(await page.getByText(product.name,{exact:false}).count()>0,"filtro disponible");
  assert(await page.getByText(product2.name,{exact:false}).count()===0,"agotado aparece como disponible");
- await page.locator('input[name="o58Status"][value="sold"]').check();assert(await page.getByText(product2.name,{exact:false}).count()>0,"filtro agotado");
- await page.locator('input[name="o58Sort"][value="name"]').check();assert(await page.locator("#o58Rows .o58Item").first().innerText().then(x=>x.includes("Amplificador de prueba 2")),"orden A-Z");
+ await chooseRadio("o58Status","sold");assert(await page.getByText(product2.name,{exact:false}).count()>0,"filtro agotado");
+ await chooseRadio("o58Sort","name");assert(await page.locator("#o58Rows .o58Item").first().innerText().then(x=>x.includes("Amplificador de prueba 2")),"orden A-Z");
  await page.locator(".o58SidebarFilters .o58Clear").click();assert(await page.locator('input[name="o58Status"][value="all"]').isChecked(),"borrar no restableció estado")
 });
 await check("Disponibilidad actualiza servicio y filtros",async()=>{
- await page.locator('input[name="o58Status"][value="available"]').check();
+ await chooseRadio("o58Status","available");
  await page.locator("#o58Rows .o58Actions button").first().click();
  assert(availabilityWrites===1,"PUT de disponibilidad no ejecutado");assert(await page.locator("#o58Rows .o58Item").count()===0,"tarjeta disponible no se actualizó")
 });
 await check("Vista de cuadrícula y selección masiva funcionan",async()=>{
- await page.locator('input[name="o58Status"][value="all"]').check();await page.getByRole("button",{name:"Cuadrícula"}).click();
+ await chooseRadio("o58Status","all");await page.getByRole("button",{name:"Cuadrícula"}).click();
  const columns=await page.locator("#o58Rows").evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(" ").length);assert(columns===5,"columnas escritorio "+columns);
  await page.getByRole("button",{name:"Administrar publicaciones"}).click();
  await page.locator("#o58Rows .o58Item").first().click();assert((await page.locator(".o58BulkCount").textContent()).includes("1"),"selección no contabilizada");

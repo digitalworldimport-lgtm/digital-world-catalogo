@@ -236,3 +236,5 @@
 #o58Workspace.managing:not(.grid) .o58Row{grid-template-columns:22px 148px minmax(0,1fr)}#o58Workspace.managing:not(.grid) .o58Pick{display:block}#o58Workspace.managing:not(.grid) .o58Actions{margin-left:208px}
 @media(max-width:1050px){#o58Workspace.managing:not(.grid) .o58Row{grid-template-columns:20px 132px minmax(0,1fr);gap:10px}#o58Workspace.managing:not(.grid) .o58Actions{margin-left:172px}}
 #o58Workspace.grid .o58Bulk{margin-top:-16px}
+
+#o58Workspace .o58Top .o58Search{flex:0 0 341px;width:341px;max-width:45%}
