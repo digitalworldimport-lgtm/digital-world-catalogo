@@ -17,8 +17,8 @@ test("el panel de carga acepta archivos por selector y arrastre sin alterar los 
  assert.match(app,/photos\.length>=10/);
  assert.match(app,/pixelFingerprint/);
  assert.doesNotMatch(app,/\bfetch\s*\(/);
- assert.match(app,/addEventListener\\('pointerdown'/);
- assert.match(app,/addEventListener\\('pointerup'/);
+ assert.ok(app.includes("addEventListener('pointerdown'"));
+ assert.ok(app.includes("addEventListener('pointerup'"));
  assert.match(css,/\.upload-zone\.drag-over/);
 });
 
