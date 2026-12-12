@@ -135,6 +135,7 @@ await check("Navegación de borradores y reapertura conservan estado",async()=>{
  assert(await page.locator("#title").inputValue()===draft.title,"no precargó borrador")
 });
 await page.goto(new URL("admin/",preview).href,{waitUntil:"domcontentloaded",timeout:30000});await page.locator("#o58Workspace").waitFor({state:"visible",timeout:15000});
+await page.getByRole("button",{name:"Mis productos",exact:true}).click();
 await check("Los botones quedan anclados al pie de cada tarjeta",async()=>{
  const rows=await page.locator("#o58Rows .o58Item").evaluateAll(cards=>cards.map(card=>{const info=card.querySelector(".o58Info"),actions=card.querySelector(".o58Actions"),r=card.getBoundingClientRect(),a=actions?.getBoundingClientRect();return{inside:!!info&&info.contains(actions),bottom:r.bottom-a?.bottom,next:card.nextElementSibling?.getBoundingClientRect().top,actionsBottom:a?.bottom}}));
  assert(rows.length>=2,"faltan tarjetas de prueba");
@@ -155,7 +156,7 @@ await check("Distribución móvil de B07 conserva encabezado y dos columnas",asy
  await page.setViewportSize({width:390,height:844});
  const g=await page.evaluate(()=>({header:document.querySelector(".o58Header").getBoundingClientRect().height,side:document.querySelector(".o58Side").getBoundingClientRect(),search:document.querySelector(".o58Search").getBoundingClientRect().width,cols:getComputedStyle(document.querySelector("#o58Rows")).gridTemplateColumns.split(" ").length,root:document.querySelector("#o58Workspace").getBoundingClientRect()}));
  assert(g.header===65&&g.side.width>=389&&g.side.x===0&&g.cols===2&&g.search>200&&g.search<=341,"geometría móvil "+JSON.stringify(g));
- await page.getByRole("button",{name:"Lista"}).click();
+ await page.getByRole("button",{name:"Lista",exact:true}).click();
  const cards=await page.locator("#o58Rows .o58Item").evaluateAll(xs=>xs.map(card=>{const info=card.querySelector(".o58Info"),actions=card.querySelector(".o58Actions"),r=card.getBoundingClientRect(),a=actions?.getBoundingClientRect();return{inside:!!info&&info.contains(actions),bottom:r.bottom-a?.bottom,next:card.nextElementSibling?.getBoundingClientRect().top,actionsBottom:a?.bottom}}));
  assert(cards.length>=2,"faltan tarjetas en lista móvil");
  for(let i=0;i<cards.length;i++){const r=cards[i];assert(r.inside,"acciones separadas del contenido en móvil");assert(r.bottom>=10&&r.bottom<=18,"margen inferior móvil incorrecto: "+r.bottom);if(r.next!==undefined)assert(r.actionsBottom<=r.next,"botones invaden tarjeta siguiente en móvil")}
