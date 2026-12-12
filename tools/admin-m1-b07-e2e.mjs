@@ -46,7 +46,7 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
 const context=await browser.newContext({viewport:{width:1852,height:895},deviceScaleFactor:1});
 const page=await context.newPage();
 const errors=[],resourceFailures=[];page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error"&&!m.text().includes("Failed to load resource"))errors.push(m.text())});page.on("response",r=>{if(r.status()>=400)resourceFailures.push({status:r.status(),url:r.url()})});
-const chooseRadio=async(name,value)=>{const target=page.locator("label.o58FilterChoice").filter({has:page.locator(`input[name="${name}"][value="${value}"]`)});if(!await target.isVisible()){const group=page.locator(".o58FilterGroup").filter({has:page.locator(`input[name="${name}"][value="${value}"]`)});await group.locator("summary").click()}await target.click()};
+const chooseRadio=async(name,value)=>{const target=page.locator("label.o58FilterChoice").filter({has:page.locator(`input[name="${name}"][value="${value}"]`)});if(!await target.isVisible()){const group=page.locator(".o58FilterGroup").filter({has:page.locator(`input[name="${name}"][value="${value}"]`)});await group.locator("summary").click()}const input=target.locator("input");if(!await input.isChecked())await input.check();assert(await input.isChecked(),`radio ${name}=${value} no quedó seleccionado`)};
 await page.route("**/assets/logo-oficial.png",route=>route.fulfill({status:200,contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><rect width="2" height="2" fill="#1877f2"/></svg>'}));
 await page.route("**/api/admin/**",async route=>{
  const request=route.request(),url=new URL(request.url()),path=url.pathname,method=request.method();
@@ -60,6 +60,8 @@ await page.route("**/api/admin/**",async route=>{
  if(path==="/api/admin/categories")return reply(route,200,{categories:[rootCategory,subCategory]});
  if(path==="/api/admin/o58-load"&&method==="PUT"){settingsWrites++;return reply(route,200,{ok:true,deliveryGlobal:request.postDataJSON().deliveryGlobal})}
  if(path==="/api/admin/o58-load")return reply(route,200,{deliveryGlobal:true,categories:[rootCategory,subCategory],products:[],drafts});
+ if(path==="/api/admin/settings"&&method==="GET")return reply(route,200,{deliveryGlobal:true});
+ if(path==="/api/admin/product-stats"&&method==="GET")return reply(route,200,{products:[],stats:[]});
  if(path==="/api/admin/drafts/delete"&&method==="POST"){drafts=drafts.filter(x=>x.draftId!==request.postDataJSON().draftId);draftDeletes++;return reply(route,200,{ok:true,deleted:true})}
  if(method==="OPTIONS")return route.fulfill({status:204});
  if(method!=="GET")return reply(route,200,{ok:true});
@@ -94,8 +96,7 @@ await check("Búsqueda, filtros, orden y limpieza operan",async()=>{
  await page.locator("#o58Search").fill("DW-SON-001");assert(await page.getByText(product.name,{exact:false}).count()>0,"búsqueda por código");
  await page.locator("#o58Search").fill("no-existe");assert(await page.locator("#o58Rows .o58Item").count()===0,"búsqueda vacía");
  await page.locator(".o58SidebarFilters .o58Clear").click();assert(await page.locator("#o58Search").inputValue()==="","limpieza búsqueda");
- await chooseRadio("o58Status","available");assert(await page.getByText(product.name,{exact:false}).count()>0,"filtro disponible");
- assert(await page.getByText(product2.name,{exact:false}).count()===0,"agotado aparece como disponible");
+ await chooseRadio("o58Status","available");await page.waitForFunction(()=>document.querySelector('input[name="o58Status"][value="available"]')?.checked,{timeout:5000});const shown=await page.locator("#o58Rows .o58Item").evaluateAll(xs=>xs.map(x=>({code:x.querySelector(".o58Meta")?.textContent,state:x.querySelectorAll(".o58Meta")[2]?.textContent})));assert(shown.some(x=>x.code===product.product_id),"filtro disponible no muestra producto: "+JSON.stringify(shown));assert(!shown.some(x=>x.code===product2.product_id),"agotado aparece como disponible: "+JSON.stringify(shown));
  await chooseRadio("o58Status","sold");assert(await page.getByText(product2.name,{exact:false}).count()>0,"filtro agotado");
  await chooseRadio("o58Sort","name");assert(await page.locator("#o58Rows .o58Item").first().innerText().then(x=>x.includes("Amplificador de prueba 2")),"orden A-Z");
  await page.locator(".o58SidebarFilters .o58Clear").click();assert(await page.locator('input[name="o58Status"][value="all"]').isChecked(),"borrar no restableció estado")
@@ -103,7 +104,7 @@ await check("Búsqueda, filtros, orden y limpieza operan",async()=>{
 await check("Disponibilidad actualiza servicio y filtros",async()=>{
  await chooseRadio("o58Status","available");
  await page.locator("#o58Rows .o58Actions button").first().click();
- assert(availabilityWrites===1,"PUT de disponibilidad no ejecutado");assert(await page.locator("#o58Rows .o58Item").count()===0,"tarjeta disponible no se actualizó")
+ await page.waitForFunction(()=>document.querySelectorAll("#o58Rows .o58Item").length===0,{timeout:8000});assert(availabilityWrites===1,"PUT de disponibilidad no ejecutado")
 });
 await check("Vista de cuadrícula y selección masiva funcionan",async()=>{
  await chooseRadio("o58Status","all");await page.getByRole("button",{name:"Cuadrícula"}).click();
@@ -150,7 +151,7 @@ await check("Distribución móvil de B07 conserva encabezado y dos columnas",asy
  const g=await page.evaluate(()=>({header:document.querySelector(".o58Header").getBoundingClientRect().height,side:document.querySelector(".o58Side").getBoundingClientRect(),search:document.querySelector(".o58Search").getBoundingClientRect().width,cols:getComputedStyle(document.querySelector("#o58Rows")).gridTemplateColumns.split(" ").length,root:document.querySelector("#o58Workspace").getBoundingClientRect()}));
  assert(g.header===65&&g.side.width>=389&&g.side.x===0&&g.cols===2&&g.search>200&&g.search<=341,"geometría móvil "+JSON.stringify(g))
 });
-await check("No hay errores de JavaScript en la interacción",()=>assert(errors.length===0,errors.join(" | ")));
+await check("Sin errores JavaScript ni respuestas HTTP fallidas",()=>assert(errors.length===0&&resourceFailures.length===0,JSON.stringify({errors,resourceFailures})));
 await browser.close();
 console.log(JSON.stringify({sha,previewUrl,passed:pass.length,failed:fail.length,checks:pass,fail,resourceFailures}));
 if(fail.length)process.exitCode=1;
