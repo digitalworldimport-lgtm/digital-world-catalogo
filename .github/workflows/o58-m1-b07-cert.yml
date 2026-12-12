@@ -1,0 +1,42 @@
+name: O58 M1 Boceto 07
+
+on:
+  push:
+    branches: [o58-m1-boceto07-20261212]
+    paths:
+      - ".github/workflows/o58-m1-b07-cert.yml"
+      - "admin/index.html"
+      - "admin/o58-workspace.css"
+      - "admin/o58-workspace.js"
+      - "functions/api/admin/drafts/delete.js"
+      - "tools/admin-m1-b07-e2e.mjs"
+
+permissions:
+  contents: read
+  checks: read
+
+jobs:
+  m1-b07:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exacto del laboratorio
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Comprobar Chrome preinstalado
+        run: google-chrome --version
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Preparar Playwright Core
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.65.2
+      - name: Certificar funciones y geometría M1 Boceto 07
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CHROME_BIN: /usr/bin/google-chrome
+        run: node tools/admin-m1-b07-e2e.mjs
