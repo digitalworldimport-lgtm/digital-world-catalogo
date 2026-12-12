@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ensayo temporal de atomicidad O58</title>
+<main style="font:16px system-ui;max-width:42rem;margin:3rem auto;padding:1rem">
+<h1>Ensayo temporal de atomicidad O58</h1>
+<p>Solo laboratorio: usa el borrador sintético autorizado, crea una modificación temporal dentro del mismo lote D1 y fuerza un error SQL. El servicio debe revertir el cambio. No toca esquema, producción ni otras fichas.</p>
+<button id="run" type="button">Ejecutar prueba temporal</button>
+<pre id="result" role="status" aria-live="polite"></pre>
+</main>
+<script>
+document.querySelector("#run").addEventListener("click",async()=>{
+ const button=document.querySelector("#run"),result=document.querySelector("#result");
+ button.disabled=true;result.textContent="Ejecutando…";
+ try{
+  const response=await fetch("/api/admin/o58-atomicity-test",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({draftId:"045c2549-ca0d-4d97-9576-880ba472fc3a",ack:"O58-LAB-ATOMICITY-ONLY"})});
+  const data=await response.json();result.textContent=JSON.stringify({status:response.status,...data},null,2);
+ }catch(error){result.textContent=String(error);}
+ finally{button.disabled=false;}
+});
+</script>

@@ -49,6 +49,11 @@
       "sha256": "d307249e79df297b5e5ee085369f4262ff5702553098898df5917f2236911a09"
     },
     {
+      "path": "admin/o58-atomicity-test.html",
+      "bytes": 1334,
+      "sha256": "0b6e9e3baeda0cffc486f1a78e70a603f352a9625911f58e381131ba947b9a02"
+    },
+    {
       "path": "admin/o58-workspace.css",
       "bytes": 11082,
       "sha256": "f8a2ddcd8b9a95ee9188a3e096069c8921962410929075d47a3d4b409a8db0ef"
@@ -2060,8 +2065,8 @@
     },
     {
       "path": "functions/api/admin/auth-core.js",
-      "bytes": 5604,
-      "sha256": "bb532ef3717021ea001590753c509f1126d0a44fe495513ccdbbbb85e59785e8"
+      "bytes": 6341,
+      "sha256": "a4a1f82ab414b04bf19ae5376d9ee0db21c4bbe5056e97d70cb9fed76a658988"
     },
     {
       "path": "functions/api/admin/auth.js",
@@ -2107,6 +2112,11 @@
       "path": "functions/api/admin/history.js",
       "bytes": 807,
       "sha256": "3ad87160fc1f835379a098a6d0de5ec296d04f70a715ccd0e2e20133e01287ab"
+    },
+    {
+      "path": "functions/api/admin/o58-atomicity-test.js",
+      "bytes": 2222,
+      "sha256": "00214e920d0ed2f8b36ef2dfd739263390c36ab67c55d033b2a64d542098af50"
     },
     {
       "path": "functions/api/admin/o58-guard.js",
