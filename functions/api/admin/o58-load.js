@@ -59,8 +59,8 @@ export async function onRequestPost({request,env}){
   if(!Array.isArray(p.ids)||p.ids.length<1||p.ids.length>25||p.ids.some(id=>typeof id!=="string"||!/^[a-f0-9]{64}$/.test(id)))return reject("Lista de medios inválida.");
   const ids=[...new Set(p.ids)];
   const statements=ids.map(id=>db.prepare(`DELETE FROM o58_media WHERE id=?
-   AND NOT EXISTS(SELECT 1 FROM catalog_products p WHERE p.image_path=('api/o58-media/'||?) OR json_valid(COALESCE(p.gallery_json,'[]'))=0 OR EXISTS(SELECT 1 FROM json_each(COALESCE(p.gallery_json,'[]')) WHERE value=('api/o58-media/'||?)))
-   AND NOT EXISTS(SELECT 1 FROM o58_drafts d,json_each(COALESCE(json_extract(d.payload,'$.photos'),'[]')) photo WHERE json_extract(photo.value,'$.path')=('api/o58-media/'||?))`).bind(id,id,id,id));
+   AND NOT EXISTS(SELECT 1 FROM catalog_products p WHERE p.image_path=('api/o58-media/'||?) OR json_valid(COALESCE(p.gallery_json,'[]'))=0 OR EXISTS(SELECT 1 FROM json_each(CASE WHEN json_valid(COALESCE(p.gallery_json,'[]'))=1 THEN p.gallery_json ELSE '[]' END) WHERE value=('api/o58-media/'||?)))
+   AND NOT EXISTS(SELECT 1 FROM o58_drafts d,json_each(CASE WHEN json_type(d.payload,'$.photos')='array' THEN json_extract(d.payload,'$.photos') ELSE '[]' END) photo WHERE photo.type='object' AND json_extract(photo.value,'$.path')=('api/o58-media/'||?))`).bind(id,id,id,id));
   try{
    const results=await db.batch(statements),deletedIds=ids.filter((_,i)=>Number(results[i]?.meta?.changes||0)>0);
    return json({ok:true,deletedIds,deletedCount:deletedIds.length,skippedCount:ids.length-deletedIds.length});
