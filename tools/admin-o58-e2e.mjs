@@ -130,7 +130,7 @@ await check("28 Lista O58 reaparece tras volver desde los módulos existentes",(
 await check("29 Lista O58 contiene producto de prueba",()=>page.locator("#o58Workspace").getByText(product.name,{exact:false}).count().then(n=>n>0));
 await page.locator("#o58Search").fill("DW-SON-001");
 await check("30 Búsqueda O58 localiza el código",()=>page.locator("#o58Workspace").getByText(product.name,{exact:false}).count().then(n=>n>0));
-await page.locator("#o58Search").fill("");await page.locator('input[name="o58Status"][value="available"]').check();
+await page.locator("#o58Search").fill("");await page.locator("#o58Workspace .o58FilterGroup").nth(1).locator("summary").click();await page.locator('input[name="o58Status"][value="available"]').check();
 await check("31 Filtro Disponible muestra la ficha activa",()=>page.locator("#o58Workspace").getByText(product.name,{exact:false}).count().then(n=>n>0));
 await page.locator("#o58Search").fill("no-existe-O58");await page.locator("#o58Workspace").getByRole("button",{name:/Borrar búsqueda/}).click();
 await check("48 Borrar búsqueda conserva filtro Disponible",async()=>await page.locator('input[name="o58Status"][value="available"]').isChecked()&&await page.locator("#o58Workspace").getByText(product.name,{exact:false}).count()>0);
