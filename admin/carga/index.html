@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111318">
 <title>Módulo de carga · Digital World Import</title>
-<link rel="stylesheet" href="style.css?v=o58-v13-5">
+<link rel="stylesheet" href="style.css?v=o58-m3-v13-visual-1">
 <script src="/admin/network.js?v=o58-network-1"></script>
 </head>
 <body>
@@ -21,42 +21,51 @@
 </header>
 <main id="workspace" class="workspace">
   <aside class="editor" aria-label="Editor de producto">
-    <div class="editor-scroll">
-      <div class="editor-heading">
-        <div><p class="eyebrow">CATÁLOGO</p><h1 id="editorTitle">Crear producto</h1></div>
-        <button id="draft" class="quiet-button" type="button">Guardar borrador</button>
-      </div>
+    <div class="editor-heading">
+      <div class="heading"><p class="crumb">Catálogo</p><h1 id="editorTitle">Crear producto</h1></div>
+      <button id="draft" class="quiet-button" type="button">Guardar borrador</button>
+    </div>
+    <div id="fields" class="editor-scroll">
       <button id="previewToggle" class="preview-toggle" type="button" aria-expanded="false" aria-controls="previewPanel">Ver vista previa</button>
       <form id="form">
-        <fieldset class="photo-fieldset">
-          <legend>Fotografías <span id="photoCount">0 / 10</span></legend>
-          <label class="upload-zone" for="upload"><span class="upload-icon" aria-hidden="true">＋</span><strong>Arrastra fotos o haz clic para agregarlas</strong><span>PNG, JPG o WebP · hasta 10 imágenes</span></label>
+        <fieldset class="photo-fieldset section">
+          <legend>Fotografías · <span id="photoCount">0/10</span> · Hasta 10 fotos.</legend>
+          <label class="upload-zone" for="upload"><span class="upload-icon" aria-hidden="true">＋</span><strong>Agregar fotos</strong><span>o arrastra y suelta</span></label>
           <input id="upload" class="file-input" type="file" accept="image/png,image/jpeg,image/webp" multiple>
-          <p id="driveStatus" role="status" aria-live="polite">Las fotos se guardan en el catálogo; Google Drive no es necesario.</p>
-          <button id="cleanupMedia" class="quiet-button" type="button">Revisar medios huérfanos</button>
-          <p id="mediaCleanupStatus" class="field-hint" role="status" aria-live="polite"></p>
           <ol id="photos" aria-label="Fotos del producto en orden"></ol>
-          <p class="field-hint">La primera foto será la portada. Arrastra las miniaturas para cambiar el orden. Las fotos duplicadas se avisan, pero no impiden guardar.</p>
+          <p class="field-hint">PNG, JPG o WebP. La primera foto es la portada. Arrastra para ordenar.</p>
+          <details class="media-tools">
+            <summary>Gestión de medios</summary>
+            <p id="driveStatus" role="status" aria-live="polite">Las fotos se guardan en el catálogo; Google Drive no es necesario.</p>
+            <button id="cleanupMedia" class="quiet-button" type="button">Revisar medios huérfanos</button>
+            <p id="mediaCleanupStatus" class="field-hint" role="status" aria-live="polite"></p>
+          </details>
         </fieldset>
-        <label>Título <input id="title" autocomplete="off" maxlength="100" placeholder="Nombre del producto"><output id="titleCount">0 / 100 caracteres</output></label><p class="field-hint">Puedes crear la ficha manualmente o pegar el contenido preparado con ChatGPT; ambos usan este mismo flujo.</p>
-        <div class="field-row">
-          <label>Precio regular <input id="regular" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="A consultar"></label>
-          <label>Precio promocional <input id="promo" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Opcional"></label>
-        </div>
-        <label>Categoría <select id="category"><option value="">Sin categoría</option></select></label>
-        <label>Subcategoría <select id="subcategory"><option value="">Sin subcategoría</option></select></label>
-        <details class="detail-fields" open><summary>Detalles</summary>
-          <label>Código permanente <input id="code" autocomplete="off" placeholder="DW-SON-090"></label>
-          <label>Delivery de este producto <select id="delivery"><option value="none">No mostrar</option><option value="ask">A consultar</option><option value="available">Disponible</option><option value="custom">Personalizado</option></select></label>
-          <label id="deliveryCustomWrap" hidden>Condiciones de delivery <input id="deliveryCustom" maxlength="120" placeholder="Costo, zona o condición"></label>
-        </details>
-        <label class="description-label" for="description">Descripción <output id="count">0 caracteres</output></label>
-        <textarea id="description" rows="7" aria-describedby="count" placeholder="Escribe la información del producto"></textarea>
-        <label>Disponibilidad <select id="available"><option value="true">Disponible</option><option value="false">Agotado</option></select></label>
-        <p id="message" role="status" aria-live="polite"></p>
+        <section class="section product-fields">
+          <h2 class="fb-section-title">Información del producto</h2>
+          <p class="fb-help">El título y al menos una fotografía son obligatorios.</p>
+          <label class="fb-field">Título <input id="title" autocomplete="off" maxlength="100" placeholder="Nombre del producto"></label>
+          <output id="titleCount" class="fb-counter">0/100</output>
+          <p class="field-hint">Puedes crear la ficha manualmente o pegar el contenido preparado con ChatGPT; ambos usan este mismo flujo.</p>
+          <label class="fb-field">Precio regular <input id="regular" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="A consultar"></label>
+          <label class="fb-field">Precio promocional <input id="promo" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Opcional"></label>
+          <label class="fb-field">Categoría <select id="category"><option value="">Sin categoría</option></select></label>
+          <label class="fb-field">Subcategoría <select id="subcategory"><option value="">Sin subcategoría</option></select></label>
+          <details class="detail-fields fb-details" open><summary>Detalles</summary>
+            <div class="fb-details-inner">
+              <label class="fb-field">Código permanente <input id="code" autocomplete="off" placeholder="DW-SON-090"></label>
+              <label class="fb-field">Delivery de este producto <select id="delivery"><option value="none">No mostrar</option><option value="ask">A consultar</option><option value="available">Disponible</option><option value="custom">Personalizado</option></select></label>
+              <label id="deliveryCustomWrap" class="fb-field" hidden>Condiciones de delivery <input id="deliveryCustom" maxlength="120" placeholder="Costo, zona o condición"></label>
+            </div>
+          </details>
+        </section>
+        <section class="section description-fields">
+          <label class="fb-field description-field" for="description"><span class="description-label">Descripción <output id="count">0 caracteres</output></span><textarea id="description" rows="7" aria-describedby="count" placeholder="Escribe la información del producto"></textarea></label>
+          <label class="fb-field">Disponibilidad <select id="available"><option value="true">Disponible</option><option value="false">Agotado</option></select></label>
+        </section>
       </form>
     </div>
-    <div class="editor-footer"><button id="publish" class="primary-button" type="button">Publicar</button></div>
+    <div class="editor-footer"><p id="message" role="status" aria-live="polite"></p><button id="publish" class="primary-button" type="button">Publicar</button></div>
   </aside>
 
   <section id="previewPanel" class="preview-panel" aria-label="Vista previa de la ficha">
@@ -70,13 +79,18 @@
         <ol id="previewThumbnails" class="preview-thumbnails" aria-label="Fotografías del carrusel"></ol>
       </div>
       <div class="preview-info">
-        <div class="seller-line"><span class="brand-mark small-mark">DW</span><strong>Digital World Import</strong></div>
-        <p id="pvCategory" class="preview-category">Categoría</p>
-        <h3 id="pvTitle">Título del producto</h3>
-        <p id="pvCode" class="preview-code">Código permanente</p>
-        <div id="pvPrice" class="preview-price">A consultar</div>
-        <p id="pvDelivery" class="preview-delivery" hidden>🚚 Delivery · A consultar</p>
-        <section class="preview-description"><h4>Descripción</h4><p id="pvDesc" class="description-placeholder">La descripción aparecerá aquí.</p></section>
+        <div class="seller-line" aria-hidden="true"><span class="brand-mark small-mark">DW</span><strong>Digital World Import</strong></div>
+        <p id="pvCategory" class="preview-category" aria-hidden="true">Categoría</p>
+        <div class="dw-top">
+          <h3 id="pvTitle">Título del producto</h3>
+          <p id="pvCode" class="preview-code">Código permanente</p>
+          <div id="pvPrice" class="preview-price">A consultar</div>
+          <p id="pvDelivery" class="preview-delivery" hidden>🚚 Delivery · A consultar</p>
+          <h4 class="preview-description-heading">Descripción</h4>
+        </div>
+        <div class="dw-description-scroll" tabindex="0" role="region" aria-label="Descripción de la vista previa, desplazamiento independiente">
+          <p id="pvDesc" class="preview-description-text description-placeholder">La descripción aparecerá aquí.</p>
+        </div>
         <div class="preview-actions" aria-label="Acciones de muestra">
           <button type="button" aria-disabled="true" aria-label="Favoritos" title="Favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.5c0 4-8.8 9-8.8 9s-8.8-5-8.8-9a4.5 4.5 0 0 1 8.8-1.2 4.5 4.5 0 0 1 8.8 1.2z"></path></svg></button>
           <button type="button" aria-disabled="true" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5L3 20.6l1.3-4.8a8.5 8.5 0 1 1 16.2-4z"></path><path d="M9.1 7.5c-.5-.7-1.4-.5-1.8.2-.7 1.1.2 3.3 2.2 5.3s4.2 2.9 5.3 2.2c.7-.4.9-1.3.2-1.8l-1.4-.9c-.4-.3-.8-.1-1.1.2l-.5.5c-1.4-.6-2.6-1.8-3.2-3.2l.5-.5c.3-.3.5-.7.2-1.1z"></path></svg></button>
@@ -91,6 +105,6 @@
   </section>
 </main>
 <dialog id="exitDialog" class="exit-dialog"><p>Hay cambios sin guardar.</p><div><button id="exitSave" type="button">Guardar borrador</button><button id="exitDiscard" type="button">Descartar cambios</button><button id="exitContinue" type="button">Seguir editando</button></div></dialog>
-<script type="module" src="app.js?v=o58-v14-independent"></script>
+<script type="module" src="app.js?v=o58-m3-v13-visual-1"></script>
 </body>
 </html>

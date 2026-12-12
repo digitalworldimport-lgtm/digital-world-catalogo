@@ -60,7 +60,8 @@
 @media(max-width:700px){.preview-heading{display:grid;grid-template-columns:1fr auto;gap:8px}.preview-device{grid-column:1;grid-row:1;justify-self:start;order:initial}.back-button{grid-column:2;grid-row:1;justify-self:end}.live-indicator{grid-column:1/-1;grid-row:2;justify-self:end}}
 
 /* O58 · integración visual Panel 3 V13 sobre la estructura funcional certificada. */
-:root{font-family:Arial,Helvetica,sans-serif;--panel-width:clamp(280px,22vw,430px)}
+:root{--panel-width:clamp(280px,22vw,430px)}
+.editor,.preview-info{font-family:Arial,Helvetica,sans-serif}
 .editor-scroll{padding-left:16px;padding-right:16px}
 #photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;overflow:visible;margin:10px 0;padding:0;scrollbar-width:none}
 #photos li{min-width:0;width:100%;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;flex:none}
@@ -162,3 +163,95 @@
 /* O58: interacción de arrastre accesible por puntero y touch. */
 #photos li img{cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none}
 #photos li img:active{cursor:grabbing}
+
+
+/* O58 V13 — mapeo fiel de la maqueta congelada a la estructura funcional de M3. */
+:root{font-family:Arial,Helvetica,sans-serif;--panel-width:clamp(280px,22vw,430px)}
+.editor-heading{flex:0 0 90px;height:90px;margin:0;padding:14px 16px 10px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:5px;align-content:start}
+.editor-heading .heading{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start;min-width:0}
+.editor-heading .crumb{margin:0;color:#a7adb7;font-size:12px;line-height:16px}
+.editor-heading h1{margin:3px 0 0;font-size:24px;line-height:26px;max-width:none}
+.editor-heading #draft{justify-self:end;align-self:start;margin:0;padding:0;background:none;border:0;color:#8ec8ff;font-size:14px;line-height:16px;font-weight:600}
+.editor-scroll{flex:1;min-height:0;max-height:none;margin:0;padding:0 16px 20px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#50545c transparent}
+#form{margin:0;padding:0}
+#form .section{border:0;padding:0;margin:0 0 18px}
+#form .photo-fieldset{min-width:0;margin:0 0 18px;padding:0;border:0}
+#form .photo-fieldset legend{width:100%;padding:0 0 8px;border-bottom:1px solid #343941;font-size:15px;line-height:20px;font-weight:700}
+#form .photo-fieldset legend span{float:none;color:#a7adb7;font-size:14px;font-weight:400}
+#form .upload-zone{width:100%;height:168px;min-height:168px;margin:12px 0 9px;padding:1px 6px;border:1px solid #626975;border-radius:4px;background:#202329;gap:7px}
+#form .upload-icon{width:40px;height:40px;font-size:26px}
+#form .upload-zone strong{font-size:16px;line-height:20px}
+#form .upload-zone>span:last-child{color:#a7adb7;font-size:14px;line-height:19px;font-weight:400}
+#form #photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;overflow:visible;list-style:none;margin:10px 0;padding:0;scrollbar-width:thin}
+#form #photos li{position:relative;display:block;width:100%;min-width:0;min-height:0;aspect-ratio:3/4;overflow:hidden;padding:0;border:1px solid #414650;border-radius:6px;background:#101216}
+#form #photos li img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;border-radius:0;background:#101216}
+#form #photos li span{position:absolute;left:0;right:0;bottom:0;display:block;padding:3px 4px;background:#000b;color:#f4f5f7;font-size:11px;line-height:15px;text-align:center}
+#form #photos li button{position:absolute;z-index:1;display:grid;place-items:center;min-width:24px;min-height:24px;padding:2px 5px;border:1px solid #4c525b;border-radius:5px;background:#17191de8;color:#f4f5f7;font-size:12px;line-height:16px}
+#form #photos li button:nth-of-type(1){top:4px;left:4px}
+#form #photos li button:nth-of-type(2){top:4px;left:32px}
+#form #photos li button:nth-of-type(3){left:4px;bottom:22px;width:calc(100% - 8px)}
+#form #photos li button:nth-of-type(4){top:4px;right:4px;width:24px;padding:0}
+#form .field-hint{margin:7px 0 12px;color:#a7adb7;font-size:14px;line-height:19px}
+#form .fb-section-title{margin:0 0 4px;font-size:17px;line-height:22px;font-weight:700}
+#form .fb-help{margin:0 0 12px;color:#a7adb7;font-size:14px;line-height:20px}
+#form .fb-field{position:relative;display:block;min-width:0;min-height:56px;margin:0 0 16px;padding:8px 15px 0;border:1px solid #414650;border-radius:12px;background:#202329;color:#d9dce1;font-size:12px;line-height:16px;font-weight:400;overflow:hidden}
+#form .fb-field:focus-within{border-color:#0799f5;box-shadow:0 0 0 1px #0799f5}
+#form .fb-field>input,#form .fb-field>select{display:block;width:100%;height:34px;min-height:34px;margin:0;padding:0 0 7px;border:0;border-radius:0;background:transparent;color:#f4f5f7;font-size:15px;line-height:20px;box-shadow:none;outline:none}
+#form .fb-field>select{padding-right:12px}
+#form .fb-field input::placeholder,#form textarea::placeholder{color:#8b919a}
+#form .fb-counter{display:block;margin:-10px 0 16px;text-align:right;color:#a7adb7;font-size:12px;line-height:16px;font-weight:400}
+#form .product-fields .field-hint{margin:-8px 0 12px;font-size:12px;line-height:17px}
+#form .product-fields .fb-field:last-child{margin-bottom:16px}
+#form .detail-fields{margin:0 0 16px;border:1px solid #414650;border-radius:12px;background:transparent;overflow:hidden}
+#form .detail-fields summary{padding:15px;font-size:16px;line-height:20px;font-weight:700;cursor:pointer}
+#form .fb-details-inner{padding:0 12px 2px}
+#form .fb-details-inner .fb-field{margin-bottom:12px}
+#form .description-field{min-height:0;height:auto;padding:8px 15px 0}
+#form .description-label{display:flex;justify-content:space-between;align-items:center;margin:0;padding:0;color:#a7adb7;font-size:12px;line-height:16px;font-weight:400}
+#form .description-label output{font-size:12px;color:#a7adb7;font-weight:400}
+#form .description-field textarea{display:block;width:100%;height:168px;min-height:168px;max-height:168px;margin:0;padding:8px 0 9px;border:0;border-radius:0;background:transparent;color:#f4f5f7;font-size:15px;line-height:20px;resize:none;overflow:auto;overscroll-behavior:contain;scrollbar-color:#50545c transparent}
+#form .media-tools{margin:4px 0 0;border:0;color:#a7adb7;font-size:12px}
+#form .media-tools summary{cursor:pointer;padding:5px 0}
+#form #driveStatus{margin:4px 0;color:#a7adb7;font-size:12px;line-height:17px}
+#form #cleanupMedia{padding:4px 0;font-size:12px}
+#form #mediaCleanupStatus{margin:4px 0}
+.editor-footer{flex:0 0 90px;position:relative;bottom:auto;margin:0;padding:12px 16px;background:#17191d;border-top:1px solid #343941;backdrop-filter:none}
+#message{min-height:15px;margin:0 0 8px;color:#a7adb7;font-size:12px;line-height:15px}
+#message.error{color:#ff8e92!important}
+.primary-button{min-height:42px;border-radius:6px;background:#0799f5;font-size:16px;font-weight:600}
+.preview-info{display:flex;flex-direction:column;min-width:0;height:100%;min-height:0;max-height:100%;padding:16px;background:#121418;overflow:hidden;scrollbar-width:thin;scrollbar-color:#50545c transparent}
+.preview-info .seller-line,.preview-info .preview-category{display:none!important}
+.preview-info .dw-top{flex:none;min-width:0}
+.preview-info #pvTitle{display:block;margin:0 0 3px;color:#f4f5f7;font-size:24px;line-height:27px;font-weight:700;overflow-wrap:anywhere}
+.preview-info #pvCode{margin:0 0 8px;color:#a7adb7;font-size:13px;line-height:17px;font-weight:400}
+.preview-info #pvPrice{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0;color:#f4f5f7;font-size:16px;line-height:29px;font-weight:400}
+.preview-info #pvPrice .promo-caption{flex:0 0 100%;color:#ff8215;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.02em}
+.preview-info #pvPrice del{color:#a7adb7;font-size:15px;line-height:20px;font-weight:400}
+.preview-info #pvPrice strong{color:#ff8215;font-size:24px;line-height:29px;font-weight:700}
+.preview-info #pvPrice .savings{color:#42db7c;font-size:12px;line-height:16px;font-weight:600}
+.preview-info #pvDelivery{margin:5px 0 8px;color:#42db7c;font-size:13px;line-height:17px;font-weight:700;overflow-wrap:anywhere}
+.preview-info .preview-description-heading{margin:8px 0 5px;color:#f4f5f7;font-size:17px;line-height:22px;font-weight:700}
+.preview-info .dw-description-scroll{flex:1;min-height:30px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#50545c transparent;touch-action:pan-y}
+.preview-info .preview-description-text{margin:0;padding-right:4px;color:#a7adb7;font-size:14px;line-height:20px;white-space:pre-wrap;overflow-wrap:anywhere}
+.preview-info .description-placeholder{color:#a7adb7!important}
+.preview-info .preview-actions{position:static;flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0;padding:12px 0 0;background:#121418;border-top:1px solid #343941}
+.preview-info .preview-actions button{display:grid;place-items:center;min-width:0;min-height:37px;padding:8px 0;border:0;border-radius:0;background:transparent;color:#f4f5f7;font-size:21px}
+.preview-info .preview-actions button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.preview-info .preview-actions .preview-buy{grid-column:1/-1;min-height:44px;margin:0;padding:1px 6px;border-radius:6px;background:#0799f5;color:#fff;font-size:16px;font-weight:700}
+.preview-info .preview-position{flex:none;margin:0;padding:8px 0 0;text-align:right;color:#a7adb7;font-size:11px;line-height:20px}
+@media(max-width:700px){
+.editor-heading{height:90px;flex-basis:90px;padding:12px 15px 10px}
+.editor-scroll{padding:0 15px 20px}
+.editor-heading h1{font-size:22px;line-height:26px}
+#form .field-row{grid-template-columns:1fr;gap:0}
+#form .upload-zone{height:168px;min-height:168px}
+.editor-footer{flex-basis:90px;padding:9px 15px max(9px,env(safe-area-inset-bottom))}
+.primary-button{min-height:42px}
+.preview-info{height:auto;min-height:0;max-height:none;padding:12px 14px;overflow:visible}
+.preview-info #pvTitle{font-size:20px;line-height:23px}
+.preview-info #pvPrice{font-size:22px;line-height:27px}
+.preview-info #pvPrice strong{font-size:22px;line-height:27px}
+.preview-info .dw-description-scroll{flex:0 1 auto;min-height:30px;max-height:min(42dvh,300px);overflow-y:auto}
+.preview-info .preview-actions{margin-top:8px;padding-top:6px}
+.preview-info .preview-actions .preview-buy{min-height:44px}
+}

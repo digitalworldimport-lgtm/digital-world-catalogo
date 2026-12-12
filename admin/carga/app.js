@@ -122,12 +122,12 @@ uploadZone.ondrop=event=>{event.preventDefault();uploadZone.classList.remove('dr
 function render(){
   const desc=$('description').value;
   $('previewPanel').classList.toggle('preview-phone-mode',previewDevice==='phone');$('previewComputer').setAttribute('aria-pressed',String(previewDevice==='computer'));$('previewPhone').setAttribute('aria-pressed',String(previewDevice==='phone'));
-  $('count').textContent=desc.length+' caracteres';$('titleCount').textContent=$('title').value.length+' / 100 caracteres';$('titleCount').className=$('title').value.length>100?'error':'';
+  $('count').textContent=desc.length+' caracteres';$('titleCount').textContent=$('title').value.length+'/100';$('titleCount').className=$('title').value.length>100?'error':'';
   $('draft').disabled=$('publish').disabled=$('upload').disabled=busy;
   $('editorTitle').textContent=editing?'Editar producto':'Crear producto';
   $('publish').textContent=editing?'Actualizar':'Publicar';
   $('pvTitle').textContent=$('title').value||'Título del producto';
-  $('pvCode').textContent=$('code').value?'Código: '+$('code').value:'Código permanente';
+  $('pvCode').textContent='Código permanente';
   $('pvCategory').textContent=$('category').selectedOptions[0]?.textContent||'Categoría';
   const catalogProducts=saved.filter(item=>item.state==='Existente');
   const position=catalogProducts.findIndex(item=>item.id===id);

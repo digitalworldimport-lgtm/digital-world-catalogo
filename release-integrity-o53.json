@@ -20,18 +20,18 @@
     },
     {
       "path": "admin/carga/app.js",
-      "bytes": 26587,
-      "sha256": "5e835e0d209c6a45c808b7d95898df803b1373c3679b1471f7df16d4240d896b"
+      "bytes": 26530,
+      "sha256": "5d18994d0a340e9eed7fbcebece6eac931fb20c7d6f03d6ec62e3117236051f7"
     },
     {
       "path": "admin/carga/index.html",
-      "bytes": 8699,
-      "sha256": "49603583a02e916d72d47dd23c7c6c1395761c799ac4572f69d552a7bb89079e"
+      "bytes": 9599,
+      "sha256": "dc7a5c682bb2714445604f9b5a9274ec9525a23e8642745e6d3d98f5c0b96704"
     },
     {
       "path": "admin/carga/style.css",
-      "bytes": 26279,
-      "sha256": "cbf38c8c3fded60c48252af904dc5a26b9d632587ea1c512114b50e0c6b80801"
+      "bytes": 35729,
+      "sha256": "d126945cb72155a9a9f22532d55d95a14df2fcd73a11c6734b959e00e82e56dc"
     },
     {
       "path": "admin/carga/v13-logo.png",
