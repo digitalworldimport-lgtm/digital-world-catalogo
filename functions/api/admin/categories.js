@@ -79,7 +79,7 @@ export async function onRequestDelete({request,env}){
   if(staticProducts.some(x=>x.category===before.label||x.category===parent?.label))return json({error:"No se puede eliminar: hay productos asociados a esta categoría."},409);
   await env.CATALOG_DB.batch([
    env.CATALOG_DB.prepare("DELETE FROM catalog_categories WHERE category_id=?").bind(id),
-   env.CATALOG_DB.prepare("INSERT INTO catalog_content_history(module,entity_type,entity_id,before_json,after_json,changed_by,change_reason) VALUES('Categorías','category',?,?,NULL,?,?)").bind(id,JSON.stringify(before),actor,p.reason.trim())
+   env.CATALOG_DB.prepare("INSERT INTO catalog_content_history(module,entity_type,entity_id,before_json,after_json,changed_by,change_reason) VALUES('Categorías','category',?,?,?,?,?)").bind(id,JSON.stringify(before),JSON.stringify({deleted:true,category_id:before.category_id,parent_id:before.parent_id,label:before.label,sort_order:before.sort_order,active:before.active}),actor,p.reason.trim())
   ]);
   return json({ok:true,deleted:id})
  }catch{return json({error:"No se pudo eliminar la categoría."},503)}
