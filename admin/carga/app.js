@@ -188,7 +188,10 @@ function render(){
   if(photos.length>0&&photos.length<10){
     const li=document.createElement('li');li.className='add-photo-item';
     const add=button('',()=>{if(!busy)$('upload').click();});
-    const icon=document.createElement('span');icon.className='add-photo-icon';icon.setAttribute('aria-hidden','true');icon.textContent='＋';
+    const icon=document.createElement('span');icon.className='add-photo-icon';icon.setAttribute('aria-hidden','true');
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+    const frame=document.createElementNS('http://www.w3.org/2000/svg','rect');frame.setAttribute('x','3.5');frame.setAttribute('y','6');frame.setAttribute('width','14');frame.setAttribute('height','14');frame.setAttribute('rx','2');
+    const extra=document.createElementNS('http://www.w3.org/2000/svg','path');extra.setAttribute('d','M7 6V4.5A1.5 1.5 0 0 1 8.5 3h11A1.5 1.5 0 0 1 21 4.5v11a1.5 1.5 0 0 1-1.5 1.5H18M10.5 13h6m-3-3v6');svg.append(frame,extra);icon.append(svg);
     const label=document.createElement('span');label.textContent='Agregar foto';add.append(icon,label);
     add.className='add-photo-button';add.setAttribute('aria-label','Agregar foto');add.disabled=busy;
     li.append(add);$('photos').append(li);
