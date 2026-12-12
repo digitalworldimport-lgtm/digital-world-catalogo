@@ -2035,8 +2035,8 @@
     },
     {
       "path": "catalog-view.js",
-      "bytes": 1207,
-      "sha256": "8f8fd3d1701c8acb57433e6d06aaf5676e12ab269d405627c22cf1ca87a1acd3"
+      "bytes": 1281,
+      "sha256": "9e12a130c00136874bf377210be5aef8f5e4251df73e70936c8a7e44a72ee786"
     },
     {
       "path": "docs/ORDEN44-ACTIVACION-Y-REVERSIÓN.md",
@@ -2196,7 +2196,7 @@
     {
       "path": "index.html",
       "bytes": 25772,
-      "sha256": "f9aff71c81fd466ec664b942d901e935b04d7db3ba4c443326a95c2e897b12c8"
+      "sha256": "fc73259b1377f3de88330dd3ebd2045b3077aaf8594e0fd222e4df776a02c87a"
     },
     {
       "path": "lib/o58-drive.js",
@@ -2306,7 +2306,7 @@
     {
       "path": "service-worker.js",
       "bytes": 2813,
-      "sha256": "854dfaf9f1ec7f16f320d9761f7136bf3536c30d32f6bb663da2502070417905"
+      "sha256": "32f0d1c6b7cb7353ef1ab0a7f0f0da8db6c596f4fc178f0273480875d2ac16ff"
     },
     {
       "path": "styles.css",
@@ -2475,8 +2475,8 @@
     },
     {
       "path": "tools/admin-m1-b07-e2e.mjs",
-      "bytes": 28555,
-      "sha256": "50d380fa37e133b38770bfcbdfd701a72eed8ab8b888bbbdcaa3a78e44e0c919"
+      "bytes": 28212,
+      "sha256": "ae9ff0f36af31ac39a5c9b204ab0908a7b0981ede39d82f59c597e605c530545"
     },
     {
       "path": "tools/admin-o58-e2e.mjs",
