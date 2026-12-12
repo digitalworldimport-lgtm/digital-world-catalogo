@@ -275,8 +275,8 @@
 #form #photos .add-photo-button span{position:static;inset:auto;width:auto;padding:0;background:transparent;color:inherit;font-size:inherit;line-height:inherit;text-align:center}
 #form .upload-zone{height:168px;min-height:168px;border-style:solid;border-radius:4px}
 #form .upload-zone>span:last-child{color:#a7adb7;font-size:14px;line-height:19px;font-weight:400}
-#editor-scroll>.media-tools{margin:0 0 18px;padding:8px 12px;border:1px solid #343941;border-radius:8px;color:#a7adb7;font-size:12px}
-#editor-scroll>.media-tools summary{cursor:pointer;padding:3px 0}
+.editor-scroll>.media-tools{margin:0 0 18px;padding:8px 12px;border:1px solid #343941;border-radius:8px;color:#a7adb7;font-size:12px}
+.editor-scroll>.media-tools summary{cursor:pointer;padding:3px 0}
 
 /* La ficha derecha desplaza su contenido completo sin mover el visor fotográfico. */
 .preview-info{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#50545c transparent}
