@@ -22,8 +22,8 @@ assert(preview.hostname.endsWith(".digital-world-catalogo-v2-lab.pages.dev"),"El
 await check("El preview coincide con el SHA aislado",()=>assert(run.head_sha===sha&&run.conclusion==="success","Despliegue no verificado"));
 const htmlResponse=await fetch(new URL("admin/",preview));
 const html=await htmlResponse.text();
-await check("El administrador referencia los activos B07",()=>assert(htmlResponse.ok&&html.includes("o58-m1-19")&&html.includes("o58-workspace.js"),"HTML/versión de activos no coincide"));
-for(const [url,path] of [["admin/o58-workspace.js?v=o58-m1-19","admin/o58-workspace.js"],["admin/o58-workspace.css?v=o58-m1-19","admin/o58-workspace.css"]]){
+await check("El administrador referencia los activos B07",()=>assert(htmlResponse.ok&&html.includes("o58-m1-20")&&html.includes("o58-workspace.js"),"HTML/versión de activos no coincide"));
+for(const [url,path] of [["admin/o58-workspace.js?v=o58-m1-20","admin/o58-workspace.js"],["admin/o58-workspace.css?v=o58-m1-20","admin/o58-workspace.css"]]){
  await check("Activo B07 servido igual al commit: "+path,async()=>{
   const response=await fetch(new URL(url,preview));assert(response.ok,"HTTP "+response.status);
   const digest=createHash("sha256").update(Buffer.from(await response.arrayBuffer())).digest("hex");
@@ -118,6 +118,7 @@ await check("Vista de cuadrícula y selección masiva funcionan",async()=>{
  await page.getByRole("button",{name:"Administrar publicaciones",exact:true}).click()
 });
 await check("Cada tarjeta tiene disponibilidad, Editar, Compartir y menú solo para Eliminar",async()=>{
+ const list=page.getByRole("button",{name:"Lista",exact:true});if(await list.getAttribute("aria-pressed")==="false")await list.click();const manager=page.locator("#o58Workspace .o58Manage");if(await manager.getAttribute("aria-pressed")==="true")await manager.click();
  const card=page.locator("#o58Rows .o58Item").first();assert(await card.locator(".o58Actions>button").count()===3,"deben quedar tres acciones directas");assert(await card.getByRole("button",{name:"Editar",exact:true}).isVisible(),"Editar falta");assert(await card.getByRole("button",{name:/Compartir/}).isVisible(),"Compartir falta");
  const menu=card.locator(".o58Menu");await menu.locator("summary").click();assert(await menu.locator(".o58MenuList button").count()===1,"el menú debe tener una sola acción");assert(await menu.getByRole("button",{name:"Eliminar",exact:true}).isVisible(),"Eliminar falta");assert(await page.getByRole("button",{name:"Administrar publicación",exact:true}).count()===0,"quedó la opción Administrar publicación");assert(await page.getByRole("button",{name:"Duplicar ficha",exact:true}).count()===0,"Duplicar ficha visible");await menu.getByRole("button",{name:"Eliminar",exact:true}).click();assert(await page.getByRole("dialog").isVisible(),"no pidió confirmación antes de eliminar");await page.getByRole("button",{name:"Cancelar"}).click()
 });
