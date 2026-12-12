@@ -41,11 +41,23 @@ test("el historial guarda precio y producto y D1 aplica el lote de forma atómic
  assert.match(api,/beforeSnapshot=before\?\{\.\.\.before,o58_price:priorPrice\|\|null\}/);
  assert.match(api,/await db\.batch\(statements\)/);
 });
-test("el inventario de huérfanos es de solo lectura y protege medios usados",()=>{
+test("la auditoría permanece de solo lectura y la limpieza valida referencias",()=>{
  assert.match(api,/mode:"dry-run"/);
  assert.match(api,/catalog_products WHERE record_type='product'/);
  assert.match(api,/SELECT payload FROM o58_drafts/);
  assert.match(api,/deleted:false/);
+ assert.match(api,/action==="mediaCleanup"/);
+ assert.match(api,/DELETE FROM o58_media WHERE id=\?/);
+ assert.match(api,/NOT EXISTS\(SELECT 1 FROM catalog_products/);
+ assert.match(api,/NOT EXISTS\(SELECT 1 FROM o58_drafts/);
+ assert.match(api,/sameOrigin\(request\)/);
+});
+test("el reordenamiento funciona con puntero y conserva alternativa de teclado",()=>{
+ assert.match(editor,/addEventListener\('pointerdown'/);
+ assert.match(editor,/addEventListener\('pointermove'/);
+ assert.match(editor,/elementFromPoint\(e\.clientX,e\.clientY\)/);
+ assert.match(editor,/rotate\(drag\.from,to\)/);
+ assert.match(editor,/ArrowUp.*ArrowDown/);
 });
 
 const token="a".repeat(64),mediaId="b".repeat(64),mediaPath="api/o58-media/"+mediaId;
@@ -67,7 +79,7 @@ function labMock({products={},prices={},failBatch=false,mediaIds=[mediaId]}={}){
   if(sql.includes("SELECT image_path,gallery_json FROM catalog_products"))return{results:Object.values(products).map(p=>({image_path:p.image_path,gallery_json:p.gallery_json}))};
   if(sql.includes("SELECT payload FROM o58_drafts"))return{results:[{payload:JSON.stringify({photos:[{path:mediaPath}]})}]};
   return{results:[]};
- },async run(){return{meta:{changes:1}};}};},async batch(statements){batches.push(statements);if(failBatch)throw Error("synthetic D1 failure");return statements.map(()=>({success:true}));}};
+ },async run(){return{meta:{changes:1}};}};},async batch(statements){batches.push(statements);if(failBatch)throw Error("synthetic D1 failure");return statements.map(()=>({success:true,meta:{changes:1}}));}};
  return{env:{O58_LAB_ONLY:"1",CATALOG_DB:db},batches,source};
 }
 function postPayload(body,host="https://lab.example"){
@@ -102,6 +114,12 @@ test("handler detects media references without deleting",async()=>{
  const mock=labMock(),request=new Request("https://lab.example/api/admin/o58-load?mediaAudit=1",{headers:{Cookie:"dw_admin_session="+token}});
  const response=await onRequestGet({request,env:mock.env}),data=await response.json();
  assert.equal(response.status,200);assert.equal(data.mode,"dry-run");assert.equal(data.deleted,false);assert.equal(data.referencedCount,1);
+});
+test("media cleanup deletes only candidate IDs still unreferenced at D1 write time",async()=>{
+ const mock=labMock(),response=await onRequestPost({request:postPayload({action:"mediaCleanup",ids:[mediaId]}),env:mock.env}),data=await response.json();
+ assert.equal(response.status,200);assert.deepEqual(data.deletedIds,[mediaId]);assert.equal(data.deletedCount,1);assert.equal(data.skippedCount,0);
+ const sql=mock.batches[0].map(statement=>statement.sql).join("\n");assert.match(sql,/NOT EXISTS.*catalog_products/s);assert.match(sql,/NOT EXISTS.*o58_drafts/s);assert.match(sql,/json_each/);
+ const invalid=await onRequestPost({request:postPayload({action:"mediaCleanup",ids:["not-a-sha"]}),env:mock.env});assert.equal(invalid.status,400);assert.equal(mock.batches.length,1);
 });
 test("failed D1 batch returns a recoverable error without issuing partial writes",async()=>{
  const mock=labMock({failBatch:true}),response=await onRequestPost({request:postPayload(payload()),env:mock.env});
