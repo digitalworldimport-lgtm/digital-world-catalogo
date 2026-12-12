@@ -258,3 +258,17 @@
 /* V13: el estado se conserva para accesibilidad, sin ocupar la franja visual de acción. */
 .editor-footer{display:flex;align-items:center;justify-content:center}
 #message{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* O58 M3: flujo progresivo de una foto por selección, con acción junto a las miniaturas. */
+#form .photo-fieldset.has-photos>.upload-zone{display:none}
+#form #photos .add-photo-item{aspect-ratio:3/4;border:0;border-radius:6px;background:transparent;overflow:visible}
+#form #photos .add-photo-button{position:relative;inset:auto;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:6px;border:1px solid #414650;border-radius:6px;background:#202329;color:#d9dce1;font-size:13px;line-height:17px;white-space:normal}
+#form #photos .add-photo-button:hover:not(:disabled){border-color:#79c8ff;background:#252c35}
+#form #photos .add-photo-button:disabled{opacity:.62;cursor:wait}
+#form #photos .add-photo-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#303741;color:#9bcfff;font-size:22px;line-height:1}
+#form #photos .add-photo-button span{position:static;inset:auto;width:auto;padding:0;background:transparent;color:inherit;font-size:inherit;line-height:inherit;text-align:center}
+
+/* La ficha derecha desplaza su contenido completo sin mover el visor fotográfico. */
+.preview-info{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#50545c transparent}
+.preview-info .dw-description-scroll{flex:0 0 auto;min-height:0;max-height:none;overflow:visible;scrollbar-gutter:auto}
+@media(max-width:700px){.preview-shell .preview-info{height:auto;max-height:none;overflow-x:hidden!important;overflow-y:visible!important}.preview-panel{overflow-y:auto;overscroll-behavior:contain}}
