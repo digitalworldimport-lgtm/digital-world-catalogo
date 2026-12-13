@@ -9,6 +9,12 @@ on:
       - "admin/panel.css"
       - "admin/o58-workspace.js"
       - "admin/carga/app.js"
+      - "functions/api/admin/auth-core.js"
+      - "test/order47-auth.test.mjs"
+      - "test/order54-availability.test.mjs"
+      - "test/order58-remember-session-ui.test.mjs"
+      - "tools/admin-m1-b07-e2e.mjs"
+      - "tools/o58-m2-b04-e2e.mjs"
       - "functions/api/admin/categories.js"
       - "release-integrity-o53.json"
       - "test/o58-m2-b04-persistence.test.mjs"
@@ -34,6 +40,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Certificar regresiones de disponibilidad y sesión
+        run: node --test test/o58-m1-availability-persistence.test.mjs test/order47-auth.test.mjs test/order54-availability.test.mjs test/order58-remember-session-ui.test.mjs
       - name: Certificar DELETE protegido de categorías
         run: node --test test/o58-m2-b04-persistence.test.mjs
       - name: Verificar integridad y compilar
@@ -45,17 +53,24 @@ jobs:
           npm run build
       - name: Instalar Playwright Core sin descargar navegador
         run: npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.65.2
-      - name: Verificar preview del SHA y generar evidencias
+      - name: Verificar navegación M1 y generar evidencias
         env:
           GITHUB_TOKEN: ${{ github.token }}
           CHROME_BIN: /usr/bin/google-chrome
           O58_EVIDENCE_DIR: o58-evidence
         run: node tools/o58-m2-b04-e2e.mjs
+      - name: Verificar M1 y disponibilidad en navegador
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CHROME_BIN: /usr/bin/google-chrome
+        run: node tools/admin-m1-b07-e2e.mjs
       - name: Guardar evidencias por 30 días
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: o58-m2-b04-evidencias-${{ github.sha }}
-          path: o58-evidence/
+          path: |
+            o58-evidence/
+            artifacts/m1-rectificado-*.png
           if-no-files-found: warn
           retention-days: 30
