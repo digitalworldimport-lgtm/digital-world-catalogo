@@ -5,8 +5,8 @@
   "vars": {"O58_LAB_ONLY": "1"},
   "d1_databases": [{
     "binding": "CATALOG_DB",
-    "database_name": "digital-world-catalogo-lab-aislado",
-    "database_id": "beebb0e3-aea7-4f5a-be0f-f216f4e8b4b0",
-    "migrations_dir": "migrations"
+    "database_name": "digital-world-catalogo-o58-b-aislado",
+    "database_id": "f2fd03a2-6965-49cb-9e8f-a7f2d49000f2",
+    "migrations_dir": "migrations-o58-b-clean"
   }]
 }

@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { DatabaseSync } from "node:sqlite";
+
+const migration=await readFile(new URL("../migrations-o58-b-clean/0001_option_b_clean_schema.sql",import.meta.url),"utf8");
+const schema=await readFile(new URL("../../relevo_v8/O58-opcion-B-local/schema.sql",import.meta.url),"utf8");
+assert.doesNotMatch(migration,/^\s*(?:BEGIN|COMMIT|ROLLBACK|SAVEPOINT|RELEASE)\s*;\s*$/im,"D1 migration files must not contain transaction-control statements");
+assert.doesNotMatch(migration,/INSERT\s+(?:OR\s+\w+\s+)?INTO\s+catalog_products\b/i,"clean Option B migration cannot seed products");
+const build=sql=>{const db=new DatabaseSync(":memory:");db.exec(sql);return db};
+const expected=build(schema),actual=build(migration);
+const objects=db=>db.prepare("SELECT type,name,sql FROM sqlite_master WHERE type IN ('table','index','trigger') AND name NOT LIKE 'sqlite_%' ORDER BY type,name").all();
+assert.deepEqual(objects(actual),objects(expected),"migration DDL must match the approved local schema exactly");
+assert.equal(actual.prepare("SELECT count(*) n FROM catalog_categories").get().n,14,"migration keeps the 14 approved categories");
+assert.equal(actual.prepare("SELECT count(*) n FROM catalog_products").get().n,0,"migration starts with no products or samples");
+assert.equal(actual.prepare("SELECT scope FROM o58_lab_guard").get().scope,"o58-local","lab-only guard is present");
+assert.equal(actual.prepare("PRAGMA integrity_check").get().integrity_check,"ok");
+assert.deepEqual(actual.prepare("PRAGMA foreign_key_check").all(),[]);
+const objectCount=objects(actual).length;
+expected.close();actual.close();
+console.log(JSON.stringify({status:"PASS",migration:"migrations-o58-b-clean/0001_option_b_clean_schema.sql",objects:objectCount,categories:14,products:0,foreignKeyViolations:0},null,2));

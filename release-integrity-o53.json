@@ -90,8 +90,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 72205,
-      "sha256": "3546977a9296f8234bdabd5167e780fcca246e3214a37b8a932ad72f2e16bfae"
+      "bytes": 72312,
+      "sha256": "a3d6a4ec15195ec4c2fc05c23aa137ff210d85848607ff0c84d788a7a771daa2"
     },
     {
       "path": "assets/Carpa_Infantil_Rosada_Para_Ninas_1080x1440.png",
@@ -2100,8 +2100,8 @@
     },
     {
       "path": "functions/api/admin/categories.js",
-      "bytes": 7919,
-      "sha256": "eec69c86d67b8e44cce6ceefeaaa844d77d7cf084bee64cdb0e073a8efb02ac0"
+      "bytes": 6908,
+      "sha256": "91d08e02866ad0e7a14ce3da5b6b23ae5f616949064c81f6ddf662d90569cdec"
     },
     {
       "path": "functions/api/admin/drafts/delete.js",
@@ -2140,8 +2140,8 @@
     },
     {
       "path": "functions/api/admin/o58-load.js",
-      "bytes": 16569,
-      "sha256": "ffc1476ecf1e292eedebe7b39dda3799a1c5289a026d7cd144116da22527844a"
+      "bytes": 16018,
+      "sha256": "4cf2b54aa6ba51837af5b8d735d0fee1445875a624c6daf3766c86800da2536a"
     },
     {
       "path": "functions/api/admin/prices.js",
@@ -2150,13 +2150,13 @@
     },
     {
       "path": "functions/api/admin/product-stats.js",
-      "bytes": 1316,
-      "sha256": "25acc9b1152de27078dcec4e1001f17e0f7c96007ccc237fc2f8863eccc9da12"
+      "bytes": 1636,
+      "sha256": "722fdc6004e255cfda5f97e5368c557e394dbfc3ac5b37e50e6f4cce118e805c"
     },
     {
       "path": "functions/api/admin/products.js",
-      "bytes": 13942,
-      "sha256": "30ece88c8407641db666ab8f558b8a9e15a871365602f78d4431a348a739531e"
+      "bytes": 11287,
+      "sha256": "787240fc9daf6dc302a4d3b8c61a1312ce7fd0be44ff327e084f69fc7931ff18"
     },
     {
       "path": "functions/api/admin/settings.js",
@@ -2165,8 +2165,8 @@
     },
     {
       "path": "functions/api/catalog-content.js",
-      "bytes": 1795,
-      "sha256": "bb7090c304e0898266eedf9a5adbf832daec02eb9ba089d04479b0bcc68ddc94"
+      "bytes": 1952,
+      "sha256": "8ffb108e7d20ba8d34c9ff6f40f3304a062b2201f52714f5d9adad0fa464201d"
     },
     {
       "path": "functions/api/catalog-prices.js",
@@ -2180,8 +2180,8 @@
     },
     {
       "path": "functions/api/meta-feed.js",
-      "bytes": 2659,
-      "sha256": "b8fbc682dc9b1a13bf7ccf83b38dd56905bbc14dd70b15ac391b786ccd916e52"
+      "bytes": 2114,
+      "sha256": "49ad5f037f4e5251e1a49120affa00a3de31488764f9f05e50d677c8bdbe8428"
     },
     {
       "path": "functions/api/o58-media/[id].js",
@@ -2190,8 +2190,8 @@
     },
     {
       "path": "functions/api/product-interactions.js",
-      "bytes": 3465,
-      "sha256": "2c8832088b22556d48c685c76723dba456d53dbe05142cc60f0070e4c60ba97b"
+      "bytes": 3688,
+      "sha256": "0da4f15faa6172a83cd25fae38daab74eacc044f42fc2261daa30372e6add081"
     },
     {
       "path": "functions/api/public-download-settings.js",
@@ -2200,13 +2200,13 @@
     },
     {
       "path": "functions/api/public-prices.js",
-      "bytes": 3047,
-      "sha256": "57a358d1f5dd9c96f4268d563df4082a442825e3ac7770951dcd09fc083c1176"
+      "bytes": 3238,
+      "sha256": "b9f84de07c04410c4a375611bd2c220f7014accb2f0046a81117e2d5bf9a7c7e"
     },
     {
       "path": "functions/p/[id].js",
-      "bytes": 4257,
-      "sha256": "1f0f9c566dc64dd524d6288f7944d0608b3aa37436107c130f7c05860d6a69da"
+      "bytes": 4194,
+      "sha256": "888fc4c7ee05bfccb782f03aa0fb21180d2e640408cee1db5467d5c948014a98"
     },
     {
       "path": "index.html",
@@ -2222,6 +2222,16 @@
       "path": "manifest.webmanifest",
       "bytes": 485,
       "sha256": "59e32537e3eb6f213f03b38ffc0f39d19cffa8f1d5526a23ff9fa1e74d7ec619"
+    },
+    {
+      "path": "migrations-o58-b-clean/0001_option_b_clean_schema.sql",
+      "bytes": 8183,
+      "sha256": "f2ccddb713da7602da58da599e17e4b0ba7e3256808e40f41b73e18e767c0273"
+    },
+    {
+      "path": "migrations-o58-b-clean/README.md",
+      "bytes": 1176,
+      "sha256": "58270209b4d0e4223f19570d52de2c76f735c39f9804098f892d8e726947471b"
     },
     {
       "path": "migrations/0002_price_history.sql",
@@ -2305,8 +2315,8 @@
     },
     {
       "path": "products.js",
-      "bytes": 25888,
-      "sha256": "2ca308d822747d65659878a41f4a8e18155c9c77c47213ba7b054a784461160f"
+      "bytes": 374,
+      "sha256": "244609e27cb25c754724f918df0e811e22f1c29b80a7072733cff5d09e7b77e5"
     },
     {
       "path": "pwa.js",
@@ -2320,8 +2330,8 @@
     },
     {
       "path": "service-worker.js",
-      "bytes": 2813,
-      "sha256": "76f5c9681d789ab847e778acde8899b4e3b2f3cd2b0fc66d6de802cdab4386b8"
+      "bytes": 2811,
+      "sha256": "547ca9091b3bf82ed3ad4cf321597ec307c84742dcafcbd98e47f8d547eabf01"
     },
     {
       "path": "styles.css",
@@ -2332,6 +2342,11 @@
       "path": "test/o58-drive-originals.test.mjs",
       "bytes": 2011,
       "sha256": "4ccaa0a8f7b39273a673765151f5e6a9f466e87e7409b6966f0bd5992bcc4857"
+    },
+    {
+      "path": "test/o58-importer-api-integration.test.mjs",
+      "bytes": 8807,
+      "sha256": "1b81731a34a210444ead2ddf09788f87e253e7000f4de6821e6bcf180c8d094e"
     },
     {
       "path": "test/o58-m1-availability-persistence.test.mjs",
@@ -2347,6 +2362,16 @@
       "path": "test/o58-m3-certification.test.mjs",
       "bytes": 9982,
       "sha256": "cfc027ee341965097f792df131ab88d2445a56729ef962132b620be6684e4dab"
+    },
+    {
+      "path": "test/o58-option-b-browser-smoke.test.mjs",
+      "bytes": 6676,
+      "sha256": "16328a86c0c3eca8c18b4ae3572427c8ddd78440fdbaa815d20148fa3a0686b0"
+    },
+    {
+      "path": "test/o58-option-b-d1-only.test.mjs",
+      "bytes": 6989,
+      "sha256": "ed53622cdd1d3e0673859c1e7a3f6319dc3a9c515bc2e4c589bcc8fbda954b8e"
     },
     {
       "path": "test/order11-optimizations.test.mjs",
@@ -2527,6 +2552,11 @@
       "path": "tools/subir_imagenes.py",
       "bytes": 4053,
       "sha256": "5ed4dfdf9cbde1340f9d89ba5488130945449fb36aff3e3de8718b2e069cac00"
+    },
+    {
+      "path": "tools/verify-o58-clean-migration.mjs",
+      "bytes": 1872,
+      "sha256": "e309ed67422e17466fe1c22c5b627717929ba2e762153d73bc028beedddd08df"
     },
     {
       "path": "tools/verify-release.mjs",

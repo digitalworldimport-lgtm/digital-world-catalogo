@@ -213,8 +213,8 @@ const syncNavigationFilters=changed=>{const active=$("#"+changed);if(active?.che
   for(const item of (Array.isArray(data.products)?data.products:[])){
    let product=byId.get(item.id);
    const child=catById.get(item.subcategory_id),parent=catById.get(item.category_id);
-   if(!product&&item.record_type==="product"){
-    product={id:item.id,name:item.name||item.id,category:child?.label||parent?.label||"",image:item.image||"",images:Array.isArray(item.images)?item.images:[],active:true};
+   if(!product&&(item.record_type==="product"||item.record_type==="collection")){
+    product={id:item.id,name:item.name||item.id,category:child?.label||parent?.label||"",image:item.image||"",images:Array.isArray(item.images)?item.images:[],active:true,...(item.record_type==="collection"?{collection:true,variantIds:[]}:{})};
     CATALOG.products.push(product);byId.set(item.id,product);
    }
    if(!product)continue;

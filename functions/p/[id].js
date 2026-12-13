@@ -1,4 +1,3 @@
-import "../../products.js";
 import {labEnabled,storedPhoto} from "../api/admin/o58-guard.js";
 
 const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -8,10 +7,10 @@ export async function onRequestGet({request,params,env}){
  if(!/^DW-(SON|JUG|REB|REA)-[0-9]{3,6}$/.test(id))return notFound();
  let price,content,category;
  try{
+  content=await env.CATALOG_DB.prepare("SELECT record_type,name,category_id,subcategory_id,description,image_path,variant_group_id FROM catalog_products WHERE product_id=?").bind(id).first();
+  if(!content||content.record_type!=="product")return new Response(null,{status:302,headers:{Location:new URL("/",request.url).href,"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
   price=await env.CATALOG_DB.prepare("SELECT active FROM catalog_prices WHERE product_id=?").bind(id).first();
   if(!price||price.active!==1)return notFound();
-  content=await env.CATALOG_DB.prepare("SELECT record_type,name,category_id,subcategory_id,description,image_path,variant_group_id FROM catalog_products WHERE product_id=?").bind(id).first();
-  if(content?.record_type==="collection")return notFound();
   if(content&&await labEnabled(env)&&await env.CATALOG_DB.prepare("SELECT product_id FROM o58_published WHERE product_id=?").bind(id).first()){
    for(const key of [content.category_id,content.subcategory_id].filter(Boolean)){
     if((await env.CATALOG_DB.prepare("SELECT active FROM catalog_categories WHERE category_id=?").bind(key).first())?.active===0)return notFound();
@@ -22,11 +21,9 @@ export async function onRequestGet({request,params,env}){
  }catch{
   return new Response("Catálogo temporalmente no disponible",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
  }
- const base=globalThis.DW_CATALOG_METADATA?.products?.find(p=>p.id===id&&!p.collection);
- if(!base&&!content)return notFound();
- const name=content?.name||base?.name||id,imagePath=content?.image_path||base?.image||"";
+ const name=content.name||id,imagePath=content.image_path||"";
  if(!name||!imagePath)return notFound();
- const productCategory=category?.active===1?category.label:(base?.category||"");
+ const productCategory=category?.active===1?category.label:"";
  const origin=new URL(request.url).origin;
  const code=id.replace(/^DW-SON-/,"S").replace(/^DW-JUG-/,"J").replace(/^DW-REB-/,"M").replace(/^DW-REA-/,"M1");
  const title=`${name} | DIGITAL WORLD IMPORT`;

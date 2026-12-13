@@ -1,4 +1,3 @@
-import "../../../products.js";
 import {getSession,json,parseJson,sameOrigin} from "./auth-core.js";
 import {labEnabled,storedPhoto} from "./o58-guard.js";
 const code=/^DW-(SON|JUG|REB|REA)-[0-9]{3,6}$/;
@@ -72,24 +71,22 @@ export async function onRequestPost({request,env}){
   const prefix=p.category==="cat-munecas"||p.category==="cat-otros-juguetes"?"DW-JUG-":"DW-SON-";
   for(let attempt=0;attempt<32;attempt++){
    const candidate=prefix+String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,"0");
-   const inDb=await db.prepare("SELECT product_id FROM catalog_products WHERE product_id=?").bind(candidate).first();
-   if(!inDb&&!globalThis.DW_CATALOG_METADATA.products.some(x=>x.id===candidate)){p.code=candidate;break;}
+   const inDb=await db.prepare("SELECT 1 FROM catalog_products WHERE product_id=? UNION SELECT 1 FROM catalog_prices WHERE product_id=? LIMIT 1").bind(candidate,candidate).first();
+   if(!inDb){p.code=candidate;break;}
   }
   if(!p.code)return reject("No se pudo reservar un código independiente; vuelve a intentar.",409);
  }
  const existing=code.test(p.code||"")?await db.prepare("SELECT * FROM catalog_products WHERE product_id=? AND record_type='product'").bind(p.code).first():null;
  const priorPrice=code.test(p.code||"")?await db.prepare("SELECT * FROM catalog_prices WHERE product_id=?").bind(p.code).first():null;
- const base=globalThis.DW_CATALOG_METADATA.products.find(x=>x.id===p.code&&!x.collection);
- const previousTitle=existing?.name??base?.name??"";
+ const previousTitle=existing?.name??"";
  if(title.length>100&&(!p.edit||title!==previousTitle))return reject("El título admite hasta 100 caracteres.");
  if(p.action==="publish"&&(!code.test(p.code||"")||!title||!p.photos.length))return reject("Para publicar, indica título y una foto válida.");
- let cloneSource=null,cloneSourceBase=null,clonePaths=new Set();
+ let cloneSource=null,clonePaths=new Set();
  if(p.cloneFrom){
   if(p.edit||!code.test(p.cloneFrom)||p.cloneFrom===p.code)return reject("Ficha de origen para duplicación inválida.");
   cloneSource=await db.prepare("SELECT * FROM catalog_products WHERE product_id=? AND record_type='product'").bind(p.cloneFrom).first();
-  cloneSourceBase=globalThis.DW_CATALOG_METADATA.products.find(x=>x.id===p.cloneFrom&&!x.collection)||null;
-  if(!cloneSource&&!cloneSourceBase)return reject("No se encontró la ficha de origen.",404);
-  for(const path of [cloneSource?.image_path,cloneSourceBase?.image,...JSON.parse(cloneSource?.gallery_json||"[]"),...(cloneSourceBase?.images||[])])if(typeof path==="string")clonePaths.add(path);
+  if(!cloneSource)return reject("No se encontró la ficha de origen.",404);
+  for(const path of [cloneSource.image_path,...JSON.parse(cloneSource.gallery_json||"[]")])if(typeof path==="string")clonePaths.add(path);
  }
  if(!cents(p.regular)||!cents(p.promo)||(p.promo!==null&&(p.regular===null||p.promo>=p.regular)))return reject("Revisa los precios.");
  const deliveryModes={none:"",ask:"A consultar",available:"Disponible"};
@@ -101,8 +98,8 @@ export async function onRequestPost({request,env}){
   }else if(Object.hasOwn(deliveryModes,p.deliveryMode))deliveryText=deliveryModes[p.deliveryMode];
   else return reject("Selecciona una opción de delivery válida.");
  }else deliveryText=p.delivery===true?"A consultar":"";
- if(p.action==="publish"&&!!(existing||base||priorPrice)!==!!p.edit)return reject("El identificador ya existe o no corresponde a la ficha seleccionada.",409);
- if(p.action==="publish"&&!p.edit&&!p.confirmDuplicate&&((await db.prepare("SELECT product_id FROM catalog_products WHERE lower(name)=lower(?) LIMIT 1").bind(title).first())||globalThis.DW_CATALOG_METADATA.products.some(x=>x.name?.toLowerCase()===title.toLowerCase())))return json({error:"Posible duplicado. Confirma para continuar.",duplicate:true},409);
+ if(p.action==="publish"&&!!(existing||priorPrice)!==!!p.edit)return reject("El identificador ya existe o no corresponde a la ficha seleccionada.",409);
+ if(p.action==="publish"&&!p.edit&&!p.confirmDuplicate&&await db.prepare("SELECT product_id FROM catalog_products WHERE lower(name)=lower(?) LIMIT 1").bind(title).first())return json({error:"Posible duplicado. Confirma para continuar.",duplicate:true},409);
  if(p.category&&!await db.prepare("SELECT category_id FROM catalog_categories WHERE category_id=? AND parent_id IS NULL AND active=1").bind(p.category).first()&&p.category!==existing?.category_id)return reject("Categoría inválida.");
  if(p.subcategory&&(!p.category||(!await db.prepare("SELECT category_id FROM catalog_categories WHERE category_id=? AND parent_id=? AND active=1").bind(p.subcategory,p.category).first()&&p.subcategory!==existing?.subcategory_id)))return reject("Subcategoría inválida.");
  const media=[],gallery=[];
@@ -117,7 +114,7 @@ export async function onRequestPost({request,env}){
    gallery.push("api/o58-media/"+hash);
   }else if(typeof photo?.path==="string"&&photo.path.length<=247&&(staticPhoto.test(photo.path)&&!photo.path.includes("..")||storedPhoto.test(photo.path))){
    if(storedPhoto.test(photo.path)&&!await db.prepare("SELECT id FROM o58_media WHERE id=?").bind(photo.path.split("/").at(-1)).first())return reject("No existe la imagen guardada.");
-   if(staticPhoto.test(photo.path)&&!(p.cloneFrom?clonePaths.has(photo.path):[existing?.image_path,base?.image,...JSON.parse(existing?.gallery_json||"[]"),...(base?.images||[])].includes(photo.path)))return reject("La foto existente no pertenece a esta ficha.");
+   if(staticPhoto.test(photo.path)&&!(p.cloneFrom?clonePaths.has(photo.path):[existing?.image_path,...JSON.parse(existing?.gallery_json||"[]")].includes(photo.path)))return reject("La foto existente no pertenece a esta ficha.");
    gallery.push(photo.path);
   }else return reject("Foto inválida.");
  }
@@ -127,9 +124,9 @@ export async function onRequestPost({request,env}){
    await db.batch([...media,db.prepare("INSERT INTO o58_drafts(id,payload) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,updated_at=CURRENT_TIMESTAMP").bind(p.draftId,JSON.stringify({...p,photos:unique.map(path=>({path}))}))]);
    return json({ok:true,state:"draft",duplicatePhotos:duplicatePhotoCount>0});
   }
-  const before=existing??base??null;
+  const before=existing??null;
   const after={product_id:p.code,name:title,category_id:p.category||null,subcategory_id:p.subcategory||null,description:p.description,image_path:unique[0],images:unique,delivery_text:deliveryText,o58_price:{regular_cents:p.regular,promo_cents:p.promo,promo_active:Number(p.promo!==null),active:Number(p.available===true)}};
-  const specifications=existing?.specifications_json??JSON.stringify(base?.specifications??[]);
+  const specifications=existing?.specifications_json??"[]";
   const editFields=new Set(Array.isArray(p.changedFields)?p.changedFields:["name","category_id","subcategory_id","description","delivery_text","photos","regular_cents","promo_cents","promo_active","active"]);
   const allowedFields=new Set(["name","category_id","subcategory_id","description","delivery_text","photos","regular_cents","promo_cents","promo_active","active"]);
   if([...editFields].some(field=>!allowedFields.has(field)))return reject("Lista de cambios no válida.");
@@ -149,7 +146,7 @@ export async function onRequestPost({request,env}){
     else statements.push(db.prepare("INSERT INTO catalog_prices(product_id,regular_cents,promo_cents,promo_active,active,last_changed_by,last_change_reason) VALUES(?,?,?,?,?,?,'Carga O58')").bind(p.code,p.regular,p.promo,Number(p.promo!==null),Number(p.available===true),actor.username));
    }
   }else{
-   statements.push(db.prepare("INSERT INTO catalog_products(product_id,name,category_id,subcategory_id,description,image_path,gallery_json,specifications_json,specification_source,delivery_text,updated_by,update_reason) VALUES(?,?,?,?,?,?,?,?,?,?,?,'Carga O58')").bind(p.code,title,p.category||null,p.subcategory||null,p.description,unique[0],JSON.stringify(unique),specifications,existing?.specification_source??base?.specificationSource??null,deliveryText,actor.username));
+   statements.push(db.prepare("INSERT INTO catalog_products(product_id,name,category_id,subcategory_id,description,image_path,gallery_json,specifications_json,specification_source,delivery_text,updated_by,update_reason) VALUES(?,?,?,?,?,?,?,?,?,?,?,'Carga O58')").bind(p.code,title,p.category||null,p.subcategory||null,p.description,unique[0],JSON.stringify(unique),specifications,existing?.specification_source??null,deliveryText,actor.username));
    if(p.edit&&priorPrice){
     const priceSet=[],priceValues=[],priceMap={regular_cents:p.regular,promo_cents:p.promo,promo_active:Number(p.promo!==null),active:Number(p.available===true)};
     for(const field of ["regular_cents","promo_cents","promo_active","active"])if(editFields.has(field)){priceSet.push(field+"=?");priceValues.push(priceMap[field]);}

@@ -4,8 +4,8 @@ const CACHE="dw-catalog-shell-o58-admin-return-r4";
 const SHELL=["/","/index.html","/styles.css","/app.js","/products.js","/catalog-view.js","/pwa.js","/manifest.webmanifest","/favicon.svg"];
 // Hashes and byte lengths were generated from the release source and are also checked by verify:release.
 const PINNED={
- "/app.js":{bytes:72205,sha256:"3546977a9296f8234bdabd5167e780fcca246e3214a37b8a932ad72f2e16bfae"},
- "/products.js":{bytes:25888,sha256:"2ca308d822747d65659878a41f4a8e18155c9c77c47213ba7b054a784461160f"},
+ "/app.js":{bytes:72312,sha256:"a3d6a4ec15195ec4c2fc05c23aa137ff210d85848607ff0c84d788a7a771daa2"},
+ "/products.js":{bytes:374,sha256:"244609e27cb25c754724f918df0e811e22f1c29b80a7072733cff5d09e7b77e5"},
  "/styles.css":{bytes:145462,sha256:"6f65918a753ec6792f4df7b28ff72dc34c7d4f52bcd9c7d5d0473d043e73d1d7"},
  "/catalog-view.js":{bytes:1048,sha256:"fe02dc9327227eb39efc36c002d553bf997974cbd8125b2a9a4f26bb13fe8abf"},
 };
