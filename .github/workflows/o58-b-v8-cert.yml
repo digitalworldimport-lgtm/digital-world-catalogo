@@ -1,0 +1,47 @@
+name: O58-B V8 isolated Preview certification
+on:
+  push:
+    branches: [o58-b-v8-lab-20261213]
+    paths:
+      - ".github/workflows/o58-b-v8-cert.yml"
+      - "tools/o58-b-v8-preview-cert.mjs"
+      - "wrangler.jsonc"
+      - "app.js"
+      - "functions/**"
+      - "products.js"
+      - "admin/**"
+      - "assets/**"
+      - "migrations-o58-b-clean/**"
+      - "test/o58-option-b-*.test.mjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+  checks: read
+jobs:
+  preview-certification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Playwright Core without browser download
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.65.2
+      - name: Certify exact Cloudflare SHA, real D1 API, and responsive UI
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+          CHROME_BIN: /usr/bin/google-chrome
+        run: node tools/o58-b-v8-preview-cert.mjs
+      - name: Save screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: o58-b-v8-preview-${{ github.sha }}
+          path: o58-evidence/
+          if-no-files-found: ignore
+          retention-days: 14
