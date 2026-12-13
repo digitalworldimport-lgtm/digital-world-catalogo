@@ -63,6 +63,7 @@ document.addEventListener('pointerup',e=>{
 document.addEventListener('pointercancel',e=>{if(reorderDrag?.id===e.pointerId)reorderDrag=null;},true);
 
 async function pixelFingerprint(bmp){const ratio=Math.min(1,1600/Math.max(bmp.width,bmp.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bmp.width*ratio));canvas.height=Math.max(1,Math.round(bmp.height*ratio));const context=canvas.getContext('2d',{willReadFrequently:true});context.drawImage(bmp,0,0,canvas.width,canvas.height);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',context.getImageData(0,0,canvas.width,canvas.height).data)),b=>b.toString(16).padStart(2,'0')).join('');}
+async function ogJpeg(blob){const bmp=await createImageBitmap(blob);try{const ratio=Math.min(1,1200/Math.max(bmp.width,bmp.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bmp.width*ratio));canvas.height=Math.max(1,Math.round(bmp.height*ratio));canvas.getContext('2d').drawImage(bmp,0,0,canvas.width,canvas.height);let jpeg;for(const quality of [.82,.72,.62,.52]){jpeg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));if(jpeg?.type==='image/jpeg'&&jpeg.size<=220000)break}if(!jpeg||jpeg.type!=='image/jpeg'||jpeg.size>220000)throw Error('No se pudo generar la portada JPEG para compartir.');const bytes=await jpeg.arrayBuffer(),sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');return{blob:jpeg,sha256}}finally{bmp.close()}}
 async function convert(file){
   const bmp = await createImageBitmap(file);
   try{
@@ -73,7 +74,8 @@ async function convert(file){
       const validHeader=header.length===12&&String.fromCharCode(...header.slice(0,4))==='RIFF'&&String.fromCharCode(...header.slice(8,12))==='WEBP';
       if(validHeader){
         const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
-        return Object.assign({key:hash,blob:file,name:file.name,originalBlob:file,originalName:file.name},{fingerprint});
+        const og=await ogJpeg(file);
+        return Object.assign({key:hash,blob:file,ogBlob:og.blob,ogSha256:og.sha256,name:file.name,originalBlob:file,originalName:file.name},{fingerprint});
       }
     }
     const ratio = Math.min(1,1600/Math.max(bmp.width,bmp.height));
@@ -90,7 +92,8 @@ async function convert(file){
     if(blob?.type!=='image/webp')throw Error('No se pudo convertir a WebP.');
     const verify = await createImageBitmap(blob);verify.close();
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
-    return {key:hash,blob,name:file.name,originalBlob:file,originalName:file.name,fingerprint};
+    const og=await ogJpeg(blob);
+    return {key:hash,blob,ogBlob:og.blob,ogSha256:og.sha256,name:file.name,originalBlob:file,originalName:file.name,fingerprint};
   }finally{bmp.close();}
 }
 async function fingerprint(photo){if(!photo)return null;if(photo.path){const storedId=photo.path.split('/').at(-1);if(/^[a-f0-9]{64}$/.test(storedId))return storedId;}if(photo.fingerprint)return photo.fingerprint;let bmp;try{if(photo.blob)bmp=await createImageBitmap(photo.blob);else{const image=new Image();image.decoding='async';image.src=photoUrl(photo);await image.decode();bmp=await createImageBitmap(image)}photo.fingerprint=await pixelFingerprint(bmp);return photo.fingerprint}catch{return null}finally{bmp?.close()}}
@@ -233,10 +236,9 @@ function open(recordId){
 }
 async function toPhoto(photo){
  if(photo.path)return {path:photo.path};
- const bytes=new Uint8Array(await photo.blob.arrayBuffer());
- let raw='';
- for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));
- return {data:btoa(raw)};
+ const encode=async blob=>{const bytes=new Uint8Array(await blob.arrayBuffer());let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(raw)};
+ const og=photo.ogBlob?{og_data:await encode(photo.ogBlob),og_sha256:photo.ogSha256}:{};
+ return {data:await encode(photo.blob),...og};
 }
 async function save(action){
  if(busy)return;

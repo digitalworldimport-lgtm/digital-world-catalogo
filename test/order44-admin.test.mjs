@@ -6,8 +6,8 @@ import {onRequestGet as categoriesGet,onRequestPost as categoriesPost} from "../
 import {onRequestGet as historyGet} from "../functions/api/admin/history.js";
 import {onRequestGet as productPermalink} from "../functions/p/[id].js";
 
-function permalinkDb(active=1){
- const content={record_type:"product",name:"Muñeca QA de enlace",category_id:"cat-prueba",subcategory_id:"sub-prueba",description:"Ficha dinámica",image_path:"assets/prueba.webp",variant_group_id:"PORT-INT"};
+function permalinkDb(active=1,imagePath="assets/prueba.webp"){
+ const content={record_type:"product",name:"Muñeca QA de enlace",category_id:"cat-prueba",subcategory_id:"sub-prueba",description:"Ficha dinámica",image_path:imagePath,variant_group_id:"PORT-INT"};
  return {prepare(sql){return{bind(){return this},async first(){if(sql.includes("SELECT active FROM catalog_prices"))return{active};if(sql.includes("SELECT record_type,name,category_id"))return content;if(sql.includes("SELECT label,active FROM catalog_categories"))return{label:"Categoría prueba",active:1};return null}}}};
 }
 
@@ -106,7 +106,21 @@ test("permalink O44 sirve producto activo creado en administración con metadato
   assert.match(html,/<title>Muñeca QA de enlace \| DIGITAL WORLD IMPORT<\/title>/);
   assert.match(html,/property="og:title" content="Muñeca QA de enlace \| DIGITAL WORLD IMPORT"/);
   assert.match(html,/property="og:image" content="https:\/\/lab\.test\/assets\/prueba\.webp"/);
+  assert.match(html,/property="og:image:type" content="image\/webp"/);
   assert.ok(html.includes('rel="canonical" href="https://lab.test/?variant=DW-REB-999#ficha-DW-REB-999"'));
+ }finally{globalThis.DW_CATALOG_METADATA=previous}
+});
+
+test("permalink para medio WebP de D1 apunta a derivado JPEG y conserva URL exacta del producto",async()=>{
+ const previous=globalThis.DW_CATALOG_METADATA;globalThis.DW_CATALOG_METADATA={products:[]};
+ try{
+  const imagePath="api/o58-media/"+"a".repeat(64),db=permalinkDb(1,imagePath);
+  const response=await productPermalink({request:new Request("https://lab.test/p/DW-SON-043"),params:{id:"DW-SON-043"},env:{CATALOG_DB:db}});
+  const html=await response.text();assert.equal(response.status,200);
+  assert.match(html,new RegExp('property="og:image" content="https://lab\\.test/'+imagePath+'\\?og=1"'));
+  assert.match(html,/property="og:image:type" content="image\/jpeg"/);
+  assert.match(html,/property="og:title" content="Muñeca QA de enlace \\| DIGITAL WORLD IMPORT"/);
+  assert.match(html,/property="og:url" content="https:\/\/lab\.test\/p\/DW-SON-043"/);
  }finally{globalThis.DW_CATALOG_METADATA=previous}
 });
 

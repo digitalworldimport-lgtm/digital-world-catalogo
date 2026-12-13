@@ -6,8 +6,9 @@ const migration=await readFile(new URL("../migrations-o58-b-clean/0001_option_b_
 const schema=await readFile(new URL("../../relevo_v8/O58-opcion-B-local/schema.sql",import.meta.url),"utf8");
 assert.doesNotMatch(migration,/^\s*(?:BEGIN|COMMIT|ROLLBACK|SAVEPOINT|RELEASE)\s*;\s*$/im,"D1 migration files must not contain transaction-control statements");
 assert.doesNotMatch(migration,/INSERT\s+(?:OR\s+\w+\s+)?INTO\s+catalog_products\b/i,"clean Option B migration cannot seed products");
-const build=sql=>{const db=new DatabaseSync(":memory:");db.exec(sql);return db};
-const expected=build(schema),actual=build(migration);
+const migrationOg=await readFile(new URL("../migrations-o58-b-clean/0002_o58_media_og_jpeg.sql",import.meta.url),"utf8");
+const build=(sql,og)=>{const db=new DatabaseSync(":memory:");db.exec(sql);db.exec(og);return db};
+const expected=build(schema,migrationOg),actual=build(migration,migrationOg);
 const objects=db=>db.prepare("SELECT type,name,sql FROM sqlite_master WHERE type IN ('table','index','trigger') AND name NOT LIKE 'sqlite_%' ORDER BY type,name").all();
 assert.deepEqual(objects(actual),objects(expected),"migration DDL must match the approved local schema exactly");
 assert.equal(actual.prepare("SELECT count(*) n FROM catalog_categories").get().n,14,"migration keeps the 14 approved categories");

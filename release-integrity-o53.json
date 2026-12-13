@@ -9,6 +9,11 @@
       "sha256": "d799273ef40bf8c7d58b1c5789b483e083f9a3a3d801cbd646cb74e8c1263c45"
     },
     {
+      "path": ".github/workflows/o58-b-v8-cert.yml",
+      "bytes": 1445,
+      "sha256": "ba40d74c8abd3a45d748585b0bf3df1e7814c1f07251a1260dcaac4f50c890cc"
+    },
+    {
       "path": ".github/workflows/o58-drive-originals-ci.yml",
       "bytes": 1629,
       "sha256": "d1e0808d85bb0d39c763169427967b531ae3a8fdf7227a0ec34f89a6d5e3bf04"
@@ -30,8 +35,8 @@
     },
     {
       "path": "admin/carga/app.js",
-      "bytes": 27693,
-      "sha256": "cc180d0a3c0abf306616f5d6c7669c04cf5cfa27896384b8f0aca1b90f3b482d"
+      "bytes": 28830,
+      "sha256": "44e2f43d10145e5ee941ad7353d5d6521905951b943a6025bd334e201afef6be"
     },
     {
       "path": "admin/carga/index.html",
@@ -50,8 +55,8 @@
     },
     {
       "path": "admin/index.html",
-      "bytes": 12844,
-      "sha256": "55ee6af6b1d64427e8ec653e905e6dc6d92d28aab2b1aff01493426d1a914c27"
+      "bytes": 12903,
+      "sha256": "b5f32dc5ef7bd7b16069d8d9c6ab664d50a35580213e27fadd9388b4ced08c76"
     },
     {
       "path": "admin/m2/app.js",
@@ -67,6 +72,21 @@
       "path": "admin/network.js",
       "bytes": 963,
       "sha256": "d307249e79df297b5e5ee085369f4262ff5702553098898df5917f2236911a09"
+    },
+    {
+      "path": "admin/o58-import/app.js",
+      "bytes": 4294,
+      "sha256": "898eb2eed70fe836d7bd78c03e281977722ed82d594f161a7bbf7735872b5236"
+    },
+    {
+      "path": "admin/o58-import/index.html",
+      "bytes": 1096,
+      "sha256": "38de4a3f5083b7f7081cb1b0492f5c92a6034a80f027d530ee81c25840aeabbd"
+    },
+    {
+      "path": "admin/o58-import/style.css",
+      "bytes": 803,
+      "sha256": "8154c19850cae510d8e7ad62b7d4ee67599e6211ac315d6980af61481b65b5fd"
     },
     {
       "path": "admin/o58-workspace.css",
@@ -2054,6 +2074,11 @@
       "sha256": "fe02dc9327227eb39efc36c002d553bf997974cbd8125b2a9a4f26bb13fe8abf"
     },
     {
+      "path": "docs/O58-OPCION-B-CORTE-REVERSIÓN.md",
+      "bytes": 19917,
+      "sha256": "2b791e890d3fb0053a5c65f48b0fcecd06e4acbf9632ed4003783f5279573b0f"
+    },
+    {
       "path": "docs/ORDEN44-ACTIVACION-Y-REVERSIÓN.md",
       "bytes": 3522,
       "sha256": "373384012a538a1bc96025d82d062d4197143cf3065bc24f0fcc6419bd7a7437"
@@ -2085,8 +2110,8 @@
     },
     {
       "path": "functions/api/admin/auth.js",
-      "bytes": 2734,
-      "sha256": "b8234f0acb1259d21bca5685dc1920b39d978a3b573f3e79d1c48c96ad2fe1d8"
+      "bytes": 2816,
+      "sha256": "2633369944b1ff17b23926f6969a4f34aaab37943d8ea7ad6ff8362780dda9eb"
     },
     {
       "path": "functions/api/admin/auth/password.js",
@@ -2095,8 +2120,8 @@
     },
     {
       "path": "functions/api/admin/auth/setup.js",
-      "bytes": 1880,
-      "sha256": "b209818d643ae1ef73cb48a9561b82f5ebffc58d1cf2ebe70ba6245e3df5a54b"
+      "bytes": 2103,
+      "sha256": "051eaccfb0aa5d7f1fee6ae136dfce70a5b7ef0bbdd7def06277c4b3d208ba45"
     },
     {
       "path": "functions/api/admin/categories.js",
@@ -2135,13 +2160,18 @@
     },
     {
       "path": "functions/api/admin/o58-guard.js",
-      "bytes": 1139,
-      "sha256": "4abe3e8cac3ad1d2faabbd7c4f75bf6c67a8bc170d40d2dd6bbe9b5a4c7c3d4a"
+      "bytes": 1445,
+      "sha256": "f2f910a5ed0160bfa70b8db8d17950e96ba3c9d44b5efbd77a8b08dfc8e039ef"
+    },
+    {
+      "path": "functions/api/admin/o58-import.js",
+      "bytes": 10044,
+      "sha256": "017038483f091c87c660b525b612eb015de8e37e44e15bda0f5f4c7937ac75e3"
     },
     {
       "path": "functions/api/admin/o58-load.js",
-      "bytes": 16018,
-      "sha256": "4cf2b54aa6ba51837af5b8d735d0fee1445875a624c6daf3766c86800da2536a"
+      "bytes": 17532,
+      "sha256": "23eecb5bc021330431e0cb8ca2f180f0b54b7f3bf3161315d0afb835886d4877"
     },
     {
       "path": "functions/api/admin/prices.js",
@@ -2185,8 +2215,8 @@
     },
     {
       "path": "functions/api/o58-media/[id].js",
-      "bytes": 970,
-      "sha256": "109bcdf119c8f6bc0120f8268502d2fab57bc352669ce1daad5e025c1072bacb"
+      "bytes": 1095,
+      "sha256": "172045a333db775b14386a5c5496ff829700f2f9e6555705ac62d16c716a1d39"
     },
     {
       "path": "functions/api/product-interactions.js",
@@ -2205,8 +2235,8 @@
     },
     {
       "path": "functions/p/[id].js",
-      "bytes": 4194,
-      "sha256": "888fc4c7ee05bfccb782f03aa0fb21180d2e640408cee1db5467d5c948014a98"
+      "bytes": 4358,
+      "sha256": "df1b3df7889a75dd07a498c2e456b397d7677fae632fb67406fc0d5c340f603d"
     },
     {
       "path": "index.html",
@@ -2229,9 +2259,14 @@
       "sha256": "f2ccddb713da7602da58da599e17e4b0ba7e3256808e40f41b73e18e767c0273"
     },
     {
+      "path": "migrations-o58-b-clean/0002_o58_media_og_jpeg.sql",
+      "bytes": 120,
+      "sha256": "dd78b61fb61a62c27ab1939618f357bb929fe4999a003294371a6fcbce5e199e"
+    },
+    {
       "path": "migrations-o58-b-clean/README.md",
-      "bytes": 1176,
-      "sha256": "58270209b4d0e4223f19570d52de2c76f735c39f9804098f892d8e726947471b"
+      "bytes": 3085,
+      "sha256": "7ec7f52d5e1fac9c6853518213e34e6179eac72b1413813ea9aac90d4ccfd53e"
     },
     {
       "path": "migrations/0002_price_history.sql",
@@ -2329,6 +2364,16 @@
       "sha256": "2c4d2e3fe3f51be9b3e430f708d507f9f31393225513104f7217313100e7e885"
     },
     {
+      "path": "scripts/__pycache__/o58_maestro_adapter.cpython-312.pyc",
+      "bytes": 11502,
+      "sha256": "b8e2b60f3ad8a20c9ea4f2c9cbdd6b74981fd87db0de3e6c2aa758bf59a80cba"
+    },
+    {
+      "path": "scripts/o58_maestro_adapter.py",
+      "bytes": 7554,
+      "sha256": "46aa76dc32b2f090311ea5b9a3832de1acb9c9d7f1114b3e2e30ace8adf5726b"
+    },
+    {
       "path": "service-worker.js",
       "bytes": 2811,
       "sha256": "547ca9091b3bf82ed3ad4cf321597ec307c84742dcafcbd98e47f8d547eabf01"
@@ -2339,14 +2384,19 @@
       "sha256": "6f65918a753ec6792f4df7b28ff72dc34c7d4f52bcd9c7d5d0473d043e73d1d7"
     },
     {
+      "path": "test/fixtures/o58-og-fixture.jpg",
+      "bytes": 632,
+      "sha256": "7de5e8b46864a5a2850d0993b66c6547d48f47980c46ebf9de9a8a13fe3501e0"
+    },
+    {
       "path": "test/o58-drive-originals.test.mjs",
       "bytes": 2011,
       "sha256": "4ccaa0a8f7b39273a673765151f5e6a9f466e87e7409b6966f0bd5992bcc4857"
     },
     {
       "path": "test/o58-importer-api-integration.test.mjs",
-      "bytes": 8807,
-      "sha256": "1b81731a34a210444ead2ddf09788f87e253e7000f4de6821e6bcf180c8d094e"
+      "bytes": 8820,
+      "sha256": "60fc7a3574c507ed20e9dcfa75932053ec46fe926271e961a32a303051aa4bbe"
     },
     {
       "path": "test/o58-m1-availability-persistence.test.mjs",
@@ -2364,6 +2414,11 @@
       "sha256": "cfc027ee341965097f792df131ab88d2445a56729ef962132b620be6684e4dab"
     },
     {
+      "path": "test/o58-open-graph-media.test.mjs",
+      "bytes": 1284,
+      "sha256": "b56dce783de296eed30ec9b6210ac1b44ca48322776716cf0768f0b3612993b9"
+    },
+    {
       "path": "test/o58-option-b-browser-smoke.test.mjs",
       "bytes": 6676,
       "sha256": "16328a86c0c3eca8c18b4ae3572427c8ddd78440fdbaa815d20148fa3a0686b0"
@@ -2372,6 +2427,16 @@
       "path": "test/o58-option-b-d1-only.test.mjs",
       "bytes": 6989,
       "sha256": "ed53622cdd1d3e0673859c1e7a3f6319dc3a9c515bc2e4c589bcc8fbda954b8e"
+    },
+    {
+      "path": "test/o58-preview-import-full-local.test.mjs",
+      "bytes": 5194,
+      "sha256": "609a7ba4631bf3149b0f82e0d6f03e07c98502be53461e069107a6860b3dff23"
+    },
+    {
+      "path": "test/o58-preview-import.test.mjs",
+      "bytes": 6129,
+      "sha256": "39f3602b89c9afe40e4ad0c9c2edd65236d722911bbd3519f249bc2dd1a2b43f"
     },
     {
       "path": "test/order11-optimizations.test.mjs",
@@ -2440,8 +2505,8 @@
     },
     {
       "path": "test/order44-admin.test.mjs",
-      "bytes": 8050,
-      "sha256": "5f219bb3e6f5455ec079108e3c0e250e28bdcd380c832ef5351da28eb575c3a1"
+      "bytes": 9059,
+      "sha256": "0c8a5c84430e24c25302811c4eb273a5dff1cd9c81719869a0454f530f11d5e5"
     },
     {
       "path": "test/order47-auth.test.mjs",
@@ -2544,6 +2609,11 @@
       "sha256": "15b491586451cf951335307e8cc4d66588f9c63f5535c55fd81dafaa816fca92"
     },
     {
+      "path": "tools/o58-b-v8-preview-cert.mjs",
+      "bytes": 3742,
+      "sha256": "f98d91972c6e93318fb171b9d49fd724eae444345f2bd52e3ca06b7492821319"
+    },
+    {
       "path": "tools/o58-m2-b04-e2e.mjs",
       "bytes": 12641,
       "sha256": "eec8aa7119e10d94dcc6ec07a6ce20c37c1e3d7f7e3a471585fb0489221a6500"
@@ -2555,8 +2625,8 @@
     },
     {
       "path": "tools/verify-o58-clean-migration.mjs",
-      "bytes": 1872,
-      "sha256": "e309ed67422e17466fe1c22c5b627717929ba2e762153d73bc028beedddd08df"
+      "bytes": 2035,
+      "sha256": "80ee798ddfe20203a872f15f472e4cb07a0c30dbd18f6b5b463f7a1248a23dba"
     },
     {
       "path": "tools/verify-release.mjs",
@@ -2570,8 +2640,8 @@
     },
     {
       "path": "wrangler.jsonc",
-      "bytes": 364,
-      "sha256": "2f42d4f88f7422ae7055864ae1957267180e63bdec61965cba435d5459145bff"
+      "bytes": 378,
+      "sha256": "bbb90e345a62a10de41b814c2e1348d973bdf2ce5be13045416ef6c56ffd95bd"
     },
     {
       "path": "wrangler.toml.disabled",

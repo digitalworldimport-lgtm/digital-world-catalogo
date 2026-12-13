@@ -12,6 +12,7 @@ function validWebp(bytes){
  if(ascii(0,4)!=="RIFF"||ascii(8,4)!=="WEBP"||!["VP8 ","VP8L","VP8X"].includes(ascii(12,4)))return false;
  return new DataView(bytes.buffer).getUint32(4,true)+8===bytes.length;
 }
+function validJpeg(bytes){if(bytes.length<128||bytes.length>220000||bytes[0]!==0xff||bytes[1]!==0xd8)return false;let i=2,frame=false,scan=false;while(i<bytes.length){if(bytes[i++]!==0xff)return false;while(i<bytes.length&&bytes[i]===0xff)i++;const marker=bytes[i++];if(marker===0xd9)return frame&&scan&&i===bytes.length;if(marker===0xda){if(i+2>bytes.length)return false;const length=bytes[i]*256+bytes[i+1];if(length<2||i+length>bytes.length)return false;scan=true;return bytes.at(-2)===0xff&&bytes.at(-1)===0xd9}if(marker===0x01||marker>=0xd0&&marker<=0xd7)continue;if(i+2>bytes.length)return false;const length=bytes[i]*256+bytes[i+1];if(length<2||i+length>bytes.length)return false;if([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker)){if(length<8)return false;const h=bytes[i+3]*256+bytes[i+4],w=bytes[i+5]*256+bytes[i+6];if(!w||!h||w>1200||h>1200)return false;frame=true}i+=length}return false}
 export async function onRequestGet({request,env}){
  if(!await labEnabled(env))return reject("Solo laboratorio",404);
  if(!await getSession(request,env))return reject("Acceso no autorizado",401);
@@ -50,8 +51,8 @@ export async function onRequestPost({request,env}){
  if(!actor)return reject("Acceso no autorizado",401);
  if(!sameOrigin(request))return reject("Origen no permitido",403);
  const length=Number(request.headers.get("Content-Length")||0);
- if(length>7500000)return reject("Carga demasiado grande",413);
- const parsed=await parseJson(request,7500000);
+ if(length>10000000)return reject("Carga demasiado grande",413);
+ const parsed=await parseJson(request,10000000);
  if(parsed.error)return reject(parsed.error,parsed.status);
  const p=parsed.value,db=env.CATALOG_DB;
  if(p?.action==="mediaCleanup"){
@@ -109,8 +110,10 @@ export async function onRequestPost({request,env}){
    let bytes;
    try{bytes=Uint8Array.from(atob(photo.data),c=>c.charCodeAt(0));}catch{return reject("Foto inválida.");}
    if(!validWebp(bytes))return reject("La foto debe ser un WebP válido de hasta 450 KB.");
+   let ogBytes;try{if(typeof photo.og_data!=="string"||photo.og_data.length>300000||!/^[a-f0-9]{64}$/.test(photo.og_sha256||""))return reject("Falta la portada JPEG segura para compartir.");ogBytes=Uint8Array.from(atob(photo.og_data),c=>c.charCodeAt(0));}catch{return reject("Portada JPEG inválida.");}
+   if(!validJpeg(ogBytes)||await photoHash(ogBytes)!==photo.og_sha256)return reject("La portada JPEG o su hash no son válidos.");
    const hash=await photoHash(bytes);
-   media.push(db.prepare("INSERT OR IGNORE INTO o58_media(id,bytes) VALUES(?,?)").bind(hash,bytes.buffer));
+   media.push(db.prepare("INSERT INTO o58_media(id,bytes,og_bytes) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET og_bytes=excluded.og_bytes WHERE o58_media.bytes=excluded.bytes AND o58_media.og_bytes IS NULL").bind(hash,bytes.buffer,ogBytes.buffer));
    gallery.push("api/o58-media/"+hash);
   }else if(typeof photo?.path==="string"&&photo.path.length<=247&&(staticPhoto.test(photo.path)&&!photo.path.includes("..")||storedPhoto.test(photo.path))){
    if(storedPhoto.test(photo.path)&&!await db.prepare("SELECT id FROM o58_media WHERE id=?").bind(photo.path.split("/").at(-1)).first())return reject("No existe la imagen guardada.");
