@@ -73,9 +73,12 @@ test("O54: motivo inválido no escribe y los productos existentes alternan/resta
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM catalog_price_history").get().n-historyBefore,transitions+autoTransitions);
  }finally{db.close()}
 });
-test("O54: la tarjeta de M1 envía solo disponibilidad al marcar agotado",async()=>{
+test("O54: M1 respeta contratos de disponibilidad por tipo de producto",async()=>{
  const workspace=await readFile(new URL("../admin/o58-workspace.js",import.meta.url),"utf8");
- assert.match(workspace,/api\("\/api\/admin\/prices","PUT",\{product_id:product\.product_id,active:nextActive,actor:"Administrador"\}\)/);
+ assert.ok(workspace.includes('payload={product_id:product.product_id,active:nextActive,actor:"Administrador"}'));
+ assert.ok(workspace.includes('if(!/^DW-(REB|REA)-[0-9]{3,6}$/.test(product.product_id))'));
+ assert.ok(workspace.includes('regular_cents:current.regular_cents??null,promo_cents:current.promo_cents??null,wholesale_cents:current.wholesale_cents??null,wholesale_min_qty:current.wholesale_min_qty??null,promo_active:current.promo_active??0'));
+ assert.ok(workspace.includes('api("/api/admin/prices","PUT",payload)'));
  assert.doesNotMatch(workspace,/api\("\/api\/admin\/prices","PUT",\{product_id:product\.product_id,\.\.\.current,active:nextActive/);
 });
 test("O54: el catálogo solicita revalidación al recuperar foco/visibilidad y periódicamente solo visible",async()=>{
