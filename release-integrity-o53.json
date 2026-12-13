@@ -75,8 +75,8 @@
     },
     {
       "path": "admin/o58-import/app.js",
-      "bytes": 4294,
-      "sha256": "898eb2eed70fe836d7bd78c03e281977722ed82d594f161a7bbf7735872b5236"
+      "bytes": 4503,
+      "sha256": "5a21f3d585ccbf21353b26e99ef2670e0815d8c939833d51b1b99a233fb26975"
     },
     {
       "path": "admin/o58-import/index.html",
