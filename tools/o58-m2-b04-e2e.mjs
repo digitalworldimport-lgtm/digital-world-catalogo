@@ -47,6 +47,9 @@ assert.equal(headerLayout.computedBg,'rgb(13, 15, 18)','No cargó el tema oscuro
 assert(headerLayout.left>headerLayout.width*.65,'El acceso al catálogo no quedó en el lado derecho');
 assert(Math.abs(headerLayout.titleCenter-headerLayout.width/2)<2,'El título del encabezado no quedó centrado');
 await page.screenshot({path:evidence+'/admin-inicio-boton-derecha.png',fullPage:true});
+await page.route('**/api/admin/o58-load*',route=>reply(route,200,{categories,drafts:[],deliveryGlobal:true,products:[]}));
+await page.route('**/api/admin/prices*',route=>reply(route,200,{products:[]}));
+await page.route('**/api/admin/products*',route=>reply(route,200,{products:[]}));
 await page.route('**/api/admin/categories',async route=>{
  const req=route.request(),method=req.method();let body={};try{body=req.postDataJSON()||{}}catch{}
  apiCalls.push({method,body});
@@ -71,7 +74,15 @@ const more=page.locator('.card-more').first();await more.click();assert.equal(aw
 await more.click();await page.locator('#stageTitle').click();assert.equal(await page.locator('#cardMenu').isHidden(),true,'Click fuera no cerró menú');
 await page.locator('.card').filter({hasText:'Reproductores'}).click();
 await page.waitForURL(url=>url.pathname==='/admin/carga/'&&url.searchParams.get('category')==='cat-sonido-para-carros'&&url.searchParams.get('subcategory')==='sub-sound-1'&&url.searchParams.get('m2')==='1', {timeout:15000});
-await page.goto(new URL('admin/m2/',preview).href,{waitUntil:'domcontentloaded'});await page.locator('#stageTitle').waitFor();
+await page.locator('#title').waitFor({state:'visible',timeout:15000});
+assert.equal(await page.locator('#category').inputValue(),'cat-sonido-para-carros','M3 no cargó la categoría seleccionada');
+assert.equal(await page.locator('#subcategory').inputValue(),'sub-sound-1','M3 no cargó la subcategoría seleccionada');
+await page.screenshot({path:evidence+'/m3-integrado-desde-m2.png',fullPage:false});
+await page.locator('#closeEditor').click();
+await page.waitForURL(url=>url.pathname==='/admin/m2/',{timeout:15000});
+await page.locator('#stageTitle').waitFor({state:'visible',timeout:15000});
+assert.match(await page.locator('#stageTitle').textContent(),/Sonido para carros/,'El retorno no restauró el panel de categorías');
+
 await page.locator('#levelBack').click();
 await page.locator('#addCat').click();await page.locator('#name').fill('Categoría QA temporal');await page.locator('#edit button[type=submit]').click();
 const created=categories.find(x=>x.label==='Categoría QA temporal');assert(created,'POST no creó categoría');assert(apiCalls.some(x=>x.method==='POST'),'La UI no envió POST');
