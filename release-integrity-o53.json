@@ -75,8 +75,8 @@
     },
     {
       "path": "admin/o58-workspace.js",
-      "bytes": 31799,
-      "sha256": "5295f45ce6db9dabdd566938accef7cdbdfc3ee0fb507a098cf0e709d5e38e19"
+      "bytes": 32110,
+      "sha256": "436fd87e953927568209beffa37aa03192e9dca06256110485fe557a64d7e06c"
     },
     {
       "path": "admin/panel.css",
@@ -2445,8 +2445,8 @@
     },
     {
       "path": "test/order54-availability.test.mjs",
-      "bytes": 6402,
-      "sha256": "a3d96304a468efcc6aa6280f365dbfbc99f740239c57a4852be9a89e342126bf"
+      "bytes": 6791,
+      "sha256": "4367c9e8265624237c2d2c350b3d4833babf35d7e57c52a137814c187ca14de8"
     },
     {
       "path": "test/order55-history-render.test.mjs",
@@ -2495,8 +2495,8 @@
     },
     {
       "path": "tools/admin-m1-b07-e2e.mjs",
-      "bytes": 31126,
-      "sha256": "71da86ab01c51810e720ce811ddce0b2ef292141f27d448ea541f5fe6f63482d"
+      "bytes": 31392,
+      "sha256": "cb96f0f0dacd4d0290518779bc1bfa34ebd4d8d13ae757dda9b7fd11b9b4698e"
     },
     {
       "path": "tools/admin-o58-e2e.mjs",
