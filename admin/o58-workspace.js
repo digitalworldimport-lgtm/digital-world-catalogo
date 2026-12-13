@@ -112,7 +112,7 @@ function addCard(p){
 }
 async function updateAvailability(product,nextActive,trigger){
  trigger.disabled=true;
- try{const current=prices.get(product.product_id)||{};await api("/api/admin/prices","PUT",{product_id:product.product_id,active:nextActive,actor:"Administrador"});prices.set(product.product_id,{...current,active:nextActive});all=all.map(item=>item.product_id===product.product_id?{...item,active:nextActive}:item);renderRows(true)}catch(e){alert(e.message);trigger.disabled=false}
+ try{const current=prices.get(product.product_id)||{},payload={product_id:product.product_id,active:nextActive,actor:"Administrador"};if(!/^DW-(REB|REA)-[0-9]{3,6}$/.test(product.product_id))Object.assign(payload,{regular_cents:current.regular_cents??null,promo_cents:current.promo_cents??null,wholesale_cents:current.wholesale_cents??null,wholesale_min_qty:current.wholesale_min_qty??null,promo_active:current.promo_active??0});await api("/api/admin/prices","PUT",payload);prices.set(product.product_id,{...current,active:nextActive});all=all.map(item=>item.product_id===product.product_id?{...item,active:nextActive}:item);renderRows(true)}catch(e){alert(e.message);trigger.disabled=false}
 }
 function updateBulkCount(){const count=root.querySelector(".o58BulkCount"),del=root.querySelector(".o58BulkDelete");if(count)count.textContent=selectedProductIds.size+" "+(selectedProductIds.size===1?"publicación seleccionada":"publicaciones seleccionadas");if(del){del.disabled=!selectedProductIds.size;del.textContent="♧ Eliminar publicaciones ("+selectedProductIds.size+")"}}
 function showConfirmation(title,actionLabel,action){
