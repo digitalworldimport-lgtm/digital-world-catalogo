@@ -174,6 +174,13 @@ await check("Distribución móvil de B07 conserva encabezado y dos columnas",asy
 });
 await check("Sin errores JavaScript ni respuestas HTTP fallidas",()=>assert(errors.length===0&&resourceFailures.length===0,JSON.stringify({errors,resourceFailures})));
 await mkdir("artifacts",{recursive:true});await page.setViewportSize({width:1852,height:895});await page.screenshot({path:"artifacts/m1-rectificado-escritorio.png",fullPage:false});await page.setViewportSize({width:390,height:844});await page.screenshot({path:"artifacts/m1-rectificado-movil.png",fullPage:false});
+await check("M1 abre M2 y carga la pantalla de categorías",async()=>{
+ await page.setViewportSize({width:1852,height:895});
+ await page.getByRole("button",{name:"+ Crear publicación",exact:true}).click();
+ await page.waitForURL(url=>url.pathname==="/admin/m2/",{timeout:15000});
+ await page.locator("#stageTitle").waitFor({state:"visible",timeout:15000});
+ assert.match(await page.locator("#stageTitle").textContent(),/Elegir categoría del producto/,"M2 no mostró su panel de categorías");
+});
 await browser.close();
 console.log(JSON.stringify({sha,previewUrl,passed:pass.length,failed:fail.length,checks:pass,fail,resourceFailures}));
 if(fail.length)process.exitCode=1;
