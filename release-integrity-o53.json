@@ -2555,8 +2555,8 @@
     },
     {
       "path": "test/order58-admin-auth-redirect.test.mjs",
-      "bytes": 5927,
-      "sha256": "5080076b2ba276bfe0f5ac908991bef45e63fa18b26fbc23cc7e74dad1b0026a"
+      "bytes": 5952,
+      "sha256": "db524bf8b4e5ccf2f42b89445f4c519f4fcbc7d05dd5182ed4b3a6553eb54f21"
     },
     {
       "path": "test/order58-admin-network.test.mjs",
