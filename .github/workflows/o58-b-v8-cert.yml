@@ -16,6 +16,22 @@ on:
       - "test/o58-option-b-*.test.mjs"
       - "test/order58-admin-auth-redirect.test.mjs"
       - "test/order58-admin-network.test.mjs"
+  pull_request:
+    branches: [o58-b-v8-lab-20261213]
+    paths:
+      - ".github/workflows/o58-b-v8-cert.yml"
+      - "tools/o58-b-v8-preview-cert.mjs"
+      - "wrangler.jsonc"
+      - "app.js"
+      - "functions/**"
+      - "products.js"
+      - "admin/**"
+      - "release-integrity-o53.json"
+      - "assets/**"
+      - "migrations-o58-b-clean/**"
+      - "test/o58-option-b-*.test.mjs"
+      - "test/order58-admin-auth-redirect.test.mjs"
+      - "test/order58-admin-network.test.mjs"
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,7 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -39,14 +55,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           CHROME_BIN: /usr/bin/google-chrome
         run: node tools/o58-b-v8-preview-cert.mjs
       - name: Save screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: o58-b-v8-preview-${{ github.sha }}
+          name: o58-b-v8-preview-${{ github.event.pull_request.head.sha || github.sha }}
           path: o58-evidence/
           if-no-files-found: ignore
           retention-days: 14
