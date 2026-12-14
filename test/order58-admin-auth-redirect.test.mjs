@@ -52,7 +52,8 @@ test("un error de verificación conserva el estado sin pedir credenciales y rein
  const elements=Object.fromEntries(ids.map(id=>[id,{hidden:true,textContent:""}]));
  const timers=[];
  const context={
-  $:id=>elements[id],\n  authAutoRetryCount:0,
+  $:id=>elements[id],
+  authAutoRetryCount:0,
   showAccessMode:mode=>{for(const id of ["sessionChecking","sessionUnavailable","login","setup","setupDisabled","recovery","setupComplete","recoveryComplete"])elements[id].hidden=id!==mode},
   adminJson:async()=>({r:{ok:false,status:503},d:{error:"Servicio temporal no disponible"}}),
   redirectEditorAfterLogin:()=>false,
