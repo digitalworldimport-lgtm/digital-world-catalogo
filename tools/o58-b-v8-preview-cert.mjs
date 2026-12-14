@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { chromium } from "playwright-core";
 
 const repo = process.env.GITHUB_REPOSITORY;
@@ -32,6 +32,19 @@ const pageErrors = [];
 page.on("pageerror", (error) => pageErrors.push(String(error)));
 await mkdir("o58-evidence", { recursive: true });
 try {
+  const catalogResponse = await page.request.get(previewUrl);
+  assert.equal(catalogResponse.status(), 200, "catalog Preview page");
+  const catalogHtml = await catalogResponse.text();
+  assert.match(catalogHtml, /rel="icon" type="image\\/svg\\+xml" href="\\/assets\\/dw-monogram\\.svg\\?v=dw-mini-1"/, "catalog favicon points to compact DW monogram");
+  const iconResponse = await page.request.get(previewUrl + "/assets/dw-monogram.svg?v=dw-mini-1");
+  assert.equal(iconResponse.status(), 200, "DW favicon asset is served");
+  assert.match(iconResponse.headers()["content-type"] || "", /image\\/svg\\+xml/i, "DW favicon is served as SVG");
+  assert.match(await iconResponse.text(), /tspan fill="#FE6901">D<\\/tspan><tspan fill="#FFFFFF">W<\\/tspan>/, "DW initials render in the favicon");
+  const uploadHtml = await readFile("admin/carga/index.html", "utf8");
+  assert.match(uploadHtml, /rel="icon" type="image\\/svg\\+xml" href="\\/assets\\/dw-monogram\\.svg\\?v=dw-mini-1"/, "upload panel uses the same DW favicon");
+  const workspaceSource = await readFile("admin/o58-workspace.js", "utf8");
+  assert.match(workspaceSource, /\\/api\\/admin\\/o58-load\\?media=/, "admin thumbnails use authenticated media retrieval");
+
   const api = await page.request.get(`${previewUrl}/api/catalog-content`);
   assert.equal(api.status(), 200, "catalog-content Preview API");
   const payload = await api.json();
