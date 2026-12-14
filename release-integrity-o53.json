@@ -10,8 +10,8 @@
     },
     {
       "path": ".github/workflows/o58-b-v8-cert.yml",
-      "bytes": 1683,
-      "sha256": "86772d44c4a2d2b20310ae6965bb02a460626226fc465b28252d67b5d83879ff"
+      "bytes": 1697,
+      "sha256": "b6dc3b3ca5fe071efa90b3212372c9b4f009b97ebfd0a0c0781c215a4cc93c2b"
     },
     {
       "path": ".github/workflows/o58-drive-originals-ci.yml",

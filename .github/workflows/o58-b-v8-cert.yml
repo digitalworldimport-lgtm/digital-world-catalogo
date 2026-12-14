@@ -12,7 +12,9 @@ on:
       - "admin/**"
       - "assets/**"
       - "migrations-o58-b-clean/**"
-      - "test/o58-option-b-*.test.mjs", "test/order58-admin-auth-redirect.test.mjs", "test/order58-admin-network.test.mjs"
+      - "test/o58-option-b-*.test.mjs"
+      - "test/order58-admin-auth-redirect.test.mjs"
+      - "test/order58-admin-network.test.mjs"
   workflow_dispatch:
 permissions:
   contents: read
