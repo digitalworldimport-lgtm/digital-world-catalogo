@@ -2215,8 +2215,8 @@
     },
     {
       "path": "functions/api/o58-media/[id].js",
-      "bytes": 1095,
-      "sha256": "172045a333db775b14386a5c5496ff829700f2f9e6555705ac62d16c716a1d39"
+      "bytes": 1351,
+      "sha256": "3178f83a1d08f9e93360b17c3afa15e886c68751523bc20fd5060790e38cd063"
     },
     {
       "path": "functions/api/product-interactions.js",
@@ -2415,8 +2415,8 @@
     },
     {
       "path": "test/o58-open-graph-media.test.mjs",
-      "bytes": 1284,
-      "sha256": "b56dce783de296eed30ec9b6210ac1b44ca48322776716cf0768f0b3612993b9"
+      "bytes": 1672,
+      "sha256": "cd4b7ea5c2679f967ebd89e4e384b21c2133b695a934969e3d45eed37e6a5b13"
     },
     {
       "path": "test/o58-option-b-browser-smoke.test.mjs",
