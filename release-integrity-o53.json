@@ -175,8 +175,8 @@
     },
     {
       "path": "assets/dw-monogram.svg",
-      "bytes": 482,
-      "sha256": "8ba969fc29394d529139891aadb31be37e32ddbb35e08665a536d394df6206b3"
+      "bytes": 306,
+      "sha256": "832d14b44604797680a7c12ee063ede686960313e1c51677d83f3a1e253fa238"
     },
     {
       "path": "assets/juguetes/bicicletas-infantiles-rin-20/00_PORTADA.webp",
@@ -2245,8 +2245,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 25797,
-      "sha256": "748faae829832f90ba4278a8c55a03e082ee754af534cba49d804068e3f4124d"
+      "bytes": 25804,
+      "sha256": "eae9710bff59d633d4ac4662b4f18b118a0606fd1a15adbbbafd27a5186c0c99"
     },
     {
       "path": "lib/o58-drive.js",
@@ -2255,8 +2255,8 @@
     },
     {
       "path": "manifest.webmanifest",
-      "bytes": 485,
-      "sha256": "59e32537e3eb6f213f03b38ffc0f39d19cffa8f1d5526a23ff9fa1e74d7ec619"
+      "bytes": 515,
+      "sha256": "d519fe7893dd9a865b5ae1baa4018a3fdc3fa0ae27e1021788de0ee1ee1ccf4e"
     },
     {
       "path": "migrations-o58-b-clean/0001_option_b_clean_schema.sql",

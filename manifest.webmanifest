@@ -11,5 +11,5 @@
   "orientation": "portrait-primary",
   "background_color": "#080808",
   "theme_color": "#ff7900",
-  "icons": [{"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+  "icons": [{"src": "/assets/dw-monogram.svg?v=dw-icon-20261214", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
 }
