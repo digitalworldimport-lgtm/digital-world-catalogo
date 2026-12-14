@@ -10,6 +10,7 @@ on:
       - "functions/**"
       - "products.js"
       - "admin/**"
+      - "release-integrity-o53.json"
       - "assets/**"
       - "migrations-o58-b-clean/**"
       - "test/o58-option-b-*.test.mjs"
