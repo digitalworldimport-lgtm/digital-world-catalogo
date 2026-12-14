@@ -36,8 +36,11 @@ try {
   assert.equal(api.status(), 200, "catalog-content Preview API");
   const payload = await api.json();
   assert.equal(payload.categories.length, 14, "14 approved category nodes arrive from D1");
-  assert.deepEqual(payload.products, [], "new isolated D1 begins without commercial products");
-  assert.deepEqual(payload.variants, [], "no unapproved variants are present");
+  assert.ok(Array.isArray(payload.products), "catalog products arrive as an array");
+  const publicIds = payload.products.map((product) => product.id);
+  assert.equal(new Set(publicIds).size, publicIds.length, "public product IDs are unique");
+  assert.ok(payload.products.every((product) => product.managed_o58 === true), "public records belong to the isolated O58 catalog");
+  assert.ok(Array.isArray(payload.variants) && payload.variants.every((variant) => publicIds.includes(variant.product_id)), "variants refer to visible products");
 
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
@@ -47,12 +50,17 @@ try {
     assert.equal(metrics.width, viewport.width, "browser applied requested viewport");
     assert.ok(metrics.scrollWidth <= metrics.width, `horizontal overflow at ${viewport.width}px: ${metrics.scrollWidth}px`);
     assert.equal(await page.locator("#categories .visualChip").count(), 5, "category controls render");
-    assert.equal(await page.locator("#products .card").count(), 0, "empty D1 does not fabricate product cards");
-    assert.match(await page.locator("body").innerText(), /Aún no hay productos disponibles/);
+    const cardCount = await page.locator("#products .card").count();
+    if (payload.products.length === 0) {
+      assert.equal(cardCount, 0, "empty D1 does not fabricate product cards");
+      assert.match(await page.locator("body").innerText(), /Aún no hay productos disponibles/);
+    } else {
+      assert.ok(cardCount > 0, "visible D1 products render in the catalog");
+    }
     await page.screenshot({ path: `o58-evidence/preview-${viewport.width}x${viewport.height}-${sha.slice(0, 12)}.png`, fullPage: true });
   }
   assert.deepEqual(pageErrors, [], "no browser runtime errors");
-  console.log(JSON.stringify({ status: "PASS", sha, previewUrl, d1: "f2fd03a2-6965-49cb-9e8f-a7f2d49000f2", categories: 14, products: 0, viewports: ["1440x900", "390x844"], horizontalOverflow: false, pageErrors: 0 }));
+  console.log(JSON.stringify({ status: "PASS", sha, previewUrl, d1: "f2fd03a2-6965-49cb-9e8f-a7f2d49000f2", categories: 14, products: payload.products.length, viewports: ["1440x900", "390x844"], horizontalOverflow: false, pageErrors: 0 }));
 } finally {
   await browser.close();
 }

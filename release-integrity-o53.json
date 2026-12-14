@@ -2610,8 +2610,8 @@
     },
     {
       "path": "tools/o58-b-v8-preview-cert.mjs",
-      "bytes": 3742,
-      "sha256": "f98d91972c6e93318fb171b9d49fd724eae444345f2bd52e3ca06b7492821319"
+      "bytes": 4302,
+      "sha256": "342ba65be9824c21b438eae7242478f04361f4d3fe826b17159976291210f9b7"
     },
     {
       "path": "tools/o58-m2-b04-e2e.mjs",
