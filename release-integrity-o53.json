@@ -40,8 +40,8 @@
     },
     {
       "path": "admin/carga/index.html",
-      "bytes": 9431,
-      "sha256": "372fce49efd5d5f505964b8dd04ca28652330912009a79f4fe439339c70cfb9e"
+      "bytes": 9438,
+      "sha256": "9e3c2503c890d740e7a6d1d64e39a5c7875f010401a92a6423b72607c1c1cfd8"
     },
     {
       "path": "admin/carga/style.css",
@@ -176,7 +176,7 @@
     {
       "path": "assets/dw-monogram.svg",
       "bytes": 306,
-      "sha256": "832d14b44604797680a7c12ee063ede686960313e1c51677d83f3a1e253fa238"
+      "sha256": "cf1b35f346a63c1043edc8b07cb941e5817f42137258c482967732e1d8b4ed42"
     },
     {
       "path": "assets/juguetes/bicicletas-infantiles-rin-20/00_PORTADA.webp",
@@ -2105,8 +2105,8 @@
     },
     {
       "path": "favicon.svg",
-      "bytes": 334,
-      "sha256": "8fa4c33958ac81bcd95fc7649795763893e788eec6372fd328561abd5f62d53a"
+      "bytes": 306,
+      "sha256": "cf1b35f346a63c1043edc8b07cb941e5817f42137258c482967732e1d8b4ed42"
     },
     {
       "path": "functions/api/admin/auth-core.js",
