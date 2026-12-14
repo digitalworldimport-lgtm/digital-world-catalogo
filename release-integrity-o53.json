@@ -40,8 +40,8 @@
     },
     {
       "path": "admin/carga/index.html",
-      "bytes": 9349,
-      "sha256": "a45f84bf0ffa5a1fb5ca24e94ade3692a6a85d1e4000008866b8f6b1efb9bdfd"
+      "bytes": 9431,
+      "sha256": "372fce49efd5d5f505964b8dd04ca28652330912009a79f4fe439339c70cfb9e"
     },
     {
       "path": "admin/carga/style.css",
@@ -172,6 +172,11 @@
       "path": "assets/Dream_Beauty_Maquillaje_Infantil_06.webp",
       "bytes": 224232,
       "sha256": "3b25c9680b2861785990af3755a17e69a413eee7e1a8991238119de65ae1ad1f"
+    },
+    {
+      "path": "assets/dw-monogram.svg",
+      "bytes": 482,
+      "sha256": "8ba969fc29394d529139891aadb31be37e32ddbb35e08665a536d394df6206b3"
     },
     {
       "path": "assets/juguetes/bicicletas-infantiles-rin-20/00_PORTADA.webp",
@@ -2241,7 +2246,7 @@
     {
       "path": "index.html",
       "bytes": 25797,
-      "sha256": "8fe0c6002c3c21fa762a613250877204797a99a13179c755622b77acfe2df3f9"
+      "sha256": "748faae829832f90ba4278a8c55a03e082ee754af534cba49d804068e3f4124d"
     },
     {
       "path": "lib/o58-drive.js",
