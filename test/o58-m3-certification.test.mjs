@@ -18,8 +18,8 @@ test("el alta y publicación no dependen de Drive ni OAuth",()=>{
  assert.doesNotMatch(api,/El original aún no está archivado en Drive/);
  assert.match(html,/Google Drive no es necesario/);
 });
-test("el flujo acepta creación preparada con ChatGPT y conversión WebP",()=>{
- assert.match(html,/contenido preparado con ChatGPT/);
+test("el formulario carga fotos y convierte los originales antes de guardarlos",()=>{
+ assert.match(html,/Agregar fotos/);
  assert.match(editor,/canvas\.toBlob\(resolve,'image\/webp'/);
  assert.match(api,/validWebp\(bytes\)/);
 });
@@ -140,7 +140,7 @@ test("failed D1 batch returns a recoverable error without issuing partial writes
 });
 
 test("continuar un borrador conserva su identificador de D1",()=>{
- assert.match(workspace,/drafts\.map\(d=>\(\{draft:true,draftId:d\.draftId,/);
- assert.match(workspace,/encodeURIComponent\(p\.draftId\|\|p\.product_id\)/);
- assert.match(workspace,/if\(p\.draft\).*Continuar borrador.*encodeURIComponent\(p\.draftId\|\|p\.product_id\)/);
+ assert.match(workspace,/Continuar editando/);
+ assert.match(workspace,/encodeURIComponent\(draft\.draftId\)/);
+ assert.match(editor,/id:p\.draftId,state:'Borrador'/);
 });

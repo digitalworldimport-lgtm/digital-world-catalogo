@@ -102,9 +102,10 @@ function addCard(p){
  const share=button("↗   Compartir","",async event=>{event.stopPropagation();const url=location.origin+"/?variant="+encodeURIComponent(p.product_id)+"#ficha-"+encodeURIComponent(p.product_id);try{await navigator.clipboard.writeText(url);setMessage("Enlace copiado: "+p.name)}catch{prompt("Copia el enlace individual",url)}});
  const menu=document.createElement("details");menu.className="o58Menu";const summary=document.createElement("summary");summary.textContent="•••";summary.setAttribute("aria-label","Más opciones");const menuList=document.createElement("div");menuList.className="o58MenuList";
  const edit=button("Editar","o58Edit",event=>{event.stopPropagation();saveState();location.href="/admin/carga/?id="+encodeURIComponent(p.product_id)+"&return=1"});
+ const duplicate=button("Duplicar ficha","",event=>{event.stopPropagation();saveState();location.href="/admin/carga/?cloneFrom="+encodeURIComponent(p.product_id)});
  const remove=button("Eliminar","",event=>{event.stopPropagation();menu.open=false;confirmProducts([p],card)});
  const shareAction=share;shareAction.classList.add("o58Share");
- menuList.append(remove);menu.append(summary,menuList);menu.addEventListener("click",event=>event.stopPropagation());menu.addEventListener("toggle",()=>{if(menu.open)document.querySelectorAll("#o58Workspace .o58Menu[open]").forEach(other=>{if(other!==menu)other.open=false})});actions.append(toggle,edit,shareAction,menu);info.append(actions);
+ menuList.append(duplicate,remove);menu.append(summary,menuList);menu.addEventListener("click",event=>event.stopPropagation());menu.addEventListener("toggle",()=>{if(menu.open)document.querySelectorAll("#o58Workspace .o58Menu[open]").forEach(other=>{if(other!==menu)other.open=false})});actions.append(toggle,edit,shareAction,menu);info.append(actions);
  if(view==="grid"&&manageMode){img.onclick=()=>pick.click();name.onclick=()=>pick.click()}
  card.onclick=event=>{if(!manageMode||event.target===pick||event.target===img||event.target===name||event.target.closest("button,summary"))return;pick.click()};
  if(manageMode){card.classList.add("o58ItemManage")}
