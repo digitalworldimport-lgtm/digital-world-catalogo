@@ -91,7 +91,7 @@ function renderList(main){
 function addCard(p){
  const card=document.createElement("article");card.className="o58Item";const row=document.createElement("div");row.className="o58Row";
  const pick=document.createElement("input");pick.type="checkbox";pick.className="o58Pick";pick.checked=selectedProductIds.has(p.product_id);pick.setAttribute("aria-label","Seleccionar "+(p.name||p.product_id));pick.onclick=e=>e.stopPropagation();pick.onchange=()=>{if(pick.checked)selectedProductIds.add(p.product_id);else selectedProductIds.delete(p.product_id);updateBulkCount()};
- const img=document.createElement("img");img.className="o58Photo";img.loading="lazy";img.alt=p.name||"Producto";const photo=p.image_path||p.image;if(photo)img.src="/"+String(photo).replace(/^\/+/, "");else img.hidden=true;
+  const img=document.createElement("img");img.className="o58Photo";img.loading="lazy";img.alt=p.name||"Producto";const photo=p.image_path||p.image;if(photo){const stored=String(photo).match(/^api\/o58-media\/([a-f0-9]{64})$/);img.src=stored?"/api/admin/o58-load?media="+stored[1]:"/"+String(photo).replace(/^\/+/, "");}else img.hidden=true;
  const info=document.createElement("div");info.className="o58Info";const name=document.createElement("h3");name.textContent=p.name||p.product_id;const id=document.createElement("div");id.className="o58Meta";id.textContent=p.product_id||"";info.append(name,id);
  const price=priceText(p),priceEl=document.createElement("p");priceEl.className="o58Price";priceEl.textContent=price.promo?price.promo+" · "+price.regular:price.regular;info.append(priceEl);
  const state=document.createElement("div");state.className="o58Meta";state.textContent=p.active===1?"Disponible":p.active===0?"Agotado":"Estado no registrado";info.append(state);
