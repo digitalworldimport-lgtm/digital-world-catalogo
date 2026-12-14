@@ -48,9 +48,9 @@ test("los tres componentes usan el helper común y lo cargan antes de iniciar",(
  assert.doesNotMatch(panelSource,/\bfetch\s*\(/);
  assert.doesNotMatch(workspaceSource,/\bfetch\s*\(/);
  assert.doesNotMatch(editorSource,/\bfetch\s*\(/);
- assert.match(adminHtml,/network\.js\?v=o58-network-1[\s\S]*?panel\.js/);
- assert.match(adminHtml,/network\.js\?v=o58-network-1[\s\S]*?o58-workspace\.js/);
- assert.match(editorHtml,/network\.js\?v=o58-network-1/);
+ assert.match(adminHtml,/network\.js\?v=o58-network-2[\s\S]*?panel\.js/);
+ assert.match(adminHtml,/network\.js\?v=o58-network-2[\s\S]*?o58-workspace\.js/);
+ assert.match(editorHtml,/network\.js\?v=o58-network-2/);
  assert.match(panelSource,/DWAdminNetwork\.json\("\/api\/admin\/o58-load\?status=1"/);
  assert.match(panelSource,/DWAdminNetwork\.request\("\/"\+path/);
 });

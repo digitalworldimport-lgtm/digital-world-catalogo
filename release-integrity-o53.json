@@ -2561,7 +2561,7 @@
     {
       "path": "test/order58-admin-network.test.mjs",
       "bytes": 3201,
-      "sha256": "adbf86f2ae77f7c75b58aa6043f2eb6e63abdacb94c843b236552afc6892725b"
+      "sha256": "f1f72c246015615a550dd9bd5b6ba68f568ae47bdb90bb947f0cd75511d54874"
     },
     {
       "path": "test/order58-admin-origin.test.mjs",
