@@ -103,6 +103,6 @@ test("un fallo no controlado de API administrativa responde 503 JSON, nunca 401"
 
 test("la búsqueda vacía de Mis productos se guarda antes de F5",async()=>{
  const workspace=await readFile(new URL("../admin/o58-workspace.js",import.meta.url),"utf8");
- assert.match(workspace,/input\\.oninput=\\(\\)=>\\{query=input\\.value;if\\(!draftPage\\)savedProductQuery=query;saveState\\(\\);renderRows\\(true\\)\\}/);
- assert.match(workspace,/query="";savedProductQuery="";status="all";sortOrder="newest";saveState\\(\\);draw\\(\\)/);
+ assert.ok(workspace.includes("input.oninput=()=>{query=input.value;if(!draftPage)savedProductQuery=query;saveState();renderRows(true)}"));
+ assert.ok(workspace.includes('query="";savedProductQuery="";status="all";sortOrder="newest";saveState();draw()'));
 });
