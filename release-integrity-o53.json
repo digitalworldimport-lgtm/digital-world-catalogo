@@ -10,8 +10,8 @@
     },
     {
       "path": ".github/workflows/o58-b-v8-cert.yml",
-      "bytes": 1445,
-      "sha256": "ba40d74c8abd3a45d748585b0bf3df1e7814c1f07251a1260dcaac4f50c890cc"
+      "bytes": 1683,
+      "sha256": "86772d44c4a2d2b20310ae6965bb02a460626226fc465b28252d67b5d83879ff"
     },
     {
       "path": ".github/workflows/o58-drive-originals-ci.yml",
@@ -41,7 +41,7 @@
     {
       "path": "admin/carga/index.html",
       "bytes": 9438,
-      "sha256": "9e3c2503c890d740e7a6d1d64e39a5c7875f010401a92a6423b72607c1c1cfd8"
+      "sha256": "696976165eaa347fba4b0cb79ed6e81a3c554995bd270438a84f7cea2c8db6e6"
     },
     {
       "path": "admin/carga/style.css",
@@ -55,8 +55,8 @@
     },
     {
       "path": "admin/index.html",
-      "bytes": 12903,
-      "sha256": "b5f32dc5ef7bd7b16069d8d9c6ab664d50a35580213e27fadd9388b4ced08c76"
+      "bytes": 13255,
+      "sha256": "cb18f397873fee3d4f03056314b4afe70bd97332dfd888439bf5c5828cdf6788"
     },
     {
       "path": "admin/m2/app.js",
@@ -70,8 +70,8 @@
     },
     {
       "path": "admin/network.js",
-      "bytes": 963,
-      "sha256": "d307249e79df297b5e5ee085369f4262ff5702553098898df5917f2236911a09"
+      "bytes": 1158,
+      "sha256": "f2392ba1af7389866cd0b450999b69825357a05c36388a54452a0ba74c3f2189"
     },
     {
       "path": "admin/o58-import/app.js",
@@ -105,8 +105,8 @@
     },
     {
       "path": "admin/panel.js",
-      "bytes": 27756,
-      "sha256": "5f9effba26fd7928101e58aedb6c156497bb8227fe07a48cc6503a9fe44dacb2"
+      "bytes": 28346,
+      "sha256": "91772ffc070332e7b2cb07fbcedfbf18ab2718037f621af17f8c8dcccb5d9ad3"
     },
     {
       "path": "app.js",
@@ -2109,9 +2109,14 @@
       "sha256": "cf1b35f346a63c1043edc8b07cb941e5817f42137258c482967732e1d8b4ed42"
     },
     {
+      "path": "functions/api/admin/_middleware.js",
+      "bytes": 487,
+      "sha256": "fc338602d59ebaef6c25e441e28394e8fbd8f38e6f7af7d9b5f791d7f5c5fa55"
+    },
+    {
       "path": "functions/api/admin/auth-core.js",
-      "bytes": 5562,
-      "sha256": "ce20b556d552ce400d572072cb14ae82b0a8937763df70312601c7e5071385ec"
+      "bytes": 5531,
+      "sha256": "7bb501a796bf6a981efa8ea3afdad249fec01d9ce807bcff2f0ad581f03c1785"
     },
     {
       "path": "functions/api/admin/auth.js",
@@ -2550,13 +2555,13 @@
     },
     {
       "path": "test/order58-admin-auth-redirect.test.mjs",
-      "bytes": 3933,
-      "sha256": "7052269be9bfa6769649cc411cc4853d9a8b67900469aceda1e48111db6ec763"
+      "bytes": 5927,
+      "sha256": "5080076b2ba276bfe0f5ac908991bef45e63fa18b26fbc23cc7e74dad1b0026a"
     },
     {
       "path": "test/order58-admin-network.test.mjs",
-      "bytes": 2829,
-      "sha256": "6ce73466b7d18a694017941be8d91899a2bfc2212424e088b7be202dbb2ecf3f"
+      "bytes": 3201,
+      "sha256": "adbf86f2ae77f7c75b58aa6043f2eb6e63abdacb94c843b236552afc6892725b"
     },
     {
       "path": "test/order58-admin-origin.test.mjs",

@@ -28,11 +28,9 @@ function cookieValue(request){
 }
 export async function getSession(request,env){
  const token=cookieValue(request);if(!token)return null;
- try{
-  const sessionHash=await sha256(token);
-  const row=await env.CATALOG_DB.prepare("SELECT s.user_id,u.username FROM catalog_admin_sessions s JOIN catalog_admin_users u ON u.id=s.user_id WHERE s.session_hash=? AND s.expires_at>CURRENT_TIMESTAMP").bind(sessionHash).first();
-  return row?{userId:row.user_id,username:row.username,sessionHash,token}:null;
- }catch{return null}
+ const sessionHash=await sha256(token);
+ const row=await env.CATALOG_DB.prepare("SELECT s.user_id,u.username FROM catalog_admin_sessions s JOIN catalog_admin_users u ON u.id=s.user_id WHERE s.session_hash=? AND s.expires_at>CURRENT_TIMESTAMP").bind(sessionHash).first();
+ return row?{userId:row.user_id,username:row.username,sessionHash,token}:null
 }
 export async function authorized(request,env){return !!(await getSession(request,env))}
 export function sameOrigin(request){

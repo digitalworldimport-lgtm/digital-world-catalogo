@@ -9,15 +9,17 @@
 <link rel="stylesheet" href="/admin/panel.css?v=o58-login-header-1">
 <link rel="stylesheet" href="/admin/o58-workspace.css?v=o58-m1-21">
 <script defer src="/products.js"></script>
-<script defer src="/admin/network.js?v=o58-network-1"></script>
+<script defer src="/admin/network.js?v=o58-network-2"></script>
 <script defer src="/admin/auth-return.js?v=o58-auth-return-1"></script>
-<script defer src="/admin/panel.js?v=o58-m1-21"></script>
+<script defer src="/admin/panel.js?v=o58-session-1"></script>
 <script defer src="/admin/o58-workspace.js?v=o58-m1-21"></script>
 </head>
 <body>
 <header><img src="/admin/carga/v13-logo.png" alt="Digital World Import"><h1>Administración del catálogo</h1><a href="/">Ver catálogo</a><label class="themeControl">Tema <select id="adminTheme"><option value="light">Claro</option><option value="dark">Oscuro</option><option value="system">Sistema</option></select></label></header>
 <main>
 <section id="accessViews">
+<section id="sessionChecking" hidden><h2>Verificando sesión</h2><p>Estamos comprobando el acceso administrativo.</p></section>
+<section id="sessionUnavailable" hidden><h2>No se pudo comprobar la sesión</h2><p>No ingreses de nuevo todavía. Puedes reintentar la verificación.</p><button type="button" id="retryAuth">Reintentar</button></section>
 <form id="login" hidden>
 <h2>Acceso administrativo</h2>
 <label>Usuario <input id="loginUsername" type="text" required minlength="3" maxlength="40" autocomplete="username"></label>

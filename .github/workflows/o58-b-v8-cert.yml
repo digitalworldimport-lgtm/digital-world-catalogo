@@ -12,7 +12,7 @@ on:
       - "admin/**"
       - "assets/**"
       - "migrations-o58-b-clean/**"
-      - "test/o58-option-b-*.test.mjs"
+      - "test/o58-option-b-*.test.mjs", "test/order58-admin-auth-redirect.test.mjs", "test/order58-admin-network.test.mjs"
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Run focused session continuity tests
+        run: node --test test/order58-admin-auth-redirect.test.mjs test/order58-admin-network.test.mjs
       - name: Install Playwright Core without browser download
         run: npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.65.2
       - name: Certify exact Cloudflare SHA, real D1 API, and responsive UI

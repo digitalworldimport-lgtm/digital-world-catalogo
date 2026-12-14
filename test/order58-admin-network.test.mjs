@@ -54,3 +54,10 @@ test("los tres componentes usan el helper común y lo cargan antes de iniciar",(
  assert.match(panelSource,/DWAdminNetwork\.json\("\/api\/admin\/o58-load\?status=1"/);
  assert.match(panelSource,/DWAdminNetwork\.request\("\/"\+path/);
 });
+
+test("una respuesta no JSON conserva el estado HTTP y evita tratar HTML como cierre de sesión",async()=>{
+ const network=loadNetwork(async()=>({ok:false,status:503,json:async()=>{throw new SyntaxError("Unexpected token <")}}));
+ const result=await network.json("/api/admin/auth",{},100);
+ assert.equal(result.r.status,503);
+ assert.match(result.d.error,/HTTP 503/);
+});
