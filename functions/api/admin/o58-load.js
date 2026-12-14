@@ -68,6 +68,7 @@ export async function onRequestPost({request,env}){
  }
  if(!p||!pattern.test(p.draftId||"")||!["draft","publish"].includes(p.action)||typeof p.description!=="string"||!Array.isArray(p.photos)||p.photos.length>10)return reject("Revisa los datos de la ficha.");
  const title=typeof p.title==="string"?p.title.trim():"";
+ if(p.action==="publish"&&(!p.category||!await db.prepare("SELECT category_id FROM catalog_categories WHERE category_id=? AND parent_id IS NULL AND active=1").bind(p.category).first()))return reject("Para publicar, selecciona una categoría principal activa.");
  if(p.action==="publish"&&!p.edit&&!p.code){
   const prefix=p.category==="cat-munecas"||p.category==="cat-otros-juguetes"?"DW-JUG-":"DW-SON-";
   for(let attempt=0;attempt<32;attempt++){
@@ -101,8 +102,8 @@ export async function onRequestPost({request,env}){
  }else deliveryText=p.delivery===true?"A consultar":"";
  if(p.action==="publish"&&!!(existing||priorPrice)!==!!p.edit)return reject("El identificador ya existe o no corresponde a la ficha seleccionada.",409);
  if(p.action==="publish"&&!p.edit&&!p.confirmDuplicate&&await db.prepare("SELECT product_id FROM catalog_products WHERE lower(name)=lower(?) LIMIT 1").bind(title).first())return json({error:"Posible duplicado. Confirma para continuar.",duplicate:true},409);
- if(p.category&&!await db.prepare("SELECT category_id FROM catalog_categories WHERE category_id=? AND parent_id IS NULL AND active=1").bind(p.category).first()&&p.category!==existing?.category_id)return reject("Categoría inválida.");
- if(p.subcategory&&(!p.category||(!await db.prepare("SELECT category_id FROM catalog_categories WHERE category_id=? AND parent_id=? AND active=1").bind(p.subcategory,p.category).first()&&p.subcategory!==existing?.subcategory_id)))return reject("Subcategoría inválida.");
+ if(p.category&&p.action==="draft"&&!await db.prepare("SELECT category_id FROM catalog_categories WHERE category_id=? AND parent_id IS NULL AND active=1").bind(p.category).first()&&p.category!==existing?.category_id)return reject("Categoría inválida.");
+ if(p.subcategory&&(!p.category||(!await db.prepare("SELECT category_id FROM catalog_categories WHERE category_id=? AND parent_id=? AND active=1").bind(p.subcategory,p.category).first()&&(p.action==="publish"||p.subcategory!==existing?.subcategory_id))))return reject("Subcategoría inválida.");
  const media=[],gallery=[];
  for(const photo of p.photos){
   if(p.cloneFrom&&typeof photo?.path==="string"&&!clonePaths.has(photo.path))return reject("La copia solo puede reutilizar fotos de la ficha de origen.");

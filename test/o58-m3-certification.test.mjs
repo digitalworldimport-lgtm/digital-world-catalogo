@@ -1,14 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
+import {createHash} from "node:crypto";
 import {onRequestPost,onRequestGet} from "../functions/api/admin/o58-load.js";
 
 const root=new URL("../",import.meta.url);
-const [editor,html,workspace,api]=await Promise.all([
+const [editor,html,workspace,api,jpegFixture]=await Promise.all([
  readFile(new URL("admin/carga/app.js",root),"utf8"),
  readFile(new URL("admin/carga/index.html",root),"utf8"),
  readFile(new URL("admin/o58-workspace.js",root),"utf8"),
- readFile(new URL("functions/api/admin/o58-load.js",root),"utf8")
+ readFile(new URL("functions/api/admin/o58-load.js",root),"utf8"),
+ readFile(new URL("test/fixtures/o58-og-fixture.jpg",root))
 ]);
 
 test("el alta y publicación no dependen de Drive ni OAuth",()=>{
@@ -61,7 +63,7 @@ test("el reordenamiento funciona con puntero y conserva alternativa de teclado",
 });
 
 const token="a".repeat(64),mediaId="b".repeat(64),mediaPath="api/o58-media/"+mediaId;
-function labMock({products={},prices={},failBatch=false,mediaIds=[mediaId]}={}){
+function labMock({products={},prices={},failBatch=false,mediaIds=[mediaId],activeCategories=["cat-audio"]}={}){
  const batches=[];
  const source={product_id:"DW-SON-123456",record_type:"product",name:"Producto origen",category_id:null,subcategory_id:null,description:"Descripción",image_path:mediaPath,gallery_json:JSON.stringify([mediaPath]),specifications_json:"[]",specification_source:null,delivery_text:"",updated_by:"test",update_reason:"fixture"};
  const db={prepare(sql){let args=[];return{sql,args,bind(...values){args=values;this.args=values;return this;},async first(){
@@ -71,7 +73,7 @@ function labMock({products={},prices={},failBatch=false,mediaIds=[mediaId]}={}){
   if(sql.includes("SELECT * FROM catalog_prices WHERE product_id=?"))return prices[args[0]]||null;
   if(sql.includes("SELECT product_id FROM catalog_products WHERE product_id=?"))return products[args[0]]?{product_id:args[0]}:null;
   if(sql.includes("lower(name)=lower(?)"))return null;
-  if(sql.includes("catalog_categories"))return{category_id:args[0]};
+  if(sql.includes("catalog_categories"))return activeCategories.includes(args[0])?{category_id:args[0]}:null;
   if(sql.includes("SELECT id FROM o58_media WHERE id=?"))return mediaIds.includes(args[0])?{id:args[0]}:null;
   return null;
  },async all(){
@@ -88,15 +90,26 @@ function postPayload(body,host="https://lab.example"){
 function fakeWebp(){
  const bytes=new Uint8Array(30);bytes.set([82,73,70,70]);new DataView(bytes.buffer).setUint32(4,22,true);bytes.set([87,69,66,80,86,80,56,32],8);return Buffer.from(bytes).toString("base64");
 }
+function fakePhoto(){return{data:fakeWebp(),og_data:jpegFixture.toString("base64"),og_sha256:createHash("sha256").update(jpegFixture).digest("hex")};}
 function payload(overrides={}){
- return{draftId:"00000000-0000-4000-8000-000000000001",action:"publish",edit:false,code:"",cloneFrom:null,changedFields:[],title:"Prueba O58",description:"",category:"",subcategory:"",regular:12000,promo:null,available:true,deliveryMode:"none",deliveryText:"",photos:[{data:fakeWebp()}],...overrides};
+ return{draftId:"00000000-0000-4000-8000-000000000001",action:"publish",edit:false,code:"",cloneFrom:null,changedFields:[],title:"Prueba O58",description:"",category:"cat-audio",subcategory:"",regular:12000,promo:null,available:true,deliveryMode:"none",deliveryText:"",photos:[fakePhoto()],...overrides};
 }
 
+test("API bloquea publicación sin categoría activa antes de escribir",async()=>{
+ for(const category of ["","inactive-category"]){
+  const mock=labMock(),response=await onRequestPost({request:postPayload(payload({category})),env:mock.env}),data=await response.json();
+  assert.equal(response.status,400);assert.match(data.error,/categoría principal activa/i);assert.equal(mock.batches.length,0);
+ }
+});
+test("interfaz exige categoría principal activa antes de publicar",()=>{
+ assert.match(editor,/action==='publish'&&!p\.category/);
+});
+
 test("handler publica WebP, avisa duplicados y no consulta Drive",async()=>{
- const mock=labMock(),request=postPayload(payload({photos:[{data:fakeWebp()},{data:fakeWebp()}]}));
+ const mock=labMock(),request=postPayload(payload({photos:[fakePhoto(),fakePhoto()]}));
  const response=await onRequestPost({request,env:mock.env}),data=await response.json();
  assert.equal(response.status,200);assert.match(data.product_id,/^DW-SON-[0-9]{6}$/);assert.equal(data.duplicatePhotos,true);
- const sql=mock.batches[0].map(x=>x.sql).join("\n");assert.match(sql,/INSERT OR IGNORE INTO o58_media/);assert.doesNotMatch(sql,/o58_drive|oauth/i);
+ const sql=mock.batches[0].map(x=>x.sql).join("\n");assert.match(sql,/INSERT INTO o58_media.*ON CONFLICT\(id\) DO UPDATE/s);assert.doesNotMatch(sql,/o58_drive|oauth/i);
 });
 test("handler edita solamente precio modificado y conserva la ficha",async()=>{
  const row={...labMock().source,product_id:"DW-SON-987654",name:"Ficha conservada"};

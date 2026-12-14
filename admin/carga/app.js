@@ -247,6 +247,7 @@ async function save(action){
  if(p.title.length>100&&(!editing||p.title!==saved.find(r=>r.id===id)?.title))return message('El título admite hasta 100 caracteres.',true);
  if(p.delivery==='custom'&&!p.deliveryCustom.trim())return message('Indica las condiciones de delivery personalizado.',true);
  if(p.promo&&(!p.regular||Number(p.promo)>=Number(p.regular)))return message('El precio promocional debe ser menor que el regular.',true);
+ if(action==='publish'&&!p.category)return message('Para publicar debes seleccionar una categoría principal activa.',true);
  if(action==='publish'&&(!p.title||!photos.length))return message('Para publicar necesitas título y foto.',true);
  if(!$('regular').checkValidity()||!$('promo').checkValidity())return message('Revisa los precios.',true);
  const previous=saved.find(r=>r.id===id),wasEditing=editing,localKeyBefore=localDraftKey();
