@@ -35,15 +35,18 @@ try {
   const catalogResponse = await page.request.get(previewUrl);
   assert.equal(catalogResponse.status(), 200, "catalog Preview page");
   const catalogHtml = await catalogResponse.text();
-  assert.match(catalogHtml, /rel="icon" type="image\\/svg\\+xml" href="\\/assets\\/dw-monogram\\.svg\\?v=dw-mini-1"/, "catalog favicon points to compact DW monogram");
+  const faviconLink = 'rel="icon" type="image/svg+xml" href="/assets/dw-monogram.svg?v=dw-mini-1"';
+  assert.ok(catalogHtml.includes(faviconLink), "catalog favicon points to compact DW monogram");
   const iconResponse = await page.request.get(previewUrl + "/assets/dw-monogram.svg?v=dw-mini-1");
   assert.equal(iconResponse.status(), 200, "DW favicon asset is served");
-  assert.match(iconResponse.headers()["content-type"] || "", /image\\/svg\\+xml/i, "DW favicon is served as SVG");
-  assert.match(await iconResponse.text(), /tspan fill="#FE6901">D<\\/tspan><tspan fill="#FFFFFF">W<\\/tspan>/, "DW initials render in the favicon");
+  const iconType = iconResponse.headers()["content-type"] || "";
+  assert.ok(iconType.toLowerCase().includes("image/svg+xml"), "DW favicon is served as SVG");
+  const iconSvg = await iconResponse.text();
+  assert.ok(iconSvg.includes('tspan fill="#FE6901">D</tspan><tspan fill="#FFFFFF">W</tspan>'), "DW initials render in the favicon");
   const uploadHtml = await readFile("admin/carga/index.html", "utf8");
-  assert.match(uploadHtml, /rel="icon" type="image\\/svg\\+xml" href="\\/assets\\/dw-monogram\\.svg\\?v=dw-mini-1"/, "upload panel uses the same DW favicon");
+  assert.ok(uploadHtml.includes(faviconLink), "upload panel uses the same DW favicon");
   const workspaceSource = await readFile("admin/o58-workspace.js", "utf8");
-  assert.match(workspaceSource, /\\/api\\/admin\\/o58-load\\?media=/, "admin thumbnails use authenticated media retrieval");
+  assert.ok(workspaceSource.includes("/api/admin/o58-load?media="), "admin thumbnails use authenticated media retrieval");
 
   const api = await page.request.get(`${previewUrl}/api/catalog-content`);
   assert.equal(api.status(), 200, "catalog-content Preview API");
