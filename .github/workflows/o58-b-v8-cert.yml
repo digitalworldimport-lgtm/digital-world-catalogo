@@ -1,7 +1,7 @@
 name: O58-B V8 isolated Preview certification
 on:
   push:
-    branches: [o58-b-v8-search-nav-fix-20261214]
+    branches: [o58-b-v8-lab-20261213]
     paths:
       - ".github/workflows/o58-b-v8-cert.yml"
       - "tools/o58-b-v8-preview-cert.mjs"
