@@ -2681,7 +2681,7 @@
     {
       "path": "release-integrity-o53.json",
       "bytes": 97578,
-      "sha256": "b55c084bb6b1907adde1dfd2b958dd1e118a4ec6c34b983081203e299e45260f"
+      "sha256": "d79362315ef0da6a9edd79e4a9710cb4e866b1402ab61ec53d0feab93e1418d3"
     },
     {
       "path": "functions/_o59-share.mjs",
@@ -2700,8 +2700,8 @@
     },
     {
       "path": "functions/api/o59-cert-bootstrap.js",
-      "bytes": 6542,
-      "sha256": "1e8474a1f5364080766a588b96ddc137aa141e990a0a0d15dd9af6bb4cf9f9fa"
+      "bytes": 8058,
+      "sha256": "19d951068649a8672b7da06713b1c2d69b805797e6b04d13902ccace8d12b491"
     }
   ]
 }

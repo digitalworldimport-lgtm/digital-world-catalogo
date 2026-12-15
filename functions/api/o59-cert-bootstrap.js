@@ -24,6 +24,26 @@ export async function onRequestPost({request,env}){
  if(!o58PreviewRequest(request,env)||!env.CATALOG_DB||!sameOrigin(request))return json({error:"Entorno no autorizado"},403);
  const token=(request.headers.get("Authorization")||"").match(/^Bearer ([a-f0-9]{64})$/)?.[1];
  if(!token||!await equalSecret(await digest(new TextEncoder().encode(token)),tokenHash))return json({error:"Acceso denegado"},401);
+ if(request.headers.get("Content-Type")==="application/octet-stream"){
+  const db=env.CATALOG_DB,id=request.headers.get("X-O59-Media-Id")||"",length=Number(request.headers.get("X-O59-WebP-Length"));
+  if(!media.has(id)||!Number.isSafeInteger(length)||length<30||length>460800||Number(request.headers.get("Content-Length")||0)>921600)return json({error:"Medio inválido"},400);
+  let stage="guard";
+  try{
+   const guard=await state(db);if(!guard||guard.sealed)return json({error:"Inicialización cerrada"},403);
+   if(await stmt(db,"SELECT id FROM o58_media WHERE id=?",id).first())return json({ok:true,id,existing:true});
+   stage="bytes";const body=await request.arrayBuffer();
+   if(body.byteLength>921600||body.byteLength<length||(!covers.has(id)&&body.byteLength!==length))return json({error:"Tamaño inválido"},400);
+   const webp=body.slice(0,length),w=new Uint8Array(webp);
+   if(String.fromCharCode(...w.subarray(0,4))!=="RIFF"||String.fromCharCode(...w.subarray(8,12))!=="WEBP"||await digest(webp)!==id)return json({error:"Hash WebP inválido"},400);
+   let jpeg=null;
+   if(covers.has(id)){
+    jpeg=body.slice(length);const j=new Uint8Array(jpeg);
+    if(j.length<128||j.length>460800||j[0]!==255||j[1]!==216||j.at(-2)!==255||j.at(-1)!==217)return json({error:"JPEG inválido"},400);
+   }
+   stage="insert";await stmt(db,"INSERT INTO o58_media(id,bytes,og_bytes) VALUES(?,?,?)",id,webp,jpeg).run();
+   return json({ok:true,id});
+  }catch{return json({error:"No se pudo guardar el medio",stage},503)}
+ }
  const parsed=await parseJson(request,1300000);if(parsed.error)return json({error:parsed.error},parsed.status);
  const p=parsed.value||{},db=env.CATALOG_DB;
  let stage="guard";
