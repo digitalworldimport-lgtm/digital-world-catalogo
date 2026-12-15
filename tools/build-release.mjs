@@ -3,7 +3,7 @@ import path from "node:path";
 import {createHash} from "node:crypto";
 const root=process.cwd(),dist=path.join(root,"dist");
 const manifest=JSON.parse(await readFile(path.join(root,"release-integrity-o53.json"),"utf8"));
-const allowed=["index.html","styles.css","app.js","products.js","catalog-view.js","pwa.js","service-worker.js","manifest.webmanifest","favicon.svg","admin","assets"];
+const allowed=["index.html","styles.css","app.js","products.js","catalog-view.js","catalog-images.js","pwa.js","service-worker.js","manifest.webmanifest","favicon.svg","admin","assets"];
 await rm(dist,{recursive:true,force:true});await mkdir(dist,{recursive:true});
 for(const name of allowed)await cp(path.join(root,name),path.join(dist,name),{recursive:true});
 const map=new Map(manifest.files.map(x=>[x.path,x]));

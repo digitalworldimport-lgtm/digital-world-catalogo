@@ -5,7 +5,7 @@ const root=process.cwd(),manifestPath="release-integrity-o53.json",excluded=new 
 const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
 const swPath=path.join(root,"service-worker.js");
 let sw=await readFile(swPath,"utf8");
-for(const name of ["app.js","products.js","styles.css","catalog-view.js"]){
+for(const name of ["app.js","products.js","styles.css","catalog-view.js","catalog-images.js"]){
  const bytes=await readFile(path.join(root,name)),marker='"'+"/"+name+'":{bytes:',start=sw.indexOf(marker);
  if(start<0||sw.indexOf(marker,start+marker.length)>=0)throw new Error("Missing/duplicate Service Worker pin: "+name);
  const end=sw.indexOf("}",start),old=sw.slice(start,end+1),replacement=marker+bytes.byteLength+',sha256:"'+digest(bytes)+'"}';
@@ -26,6 +26,6 @@ async function walk(dir=""){
 await walk();files.sort((a,b)=>a.localeCompare(b,"es"));
 const entries=[];
 for(const file of files){const bytes=await readFile(path.join(root,file));entries.push({path:file,bytes:bytes.byteLength,sha256:digest(bytes)})}
-const out={format:"dw-release-integrity-v1",order:54,algorithm:"SHA-256",files:entries};
+const out={format:"dw-release-integrity-v1",order:59,algorithm:"SHA-256",files:entries};
 await writeFile(path.join(root,manifestPath),JSON.stringify(out,null,2)+"\n","utf8");
-console.log(JSON.stringify({files:entries.length,manifest:manifestPath,pins:entries.filter(x=>["app.js","products.js","styles.css","catalog-view.js"].includes(x.path)).map(x=>({path:x.path,bytes:x.bytes,sha256:x.sha256}))},null,2));
+console.log(JSON.stringify({files:entries.length,manifest:manifestPath,pins:entries.filter(x=>["app.js","products.js","styles.css","catalog-view.js","catalog-images.js"].includes(x.path)).map(x=>({path:x.path,bytes:x.bytes,sha256:x.sha256}))},null,2));
