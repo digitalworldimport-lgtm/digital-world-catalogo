@@ -1,12 +1,13 @@
 "use strict";
 // const CACHE="dw-catalog-shell-order44-admin-content-r1" is historical and intentionally retained, never deleted.
-const CACHE="dw-catalog-shell-o58-admin-return-r4";
-const SHELL=["/","/index.html","/styles.css","/app.js","/products.js","/catalog-view.js","/pwa.js","/manifest.webmanifest","/favicon.svg"];
+const CACHE="dw-catalog-shell-o59-ficha-fotos-r1";
+const SHELL=["/","/index.html","/styles.css","/app.js","/products.js","/catalog-view.js","/catalog-images.js","/pwa.js","/manifest.webmanifest","/favicon.svg"];
 // Hashes and byte lengths were generated from the release source and are also checked by verify:release.
 const PINNED={
- "/app.js":{bytes:72312,sha256:"a3d6a4ec15195ec4c2fc05c23aa137ff210d85848607ff0c84d788a7a771daa2"},
+ "/catalog-images.js":{bytes:1491,sha256:"7cec4e674e232ae46b188408daeacf85f105ec4bd4fd24e16d1b04a0268c77ff"},
+ "/app.js":{bytes:72627,sha256:"42e4e73ae49927e2125c70f94b563308030c6d159babdfb5862a00bc7bf4d011"},
  "/products.js":{bytes:374,sha256:"244609e27cb25c754724f918df0e811e22f1c29b80a7072733cff5d09e7b77e5"},
- "/styles.css":{bytes:145462,sha256:"6f65918a753ec6792f4df7b28ff72dc34c7d4f52bcd9c7d5d0473d043e73d1d7"},
+ "/styles.css":{bytes:148212,sha256:"c57444cb1973af36b5a2e982993b7b140540b3e2fd7316aa8d6bd057e683536b"},
  "/catalog-view.js":{bytes:1048,sha256:"fe02dc9327227eb39efc36c002d553bf997974cbd8125b2a9a4f26bb13fe8abf"},
 };
 async function readVerified(path){
