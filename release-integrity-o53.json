@@ -55,8 +55,8 @@
     },
     {
       "path": "admin/index.html",
-      "bytes": 13255,
-      "sha256": "cb18f397873fee3d4f03056314b4afe70bd97332dfd888439bf5c5828cdf6788"
+      "bytes": 13260,
+      "sha256": "37f55984cc1a5cc0bf5715a142d48d8620fcdea3cabf54f833e80991c23d20ed"
     },
     {
       "path": "admin/m2/app.js",
@@ -105,8 +105,8 @@
     },
     {
       "path": "admin/panel.js",
-      "bytes": 28346,
-      "sha256": "91772ffc070332e7b2cb07fbcedfbf18ab2718037f621af17f8c8dcccb5d9ad3"
+      "bytes": 28953,
+      "sha256": "ed4acc91911b27c05dff4a06cf95397870a54685a9011e9c666a85371f171085"
     },
     {
       "path": "app.js",
@@ -2681,7 +2681,7 @@
     {
       "path": "release-integrity-o53.json",
       "bytes": 97578,
-      "sha256": "d79362315ef0da6a9edd79e4a9710cb4e866b1402ab61ec53d0feab93e1418d3"
+      "sha256": "6eeb1b55a4c15be3e7a0291335c83f770ba9eefe6c7bd12923039d2c6bcb07f0"
     },
     {
       "path": "functions/_o59-share.mjs",
