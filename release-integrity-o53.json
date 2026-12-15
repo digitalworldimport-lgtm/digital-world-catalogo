@@ -2679,6 +2679,11 @@
       "sha256": "978b876878630c50e861c4e5dc9a647eea7a14aa9bdd4a82d74e1f30d07fd422"
     },
     {
+      "path": "release-integrity-o53.json",
+      "bytes": 97416,
+      "sha256": "390bda300514ceeb1349f1e7ccd6aa595d2c1d3a672d1ee27060a2ac436e7b44"
+    },
+    {
       "path": "functions/_o59-share.mjs",
       "bytes": 4414,
       "sha256": "4f651aadd83d0f39b8b64c03476be450a957e153f3adce687d3a20f1f2a8a870"
@@ -2695,8 +2700,8 @@
     },
     {
       "path": "functions/api/o59-cert-bootstrap.js",
-      "bytes": 6348,
-      "sha256": "d37ed351b93d970e08b7caa8adfb4a873d72046c92213a282233a79f186206f4"
+      "bytes": 6367,
+      "sha256": "7171055e5d3a1e1332df5534c7f5b45bf0a9593782ba83313aa94f3a113d75a5"
     }
   ]
 }

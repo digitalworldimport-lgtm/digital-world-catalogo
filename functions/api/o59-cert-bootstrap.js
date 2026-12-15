@@ -28,7 +28,7 @@ export async function onRequestPost({request,env}){
  const p=parsed.value||{},db=env.CATALOG_DB;
  try{
   if(p.action==="init"){
-   const tables=await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all();
+   const tables=await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name<>'_cf_KV'").all();
    if(tables.results.length)return json({error:"La base no está vacía"},409);
    const u=p.user;
    if(!u||u.username!=="o59-cert"||![u.password_salt,u.recovery_salt].every(x=>/^[a-f0-9]{32}$/.test(x))||
