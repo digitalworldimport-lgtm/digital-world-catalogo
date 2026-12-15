@@ -199,11 +199,26 @@ zoomImg.addEventListener("touchcancel",()=>{zoomTouch=null},{passive:true});
 zoomImg.addEventListener("touchend",e=>{const start=zoomTouch;zoomTouch=null;if(!start||e.touches.length||!e.changedTouches.length)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;if(classifySwipe(dx,dy,{threshold:48,ratio:1.35})==="horizontal"){if(e.cancelable)e.preventDefault();stepZoom(dx<0?1:-1);return}if(classifySwipe(dx,dy,{threshold:75,ratio:1.3})==="vertical"){const before=detailIndex;if(e.cancelable)e.preventDefault();detailStep(dy<0?1:-1);if(detailIndex!==before){zoomPhotos=gallery(detailCurrent);zoomIndex=0;updateZoom()}}},{passive:false});
 
 $("#zoomDialog").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();stepZoom(e.key==="ArrowLeft"?-1:1)}});
-const syncNavigationFilters=changed=>{const active=$("#"+changed);if(active?.checked)$("#"+(changed==="promoOnly"?"favoritesOnly":"promoOnly")).checked=false;resetRender()};$("#promoOnly").onchange=()=>syncNavigationFilters("promoOnly");$("#favoritesOnly").onchange=()=>syncNavigationFilters("favoritesOnly");document.addEventListener("click",e=>{const menu=document.querySelector(".catalogSettings");if(menu?.open&&!menu.contains(e.target))menu.open=false});document.addEventListener("keydown",e=>{if(e.key==="Escape"){const menu=document.querySelector(".catalogSettings");if(menu)menu.open=false;if($("#drawer").classList.contains("open"))toggle(false)}});$("#zoomClose").onclick=()=>$("#zoomDialog").close();$("#zoomDialog").onclick=e=>{if(e.target===$("#zoomDialog"))$("#zoomDialog").close()};async function loadCatalogContent(){
- try{
-  const response=await fetch("/api/catalog-content",{cache:"no-store",signal:AbortSignal.timeout(8000)});
-  if(!response.ok)return;
-  const data=await response.json();
+const syncNavigationFilters=changed=>{const active=$("#"+changed);if(active?.checked)$("#"+(changed==="promoOnly"?"favoritesOnly":"promoOnly")).checked=false;resetRender()};$("#promoOnly").onchange=()=>syncNavigationFilters("promoOnly");$("#favoritesOnly").onchange=()=>syncNavigationFilters("favoritesOnly");document.addEventListener("click",e=>{const menu=document.querySelector(".catalogSettings");if(menu?.open&&!menu.contains(e.target))menu.open=false});document.addEventListener("keydown",e=>{if(e.key==="Escape"){const menu=document.querySelector(".catalogSettings");if(menu)menu.open=false;if($("#drawer").classList.contains("open"))toggle(false)}});$("#zoomClose").onclick=()=>$("#zoomDialog").close();$("#zoomDialog").onclick=e=>{if(e.target===$("#zoomDialog"))$("#zoomDialog").close()};async function fetchCatalogJson(url){
+ const delays=[500,1500];
+ for(let attempt=0;;attempt++){
+  try{
+   const response=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(15000)});
+   if(!response.ok){
+    const error=Error("HTTP "+response.status);
+    error.permanent=response.status<500&&response.status!==408&&response.status!==429;
+    throw error;
+   }
+   return await response.json();
+  }catch(error){
+   if(error?.permanent||attempt>=delays.length)throw error;
+   await new Promise(resolve=>setTimeout(resolve,delays[attempt]));
+  }
+ }
+}
+async function loadCatalogContent(){
+  const data=await fetchCatalogJson("/api/catalog-content");
+  if(!Array.isArray(data?.categories)||!Array.isArray(data?.products))throw Error("invalid catalog content");
   const categories=Array.isArray(data.categories)?data.categories:[];
   const active=categories.filter(c=>c.active===1);
   const roots=active.filter(c=>!c.parent_id).sort((a,b)=>a.sort_order-b.sort_order);
@@ -235,7 +250,6 @@ const syncNavigationFilters=changed=>{const active=$("#"+changed);if(active?.che
   const groups=new Map();
   for(const link of (Array.isArray(data.variants)?data.variants:[])){if(!groups.has(link.group_id))groups.set(link.group_id,[]);groups.get(link.group_id).push(link)}
   for(const [group,links] of groups){const parent=byId.get(group);if(parent?.collection)parent.variantIds=links.sort((a,b)=>a.sort_order-b.sort_order).map(x=>x.product_id)}
- }catch{}
 }
 function applyCatalogPriceRows(data){
  if(!Array.isArray(data?.products))throw Error("invalid data");
@@ -262,11 +276,7 @@ function applyCatalogPriceRows(data){
  }
  return{changed,availabilityChanged};
 }
-async function fetchCatalogPriceData(){
- const response=await fetch("/api/catalog-prices",{cache:"no-store",signal:AbortSignal.timeout(8000)});
- if(!response.ok)throw Error("price service");
- return response.json();
-}
+async function fetchCatalogPriceData(){return fetchCatalogJson("/api/catalog-prices")}
 async function loadCatalogPrices(){return applyCatalogPriceRows(await fetchCatalogPriceData())}
 let catalogPriceRefreshInFlight=null;
 async function refreshCatalogPrices(source="background"){
@@ -303,26 +313,30 @@ function startCatalogPriceSync(){
  setInterval(()=>{if(document.visibilityState==="visible")void refreshCatalogPrices("poll")},60000);
 }
 async function initialize(){
- try{const [,priceData]=await Promise.all([loadCatalogContent(),fetchCatalogPriceData()]);applyCatalogPriceRows(priceData)}catch{
-  const offline=!navigator.onLine;
-  products.textContent=offline?"Sin conexión. El catálogo se actualizará cuando vuelva la conexión.":"No se pudo consultar el catálogo actualizado. Recarga la página para intentar nuevamente.";
-  if(offline){
-   // Some browsers recover their network state without firing the online event.
-   const retryWhenOnline=()=>{
-    if(!navigator.onLine)return;
-    clearInterval(recoveryTimer);
-    window.removeEventListener("online",retryWhenOnline);
-    location.reload();
-   };
-   const recoveryTimer=setInterval(retryWhenOnline,1500);
-   window.addEventListener("online",retryWhenOnline);
-  }
-  return;
+ try{const [,priceData]=await Promise.all([loadCatalogContent(),fetchCatalogPriceData()]);applyCatalogPriceRows(priceData) }catch{
+  const message=document.createElement("p");
+  message.textContent=navigator.onLine?"No se pudo cargar el catálogo. Puedes reintentar aquí.":"Sin conexión. El catálogo se recuperará al volver la conexión.";
+  const retry=document.createElement("button");retry.type="button";retry.textContent="Reintentar";
+  retry.addEventListener("click",()=>{void startCatalog()});
+  products.replaceChildren(message,retry);
+  return false;
  }
  void loadInteractions();let deepId="",variantParam="",fichaId="";try{if(location.hash.startsWith("#producto-"))deepId=decodeURIComponent(location.hash.slice(10));if(location.hash.startsWith("#ficha-"))fichaId=decodeURIComponent(location.hash.slice(7));variantParam=new URLSearchParams(location.search).get("variant")||""}catch{}let targetId=deepId;if(variantParam){const variant=CATALOG.products.find(p=>p.id===variantParam&&!p.collection);const parent=variant&&CATALOG.products.find(p=>p.collection&&models(p).some(x=>x.id===variant.id));if(parent){selectedVariants[parent.id]=variant.id;targetId=parent.id;$("#search").value="";$("#searchClear").hidden=true}}if(deepId&&!variantParam){$("#search").value=deepId;$("#searchClear").hidden=false;selected="Todos";subcategory=null;collectionView=null;$("#promoOnly").checked=false;$("#favoritesOnly").checked=false}if(fichaId||variantParam){selected="Todos";subcategory=null;collectionView=null;$("#search").value="";$("#searchClear").hidden=true;$("#promoOnly").checked=false;$("#favoritesOnly").checked=false;fichaId=fichaId||variantParam}cart=restoreCart();renderCats();resetRender();renderCart();if(targetId)requestAnimationFrame(()=>document.getElementById("producto-"+targetId)?.scrollIntoView({block:"center"}));if(fichaId)requestAnimationFrame(()=>openProductFicha(fichaId));
+ return true;
 }
+let catalogStarting=null,catalogReady=false;
+function startCatalog(){
+ if(catalogStarting)return catalogStarting;
+ if(catalogReady)return Promise.resolve();
+ products.textContent="Cargando catálogo…";
+ catalogStarting=initialize().then(ok=>{
+  if(ok&&!catalogReady){catalogReady=true;startCatalogPriceSync()}
+ }).finally(()=>{catalogStarting=null});
+ return catalogStarting;
+}
+window.addEventListener("online",()=>{if(!catalogReady)void startCatalog()});
 $("#shareCatalog")?.addEventListener("click",shareCatalog);
-initialize().then(startCatalogPriceSync).catch(()=>{});
+void startCatalog();
 function syncCardTitleRows(){
  const rows=[];
  for(const card of products.querySelectorAll(".card")){
