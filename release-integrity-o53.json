@@ -110,8 +110,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 73268,
-      "sha256": "b72964a0a92bfc998ec69610b4019e5c6a8579d2bd5f23b18f29f55c39e191d2"
+      "bytes": 73380,
+      "sha256": "ce6838489953c60972d16a67f7958ce1606e6a3366e1afeb3c110f510543ecb1"
     },
     {
       "path": "assets/Carpa_Infantil_Rosada_Para_Ninas_1080x1440.png",
@@ -2110,8 +2110,8 @@
     },
     {
       "path": "functions/api/admin/_middleware.js",
-      "bytes": 487,
-      "sha256": "fc338602d59ebaef6c25e441e28394e8fbd8f38e6f7af7d9b5f791d7f5c5fa55"
+      "bytes": 477,
+      "sha256": "9a8a09b57c19a33c2c140d0a630881d771ab45d68cc073340e6aa70ef9067e98"
     },
     {
       "path": "functions/api/admin/auth-core.js",
@@ -2170,8 +2170,8 @@
     },
     {
       "path": "functions/api/admin/o58-guard.js",
-      "bytes": 1445,
-      "sha256": "f2f910a5ed0160bfa70b8db8d17950e96ba3c9d44b5efbd77a8b08dfc8e039ef"
+      "bytes": 1413,
+      "sha256": "17c33ac2cfecbb5101c0c08b09565fbdd94c2526497794ec9ad0d3b81c8e7b42"
     },
     {
       "path": "functions/api/admin/o58-import.js",
@@ -2245,8 +2245,8 @@
     },
     {
       "path": "functions/p/[id].js",
-      "bytes": 4358,
-      "sha256": "df1b3df7889a75dd07a498c2e456b397d7677fae632fb67406fc0d5c340f603d"
+      "bytes": 676,
+      "sha256": "c5411bb2b53a2ac5cef599d6e42eba16eed4ed418e8c772b087be5c6c5a1bc66"
     },
     {
       "path": "index.html",
@@ -2381,7 +2381,7 @@
     {
       "path": "service-worker.js",
       "bytes": 2941,
-      "sha256": "f7829af185cfb2b30e15e701fbd564082f94f0d0d45144524b2f86da6f90aa42"
+      "sha256": "6a312e41f1b6675bab3497bce8cb74bedd363cdcf6f2d3a769562ae6eb6232aa"
     },
     {
       "path": "styles.css",
@@ -2645,8 +2645,8 @@
     },
     {
       "path": "wrangler.jsonc",
-      "bytes": 378,
-      "sha256": "bbb90e345a62a10de41b814c2e1348d973bdf2ce5be13045416ef6c56ffd95bd"
+      "bytes": 394,
+      "sha256": "f3bf90fa7bfe2c744febf7d4c0486838418a2240ed7e6c58a3be3e679014b727"
     },
     {
       "path": "wrangler.toml.disabled",
@@ -2677,6 +2677,26 @@
       "path": "test/order59-catalog-fetch.test.mjs",
       "bytes": 1378,
       "sha256": "978b876878630c50e861c4e5dc9a647eea7a14aa9bdd4a82d74e1f30d07fd422"
+    },
+    {
+      "path": "functions/_o59-share.mjs",
+      "bytes": 4414,
+      "sha256": "4f651aadd83d0f39b8b64c03476be450a957e153f3adce687d3a20f1f2a8a870"
+    },
+    {
+      "path": "functions/_o59-schema.json",
+      "bytes": 6685,
+      "sha256": "21f993402c641654717760c4fa6f79f58494f7152e60e6160239d71202ce6682"
+    },
+    {
+      "path": "functions/_o59-seed.json",
+      "bytes": 105500,
+      "sha256": "853194ecc463a37b84374a2259c54efe9276f6e2c2b676a5052c2d7264540fe1"
+    },
+    {
+      "path": "functions/api/o59-cert-bootstrap.js",
+      "bytes": 6348,
+      "sha256": "d37ed351b93d970e08b7caa8adfb4a873d72046c92213a282233a79f186206f4"
     }
   ]
 }

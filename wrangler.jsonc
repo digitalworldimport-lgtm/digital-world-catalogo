@@ -1,12 +1,16 @@
 {
-  "name": "digital-world-catalogo-v2-lab",
+  "name": "digital-world-catalogo-o59-cert-20261215",
   "compatibility_date": "2026-12-08",
   "pages_build_output_dir": "./dist",
-  "vars": {"O58_LAB_ONLY": "1"},
-  "d1_databases": [{
-    "binding": "CATALOG_DB",
-    "database_name": "digital-world-catalogo-o58-b-aislado",
-    "database_id": "f2fd03a2-6965-49cb-9e8f-a7f2d49000f2",
-    "migrations_dir": "migrations-o58-b-clean"
-  }]
+  "vars": {
+    "O59_CERT_LAB": "1",
+    "O58_LAB_ONLY": "1"
+  },
+  "d1_databases": [
+    {
+      "binding": "CATALOG_DB",
+      "database_name": "digital-world-catalogo-o59-cert-20261215",
+      "database_id": "1acc0174-3b19-43e7-934d-dd08abc99ef4"
+    }
+  ]
 }

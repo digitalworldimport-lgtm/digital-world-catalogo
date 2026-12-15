@@ -1,15 +1,14 @@
-export async function labEnabled(env){
- if(env.O58_LAB_ONLY!=="1"||!env.CATALOG_DB)return false;
- try{return !!(await env.CATALOG_DB.prepare("SELECT scope FROM o58_lab_guard WHERE scope='o58-local'").first());}
- catch{return false;}
-}
+const project="digital-world-catalogo-o59-cert-20261215";
 export function o58PreviewRequest(request,env){
- if(env.CF_PAGES_BRANCH===undefined)return true;
  const host=new URL(request.url).hostname;
- return env.CF_PAGES_BRANCH==="o58-b-v8-lab-20261213"&&host!=="digital-world-catalogo-v2-lab.pages.dev"&&host.endsWith(".digital-world-catalogo-v2-lab.pages.dev");
+ return env.O59_CERT_LAB==="1"&&(host===project+".pages.dev"||host.endsWith("."+project+".pages.dev"));
+}
+export async function labEnabled(env){
+ if(env.O59_CERT_LAB!=="1"||!env.CATALOG_DB)return false;
+ try{return !!(await env.CATALOG_DB.prepare("SELECT scope FROM o59_cert_guard WHERE scope='o59-cert-20261215' AND sealed=1").first())}
+ catch{return false}
 }
 export const storedPhoto=/^api\/o58-media\/[a-f0-9]{64}$/;
-
 export async function o58CatalogVisibility(env){
  if(!await labEnabled(env))return null;
  const {results=[]}=await env.CATALOG_DB.prepare(`SELECT pub.product_id,
