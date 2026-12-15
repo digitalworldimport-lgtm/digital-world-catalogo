@@ -24,8 +24,9 @@ export async function onRequestPost({request,env}){
  if(!o58PreviewRequest(request,env)||!env.CATALOG_DB||!sameOrigin(request))return json({error:"Entorno no autorizado"},403);
  const token=(request.headers.get("Authorization")||"").match(/^Bearer ([a-f0-9]{64})$/)?.[1];
  if(!token||!await equalSecret(await digest(new TextEncoder().encode(token)),tokenHash))return json({error:"Acceso denegado"},401);
- const parsed=await parseJson(request,4096);if(parsed.error)return json({error:parsed.error},parsed.status);
+ const parsed=await parseJson(request,1300000);if(parsed.error)return json({error:parsed.error},parsed.status);
  const p=parsed.value||{},db=env.CATALOG_DB;
+ let stage="guard";
  try{
   if(p.action==="init"){
    const tables=await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name<>'_cf_KV'").all();
@@ -67,16 +68,20 @@ export async function onRequestPost({request,env}){
    const id=p.id;if(!media.has(id))return json({error:"Medio fuera del inventario"},400);
    const prior=await stmt(db,"SELECT id,og_bytes IS NOT NULL AS cover FROM o58_media WHERE id=?",id).first();
    if(prior)return json({ok:true,id,existing:true});
-   const read=async og=>{
-    const r=await fetch(upstream+"/api/o58-media/"+id+(og?"?og=1":""),{redirect:"error"});
-    if(!r.ok||!r.headers.get("Content-Type")?.startsWith(og?"image/jpeg":"image/webp"))throw Error("Medio inaccesible");
-    const bytes=await r.arrayBuffer();
-    if(bytes.byteLength>460800||!bytes.byteLength)throw Error("Tamaño inválido");
-    return bytes;
+   const decode=value=>{
+    if(typeof value!=="string"||value.length>614400)throw Error("Formato inválido");
+    return Uint8Array.from(atob(value),c=>c.charCodeAt(0));
    };
-   const bytes=await read(false);if(await digest(bytes)!==id)throw Error("Hash de fotografía distinto");
-   const og=covers.has(id)?await read(true):null;
-   await stmt(db,"INSERT INTO o58_media(id,bytes,og_bytes) VALUES(?,?,?)",id,bytes,og).run();
+   stage="webp";const bytes=decode(p.webp);
+   if(bytes.length<30||bytes.length>460800||String.fromCharCode(...bytes.subarray(0,4))!=="RIFF"||
+      String.fromCharCode(...bytes.subarray(8,12))!=="WEBP"||await digest(bytes)!==id)throw Error("WebP inválido");
+   stage="jpeg";let og=null;
+   if(covers.has(id)){
+    og=decode(p.jpeg);
+    if(og.length<128||og.length>460800||og[0]!==255||og[1]!==216||og.at(-2)!==255||og.at(-1)!==217)throw Error("JPEG inválido");
+   }
+   stage="insert";
+   await stmt(db,"INSERT INTO o58_media(id,bytes,og_bytes) VALUES(?,?,?)",id,bytes.buffer,og?.buffer??null).run();
    return json({ok:true,id});
   }
   if(p.action==="seal"){
@@ -86,5 +91,5 @@ export async function onRequestPost({request,env}){
    return json({ok:true,sealed:true,counts:c});
   }
   return json({error:"Acción inválida"},400);
- }catch{return json({error:"No se pudo completar la inicialización"},503)}
+ }catch{return json({error:"No se pudo completar la inicialización",stage},503)}
 }
