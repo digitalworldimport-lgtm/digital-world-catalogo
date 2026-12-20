@@ -2255,8 +2255,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 27200,
-      "sha256": "b41383ad9a6b973ed178093263c094f6889da65db4fa73d36dc68daddd71c824"
+      "bytes": 26862,
+      "sha256": "5c380e361509b6d8d73fdeb03167ad7e1edd8567ab427afaab0b1370838c8523"
     },
     {
       "path": "lib/o58-drive.js",
