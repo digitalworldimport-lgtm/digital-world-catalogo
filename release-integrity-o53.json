@@ -2255,8 +2255,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 26903,
-      "sha256": "14175b4143176e35274487e73e10397e0a87ff7a9caba7e1abb348a2fe4ce13d"
+      "bytes": 26909,
+      "sha256": "21ee704e170465fef09db3baf4f477e8e44a61d16890de9467441d1584087ebc"
     },
     {
       "path": "lib/o58-drive.js",
@@ -2712,6 +2712,11 @@
       "path": "assets/DW-portada-catalogo-20261220.jpg",
       "bytes": 177185,
       "sha256": "ef2429491bf28ff11fb607673fe08de134a9a31ea12d9682170c485778998193"
+    },
+    {
+      "path": "assets/DW-portada-horizontal-20261220.jpg",
+      "bytes": 127745,
+      "sha256": "742ff95522f22aee983c76c471ceefb0a5c6410618b8d438799cecf968f64d92"
     }
   ]
 }
