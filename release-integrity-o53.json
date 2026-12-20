@@ -114,6 +114,11 @@
       "sha256": "ce6838489953c60972d16a67f7958ce1606e6a3366e1afeb3c110f510543ecb1"
     },
     {
+      "path": "assets/DW-portada-catalogo.jpg",
+      "bytes": 119464,
+      "sha256": "272003033e1ff537a6f059b5256a16071b69edb9403dba3d4208091b6c6220f9"
+    },
+    {
       "path": "assets/Carpa_Infantil_Rosada_Para_Ninas_1080x1440.png",
       "bytes": 2538996,
       "sha256": "8e0fb93db9b3028f42b33fcfae65b865fd417c619699c05d4f58550c6f189039"
@@ -2250,8 +2255,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 25853,
-      "sha256": "a3c2806ffd181d0c692500b79db3a327705136b6f2d847a7e79faddb3e7a0203"
+      "bytes": 27200,
+      "sha256": "b41383ad9a6b973ed178093263c094f6889da65db4fa73d36dc68daddd71c824"
     },
     {
       "path": "lib/o58-drive.js",
